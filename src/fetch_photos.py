@@ -104,7 +104,7 @@ def one(row, lock, rows_out, status):
             except Exception:
                 continue
             e, wh = ext(b), dims(b)
-            if not e or not wh or wh[0] < MIN_W: continue
+            if not e or not wh or wh[0] < MIN_W or wh[1] < 400 or wh[0] / wh[1] > 2.5: continue  # drop banners/strips
             h = hashlib.sha256(b).hexdigest()
             if h in digests: continue
             digests.add(h); got += 1

@@ -102,7 +102,7 @@ function dims(b) {
             const res = await ctx.request.get(c.url, { timeout: 30000, headers: { Referer: from } });
             if (!res.ok()) continue;
             const b = await res.body(); const e = ext(b); const wh = dims(b);
-            if (!e || !wh || wh[0] < minW) continue;
+            if (!e || !wh || wh[0] < minW || wh[1] < 400 || wh[0] / wh[1] > 2.5) continue; // drop banners/strips
             const h = crypto.createHash('sha256').update(b).digest('hex');
             if (hashes.has(h)) continue; hashes.add(h);
             got.push({ b, e, wh, h, url: c.url, from });
