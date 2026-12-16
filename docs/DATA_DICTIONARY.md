@@ -1,0 +1,67 @@
+# Data dictionary
+
+Freshness:
+- **register:** `register_snapshot` date (the date the raw file was downloaded).
+- **OSRM:** `routed_at`.
+- **Photos:** `fetched_at`.
+- **Fora:** `fora_capture_date` / `uj_perks_verified_on`.
+
+## data/public/inventory.csv (one row per licensed property, key `register_id`)
+| Column | Source | Notes |
+|---|---|---|
+| register_id | register `ID` | primary key, unique, numeric |
+| cir | register `CIR` | regional identification code |
+| name | register `DENOMINAZIONE` | as registered (often includes the operator's name) |
+| type | register `TIPOLOGIA` | Albergo, Bed & Breakfast, Agriturismo, … |
+| stars | register `CATEGORIA` | stelle (hotels), girasoli (agriturismi), or the type name |
+| address | register `INDIRIZZO`+`FRAZIONE`+`CAP` | |
+| frazione | register `FRAZIONE` | hamlet; blank = main town |
+| phone | register `TELEFONO` | business line declared to the region |
+| official_website | register `WEB` | normalised to https://; operator-declared, not re-verified |
+| website_source | derived | `register WEB (operator-declared)` or `none: …` reason |
+| lat, lng | register `COORDY`/`COORDX`; Nominatim fallback | |
+| geo_source | derived | `register COORDX/COORDY`, `nominatim`, or `none: …` |
+| km_to_venue_straight | computed | haversine km to the venue |
+| est_drive_min_straight | computed | km × 1.35 ÷ 45 km/h. Underestimates: median OSRM/estimate ratio is 1.9 |
+| osrm_drive_km, osrm_drive_min | `routes.csv` (OSRM demo server) | free-flow car route to the venue; no traffic or parking |
+| route_source | derived | `OSRM demo <date>` or `none: …` |
+| historic_centre | computed | Y if ≤ 0.85 km from 43.0715, 12.6125 and no frazione. A radius, not the walls; check edge cases |
+| priority_tier | computed | A = Albergo / Albergo diffuso / B&B / Agriturismo, with a website, routed (else estimated) drive ≤ 20 min; B = rest |
+| same_site_group | computed | `SITE-<min id>` when several licences share street+number+phone. Rows are kept, because each is a separate legal unit |
+| couple_pick | curated (2026-12-16) | Y for 4808 Giotto Hotel & Spa, 4807 Hotel Fontebella, 15718 Case Brizi B&B |
+| photo_count | `photos.csv` | |
+| beds, units | register `TOTALE_LETTI`, `TOTALE_UNITA` | |
+| register_snapshot | raw filename date | |
+
+## data/public/routes.csv
+`register_id, osrm_drive_km, osrm_drive_min, osrm_snap_m (metres from the point to the nearest road), route_note, routed_at`
+
+## data/public/photos.csv
+`register_id, file (assets/photos/…), page_url (official page it came from), image_url, width, height, sha256, fetched_at`
+
+Only images at least 800 px wide are kept. The browser retry accepts 600 px or more, for hotels and B&Bs only.
+
+## data/public/photos_status.csv
+`register_id, website, status`. The status is one of:
+- ok
+- no image
+- skipped: SSL certificate error
+- skipped: domain does not resolve
+- robots.txt disallows
+- an error message
+
+## data/private/ (git-ignored)
+| File | Columns / content |
+|---|---|
+| fora_layer.csv | register_id, name, fora_listing_ids (ASSISI-NNN), fora_portal_ids (portal UUIDs), fora_match_method (`auto:domain`, `auto:name+street`, `auto:name`, `manual`), uj_perks, uj_perks_verified_on, uj_perks_note, fora_capture_date |
+| review_decisions.csv | fora_id, decision (matched/open), register_id, related_register_ids, decided_on, evidence |
+| review_queue.csv | Fora listings still unresolved, with reason and candidates |
+| snapshots/fora_YYYY-MM-DD.json, `_diff.json`, status.json | daily read-only portal snapshots (once enabled) |
+
+## raw/ (git-ignored, read-only)
+`SOURCES.csv` lists every file with its SHA-256 and source path or URL. That covers:
+- the Umbria register (`;`-separated, decimal comma)
+- the tourist-rental list (counted only)
+- the 2026-11-13 Fora capture
+- Fora_Wedding_Notion_v3
+- the 11-property shortlist
