@@ -1,0 +1,20 @@
+{
+  "name": "assisi-lodging-directory",
+  "version": "1.0.0",
+  "description": "Assisi wedding lodging directory data layer (Umbria register + private Fora layer)",
+  "scripts": {
+    "validate": "python3 -I src/validate.py",
+    "test": "python3 -I -m unittest discover -s tests -v",
+    "fora:login": "node src/fora_refresh.js --login",
+    "fora:refresh": "node src/fora_refresh.js"
+  },
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "dependencies": {
+    "playwright": "1.66.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

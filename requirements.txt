@@ -1,0 +1,2 @@
+# Python: standard library only (Python >= 3.11). Nothing to install.
+# Node dependencies are pinned in package.json / package-lock.json (playwright).
