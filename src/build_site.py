@@ -19,15 +19,38 @@ TYPE = {'Albergo': 'Hotel', 'Affittacamere': 'Guest rooms', 'Agriturismo': 'Agri
         'Villaggio-Albergo': 'Hotel village', "Residenza d'epoca": 'Historic residence',
         'Alloggio del Pellegrino': 'Pilgrim lodging', 'Albergo diffuso': 'Albergo diffuso',
         'Centro soggiorno studi': 'Study centre'}
-# Megan's own words from the couple's guest site (saved 2026-11-27).
-MEGAN = {'giotto': "600 feet from the Basilica of St. Francis, with a pool, spa and wellness center, plus a restaurant with views of Assisi's rooftops.",
-         'fontebella': "An iconic palace built into Assisi's hills, with a rose garden, rooftop restaurant and views over the Umbrian Valley.",
-         'brizi': "A charming B&B with self-catering apartments in the medieval heart of Assisi, just off the main square."}
-SMALL = {'di', 'del', 'della', 'e', 'la', 'il', 'le', 'lo', 'dei', 'delle', 'da', 'in', 'a', "d'"}
+# Megan's wording, verbatim from the couple's guest site (christian-and-megan.replit.app/guest),
+# as copied into Asana task 1220321463049355. Do not paraphrase.
+MEGAN = {'giotto': "Giotto is located 600 feet from the Basilica of St. Francis of Assisi, with a pool, spa, and wellness center plus a restaurant on site with views of Assisi's rooftops.",
+         'fontebella': "Hotel Fontebella is an iconic structure built into Assisi's hills inside a centuries-old palace with a rose garden, rooftop restaurant, and views over the Umbrian Valley.",
+         'brizi': "Case Brizi is a charming B&B with self-catering apartments in the medieval heart of Assisi, just off the main square, a short walk up the road from Giotto and Fontebella."}
+# Guest-facing names for the pinned picks (the names the couple uses).
+PICK_NAME = {'giotto': 'Giotto Hotel & Spa', 'fontebella': 'Hotel Fontebella', 'brizi': 'Case Brizi B&B'}
+# Upper-case operator suffixes the lower-case " di <Name>" rule cannot catch (reviewed by hand).
+OPERATOR_SUFFIX = {'7220': ' DI ENZO BECCHETTI', '20284': ' DI ELISEI CLAUDIO',
+                   '33957': ' DI CHIAVARINI FRANCA', '36534': ' DI DELLA BINA SOFIA'}
+NAME_MAP = os.path.join(ROOT, 'site', 'name_map.csv')
+SMALL = {'di', 'del', 'della', 'degli', 'e', 'la', 'il', 'le', 'lo', 'dei', 'delle', 'da', 'in', 'a', "d'"}
 
 def title(s):
     w = s.lower().split()
-    return ' '.join(x if (i and x in SMALL) else x[:1].upper() + x[1:] for i, x in enumerate(w))
+    out = ' '.join(x if (i and x in SMALL) else x[:1].upper() + x[1:] for i, x in enumerate(w))
+    out = re.sub(r"\b([A-Za-z]{1,3})'([a-z])", lambda m: m.group(1) + "'" + m.group(2).upper(), out)  # L'Oasi, D'Assisi
+    return re.sub(r'\bB&b\b', 'B&B', out)
+
+def display_name(r, key):
+    """Trade name for guests. The register `name` is left unchanged in data/public."""
+    reg = r['name']
+    if key:
+        return PICK_NAME[key], 'pinned pick'
+    suf = OPERATOR_SUFFIX.get(r['register_id'])
+    if suf and reg.upper().endswith(suf):
+        return title(reg[:-len(suf)].strip()), 'manual: upper-case operator suffix'
+    # Register convention: "TRADE NAME di Surname Forename" (lower-case "di", mixed-case person name).
+    m = re.match(r'^(.*\S)\s+di\s+(.+)$', reg)
+    if m and m.group(2) != m.group(2).upper():
+        return title(m.group(1).strip()), 'rule: " di <operator>" stripped'
+    return title(reg), ''
 
 def stars(s):
     m = re.match(r'(\d)', s or '')
@@ -42,23 +65,36 @@ def main():
     photos = {}
     for p in csv.DictReader(open(os.path.join(PUB, 'photos.csv'), encoding='utf-8')):
         photos.setdefault(p['register_id'], []).append(os.environ.get('UJ_PHOTO_BASE', '../') + p['file'])
+    # Lead photo overrides (data/public/photo_cover.csv): that file is shown first.
+    cf = os.path.join(PUB, 'photo_cover.csv')
+    if os.path.exists(cf):
+        base = os.environ.get('UJ_PHOTO_BASE', '../')
+        for c in csv.DictReader(open(cf, encoding='utf-8')):
+            lst = photos.get(c['register_id'], [])
+            if base + c['file'] in lst:
+                lst.remove(base + c['file']); lst.insert(0, base + c['file'])
     perks = {}
     pf = os.path.join(ROOT, 'data', 'private', 'perks.csv')
     if os.path.exists(pf):
         for p in csv.DictReader(open(pf, encoding='utf-8')):
             perks.setdefault(p['register_id'], []).append([p['perk'], p.get('conditions', ''), p.get('verified_on', '')])
-    rows = []
+    rows, changed = [], []
     for r in inv:
         n = r['name'].lower()
         key = None
         if (r.get('couple_pick') or '').strip():
             key = 'giotto' if 'giotto' in n else 'fontebella' if 'fontebella' in n else 'brizi' if 'brizi' in n else None
         dm = r.get('osrm_drive_min') or ''
-        rows.append({'id': r['register_id'], 'n': title(r['name']), 't': TYPE.get(r['type'], r['type']),
+        dn, why = display_name(r, key)
+        if why:
+            changed.append([r['register_id'], r['type'], r['name'], dn, why])
+        rows.append({'id': r['register_id'], 'n': dn, 't': TYPE.get(r['type'], r['type']),
                      's': stars(r['stars']), 'a': r['address'], 'w': r['official_website'],
                      'm': int(float(dm)) if dm else None, 'c': r['historic_centre'] == 'Y',
                      'pk': bool(key), 'y': MEGAN.get(key, ''), 'lat': r['lat'], 'lng': r['lng'],
                      'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], [])})
+    with open(NAME_MAP, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f); w.writerow(['register_id', 'type', 'register_name', 'display_name', 'rule']); w.writerows(changed)
     snap = max((r['register_snapshot'] for r in inv), default='')
     tpl = open(os.path.join(ROOT, 'site', 'template.html'), encoding='utf-8').read()
     data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -66,7 +102,7 @@ def main():
                .replace('__UPDATED__', html.escape(snap)).replace('__COUNT__', str(len(rows))))
     open(OUT, 'w', encoding='utf-8').write(page)
     print(f'site/index.html: {len(rows)} properties, {sum(1 for x in rows if x["p"])} with photos, '
-          f'{sum(1 for x in rows if x["b"])} with perks')
+          f'{sum(1 for x in rows if x["b"])} with perks; {len(changed)} display names changed (site/name_map.csv)')
 
 if __name__ == '__main__':
     main()

@@ -87,6 +87,15 @@ def validate(root):
             if int(r.get("photo_count") or 0) != counts.get(r["register_id"], 0):
                 e(f"{r['register_id']}: photo_count {r.get('photo_count')} != manifest {counts.get(r['register_id'], 0)}")
 
+    cover_p = pub / "photo_cover.csv"
+    if cover_p.exists() and photos_p.exists():
+        files = {(p["register_id"], p["file"]) for p in csv.DictReader(open(photos_p, encoding="utf-8"))}
+        for c in csv.DictReader(open(cover_p, encoding="utf-8")):
+            if (c["register_id"], c["file"]) not in files:
+                e(f"photo_cover: {c['register_id']} {c['file']} not in photos.csv")
+            if not (c.get("reason") or "").strip():
+                e(f"photo_cover: {c['register_id']} has no reason")
+
     for f in sorted(pub.rglob("*")):
         if f.is_file() and f.suffix in (".csv", ".json", ".md", ".txt"):
             for n, line in enumerate(open(f, encoding="utf-8", errors="ignore"), 1):

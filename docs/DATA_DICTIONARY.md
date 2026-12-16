@@ -41,6 +41,9 @@ Freshness:
 
 Only images at least 800 px wide are kept. The browser retry accepts 600 px or more, for hotels and B&Bs only.
 
+## data/public/photo_cover.csv
+`register_id, file, reason, chosen_on`. A manual choice of which manifest photo leads a property's card (default: manifest order). `file` must exist in `photos.csv` (checked by `validate.py`). Source: visual review by Untitled Journeys of the property's own photos.
+
 ## data/public/photos_status.csv
 `register_id, website, status`. The status is one of:
 - ok
