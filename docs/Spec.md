@@ -1,25 +1,47 @@
 # Spec — Assisi Wedding Lodging Directory
 
-> **Source status.** The canonical spec is `JRN-Assisi-Directory-Spec-v2_0_0.md` in the project library. It was **not readable from this Mac** on 2026-12-16.
-> This page contains only the requirements relayed from it on 2026-12-16. Acceptance criteria AC1–AC7 are listed by ID only; their text has not been copied here.
-> To finish this page, paste the v2.0.0 text in, or replace this file with it. Nothing below is invented.
+> **Source:** `JRN-Assisi-Directory-Spec-v2_0_0.md` (project library). The v2.0.0 file was not readable on this Mac. The text below was relayed from it on 2026-12-16 and is quoted as relayed.
 
 ## Event
-- Couple: Megan & Christian
-- Venue: Castello di Petrata, 43.1122273, 12.6193001
-- Dates: 28–30 May 2027
+| | |
+|---|---|
+| Couple | Megan & Christian |
+| Venue | Castello di Petrata, 43.1122273, 12.6193001 |
+| Dates | 28–30 May 2027 |
 
-## Requirements relayed from v2.0.0
-| # | Requirement | Where implemented |
+## Fixed decisions
+| Topic | Decision |
+|---|---|
+| Inventory denominator | The official Umbria licensed-lodging register, Comune di Assisi |
+| Fora | The Fora layer sits on top of the register and never replaces it |
+| Refresh | Daily at 06:00 ET |
+| Guest label for benefits | "Untitled Journeys perks" |
+| CTA | Fora intake link: `https://secure.foratravel.com/intake/untitled-journeys/6dkJXjZoEC?utm_campaign=assisi-wedding-2027` |
+| Visibility | Unlisted and `noindex` until MIKKOH releases it |
+| Filters at launch | Megan's picks, type, stars, drive time (≤10 / ≤20 / ≤30 min), historic centre, has perks |
+| Amenity filters | Only once an amenity field is ≥ 80% filled |
+
+## Acceptance criteria (v2.0.0)
+| ID | Criterion | Data-layer status (v1.0.0) |
 |---|---|---|
-| R1 | The official Umbria licensed-lodging register is the inventory denominator | `src/build_inventory.py` → `data/public/inventory.csv` (all Assisi rows) |
-| R2 | The Fora layer sits on top of the register, never replaces it | `data/private/fora_layer.csv`, keyed by `register_id` |
-| R3 | Guest surfaces never mention Fora or commission | `src/validate.py` privacy guard on `data/public/` |
-| R4 | Benefits shown to guests are labelled "Untitled Journeys perks" | `uj_perks*` columns (private) → render label on page |
-| R5 | CTA = Fora intake link with `utm_campaign=assisi-wedding-2027` | page layer (not in this repo) |
-| R6 | Directory page stays unlisted + `noindex` until MIKKOH releases it | page layer (not in this repo) |
-| R7 | Never invent hotel/property values; flag uncertainty | `*_source` / `*_note` columns, `CLAUDE.md` rule 1 |
-| R8 | Daily read-only Fora refresh, no portal writes | `src/fora_refresh.js`, `launchd/` (not installed) |
+| AC1 | Property count equals the register count for Comune di Assisi on the build date | ✅ 442 = 442 (register snapshot 2026-12-16); `tests/test_pipeline.py` |
+| AC2 | 100% of cards show a real photo with a stored source URL, or a labelled placeholder | ⚠️ 165/442 have photos with source URLs (`photos.csv`); the other 277 need the page's labelled placeholder |
+| AC3 | Zero mentions of Fora or commission anywhere in the public build (automated grep) | ✅ for `data/public` (`src/validate.py`); the page build needs the same grep. **Conflict:** the CTA URL contains `foratravel.com`, see note 1 |
+| AC4 | "Updated" timestamp ≤ 26 h old on any given morning | ⛔ depends on the daily refresh, which is not enabled (waiting for MIKKOH's "go") |
+| AC5 | Every perk shows its conditions and verified date, none older than the refresh cadence | ⛔ the one recorded perk (Tenuta San Masseo) was verified 2026-11-13; it needs the daily Fora read |
+| AC6 | Megan's 3 picks pinned and matching her wording (see below) | ✅ pinned (`couple_pick` on 4808, 4807, 15718); the wording is for the page layer |
+| AC7 | Rendered desktop and mobile preview approved by MIKKOH before any URL is shared | ⏸ page layer, not built here |
 
-## Acceptance criteria
-AC1–AC7 are defined in v2.0.0. Their text is not available here, so I have not reconstructed it.
+### AC6 wording (quoted as relayed)
+| Pick | Register | Wording |
+|---|---|---|
+| Giotto Hotel & Spa | 4808 | "600 feet from the Basilica of St. Francis, pool, spa and wellness center, rooftop-view restaurant" |
+| Hotel Fontebella | 4807 | "centuries-old palace with a rose garden, rooftop restaurant, Umbrian Valley views" |
+| Case Brizi B&B | 15718 | "charming B&B with self-catering apartments in the medieval heart, just off the main square" |
+
+## Notes
+1. **AC3 vs the CTA.** The intake URL's domain contains "foratravel". A literal grep of the rendered page will flag it. MIKKOH should choose one of:
+   - Scope the AC3 grep to visible text, and allow-list the CTA `href`.
+   - Route the CTA through an Untitled Journeys redirect.
+2. **Drive-time filters** use `osrm_drive_min`. Fall back to `est_drive_min_straight` only where there is no route, and label it as an estimate.
+3. **"Has perks"** comes from `data/private/fora_layer.csv`. The page build has to join it at render time, so it never lands in `data/public`.
