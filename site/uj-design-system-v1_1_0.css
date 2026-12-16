@@ -1,0 +1,387 @@
+/* ==========================================================================
+   UNTITLED JOURNEYS — Design System v1.1.0 (rulings DS-01..04, DS-06 applied 2026-12-08)
+   Style: White Glassmorphism over a quiet-luxury white-on-white ground.
+   Signature: Nº #### (the journey number; the title comes last).
+   Canon carried forward: embossed UNTITLED relief wordmark, Hedvig Letters
+   Serif + Inter, Ink #1B1E21, Tide #2D5C6B, Seaglass #B4CDC5 (repo v6).
+   Status: APPROVED TOKENS (Mikkoh 2026-12-07). Site port still needs a rendered preview + Mikkoh approval.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Inter:wght@300..800&display=swap');
+
+:root {
+  /* ---------- 1. Primitive palette (raw values, never used directly in components) */
+  --uj-white: #ffffff;
+  --uj-ground: #eff0f4;         /* DS-01 approved: page ground (Color Map v1.1.0) */
+  --uj-porcelain: var(--uj-ground); /* legacy alias, was #f5f6f4 */
+  --uj-linen: #fbfaf7;          /* warm white for print and photobook stock */
+  --uj-mist: #e9eef1;           /* cool white, wells and pressed states */
+  --uj-sky: #d7e3ec;            /* palest blue, atmosphere and tints */
+  --uj-chambray: #8fa9c4;       /* light blue, decorative only (2.2:1, never text) */
+  --uj-seaglass: #b4cdc5;       /* v6 canon, decorative only */
+  --uj-tide: #2d5c6b;           /* v6 canon, deep blue-teal, links and accents */
+  --uj-harbor: #1f3a5a;         /* DS-02: dark blue, ACCENT ONLY (focus ring, Nº plate, rules, steps) */
+  --uj-midnight: #000b1d;       /* primary action fill (Color Map v1.1.0) */
+  --uj-graphite: #343b3b;       /* action hover */
+  --uj-ink: #1b1e21;            /* v6 canon, text */
+  --uj-ink-2: #3a4148;
+  --uj-slate: #59636b;          /* muted text, 5.7:1 on porcelain */
+  --uj-line: #d5dce1;
+  --uj-line-strong: #76838d;    /* 3.6:1, non-text UI boundaries */
+  /* DS-03: Clay #9E4E2F retired from screens. Print seal only; not defined here. */
+  --uj-night: #15212b;
+
+  /* ---------- 2. Semantic roles (components use these) */
+  --color-bg: var(--uj-porcelain);
+  --color-surface: var(--uj-white);
+  --color-surface-sunk: var(--uj-mist);
+  --color-text: var(--uj-ink);
+  --color-text-2: var(--uj-ink-2);
+  --color-text-muted: var(--uj-slate);
+  --color-link: var(--uj-tide);
+  --color-action: var(--uj-midnight);
+  --color-action-hover: var(--uj-graphite);
+  --color-action-press: #000000;
+  --color-accent-strong: var(--uj-harbor);
+  --color-on-action: var(--uj-white);
+  --color-accent: var(--uj-tide);
+  --color-accent-soft: var(--uj-sky);
+  --color-divider: var(--uj-line);
+  --color-border-ui: var(--uj-line-strong);
+  --color-focus: var(--uj-harbor);
+  --color-success: #2f6b4f;
+  --color-warning: #8a5a12;
+  --color-danger: #9b2f2f;
+
+  /* ---------- 3. Glass material (White Glassmorphism) */
+  --glass-fill: rgba(255, 255, 255, 0.56);
+  --glass-fill-strong: rgba(255, 255, 255, 0.74);
+  --glass-fill-faint: rgba(255, 255, 255, 0.32);
+  --glass-fill-night: rgba(21, 33, 43, 0.5);
+  --glass-blur: blur(24px) saturate(160%);
+  --glass-blur-lg: blur(36px) saturate(170%);
+  --glass-edge: 1px solid rgba(255, 255, 255, 0.72);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(31, 58, 90, 0.04);
+  --glass-shadow: 0 1px 2px rgba(31, 58, 90, 0.04), 0 12px 40px rgba(31, 58, 90, 0.08);
+  --glass-shadow-lg: 0 2px 4px rgba(31, 58, 90, 0.05), 0 24px 72px rgba(31, 58, 90, 0.12);
+  --glass-fallback: rgba(250, 251, 251, 0.96);
+
+  /* ---------- 4. Relief material (the emboss, carried from v6) */
+  --relief-hi: rgba(255, 255, 255, 0.96);
+  --relief-lo: rgba(120, 138, 156, 0.34);
+  --relief-text-shadow: -3px -3px 4px var(--relief-hi), 4px 4px 9px var(--relief-lo);
+  --relief-raised: -8px -8px 22px rgba(255, 255, 255, 0.9), 8px 8px 22px rgba(120, 138, 156, 0.22);
+  --relief-inset: inset -4px -4px 10px rgba(255, 255, 255, 0.85), inset 4px 4px 10px rgba(120, 138, 156, 0.2);
+
+  /* ---------- 5. Atmosphere (what sits behind glass when there is no photo) */
+  --atmosphere:
+    radial-gradient(60% 50% at 18% 12%, rgba(215, 227, 236, 0.9) 0%, transparent 70%),
+    radial-gradient(45% 40% at 86% 30%, rgba(180, 205, 197, 0.45) 0%, transparent 70%),
+    radial-gradient(55% 45% at 60% 95%, rgba(143, 169, 196, 0.32) 0%, transparent 70%),
+    var(--uj-porcelain);
+
+  /* ---------- 6. Type */
+  --font-serif: 'Hedvig Letters Serif', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter', 'Inter Variable', ui-sans-serif, system-ui, 'Helvetica Neue', sans-serif;
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-editorial: var(--font-serif);
+  --fs-relief: clamp(5rem, 17.4vw, 16.8rem);
+  --fs-display: clamp(2.6rem, 5.4vw, 5.6rem);
+  --fs-h2: clamp(2rem, 3.6vw, 3.4rem);
+  --fs-h3: clamp(1.4rem, 2vw, 1.85rem);
+  --fs-lead: clamp(1.15rem, 1.4vw, 1.4rem);
+  --fs-body: 1.0625rem;   /* 17px, v6 */
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem; /* 13px, v6 */
+  --fs-micro: 0.6875rem;
+  --lh-tight: 1.02;
+  --lh-head: 1.12;
+  --lh-body: 1.6;
+  --track-relief: -0.065em;
+  --track-display: -0.025em;
+  --track-eyebrow: 0.12em;
+  --track-signature: 0.04em;
+
+  /* ---------- 7. Space (4px base, v6 u-scale + v6 rhythm tokens) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-breath: clamp(72px, calc(58px + 6.1vw), 160px);
+  --space-pause: clamp(88px, calc(63px + 9.46vw), 208px);
+  --space-sig: clamp(104px, calc(66px + 13.9vw), 280px);
+  --edge: clamp(24px, 5vw, 88px);
+  --max: 1280px;
+  --measure: 62ch;
+
+  /* ---------- 8. Radius (v6) */
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 24px;
+  --radius-lg: 36px;
+  --radius-pill: 999px;
+
+  /* ---------- 9. Elevation (glass-tuned, cool shadows only) */
+  --shadow-sm: 0 1px 2px rgba(31, 58, 90, 0.05), 0 4px 12px rgba(31, 58, 90, 0.05);
+  --shadow-md: var(--glass-shadow);
+  --shadow-lg: var(--glass-shadow-lg);
+
+  /* ---------- 10. Motion */
+  --ease-tide: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 420ms;
+  --dur-4: 720ms;
+
+  /* ---------- 11. Targets */
+  --target-min: 44px;
+  --target-primary: 52px;
+  --hdr: 76px;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr) + 16px); }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, figure, blockquote { margin: 0; text-wrap: pretty; }
+h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 650; line-height: var(--lh-head); letter-spacing: var(--track-display); }
+a { color: var(--color-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color var(--dur-1) var(--ease-tide); }
+a:hover { color: var(--color-action); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: 4px; }
+::selection { background: var(--uj-sky); color: var(--uj-ink); }
+img { max-width: 100%; display: block; }
+
+.atmosphere { background: var(--atmosphere); }
+.wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--edge); }
+
+/* ==========================================================================
+   Type roles
+   ========================================================================== */
+.display { font-size: var(--fs-display); line-height: var(--lh-tight); letter-spacing: var(--track-display); font-weight: 650; }
+.h2 { font-size: var(--fs-h2); line-height: 1.06; letter-spacing: var(--track-display); font-weight: 650; }
+.h3 { font-size: var(--fs-h3); line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; }
+.lead { font-size: var(--fs-lead); line-height: 1.5; color: var(--color-text-2); max-width: 46ch; }
+.serif { font-family: var(--font-editorial); font-weight: 400; letter-spacing: 0; }
+.body { font-size: var(--fs-body); max-width: var(--measure); }
+.small { font-size: var(--fs-small); }
+.muted { color: var(--color-text-muted); }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: var(--track-eyebrow);
+  text-transform: uppercase; color: var(--color-text-muted);
+}
+.eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }
+.eyebrow.plain::before { display: none; }
+.dot-r { color: var(--color-accent); }
+
+/* ==========================================================================
+   Relief (emboss) — the UNTITLED wordmark and decorative relief words.
+   Rule: relief is ALWAYS aria-hidden decoration; meaning lives in real text.
+   ========================================================================== */
+.relief-word {
+  font-family: var(--font-sans); font-weight: 800;
+  letter-spacing: var(--track-relief); line-height: 0.82;
+  color: var(--color-bg);
+  text-shadow: var(--relief-text-shadow);
+  user-select: none; white-space: nowrap;
+}
+.relief-word.on-white { color: var(--uj-white); }
+.relief-hero { font-size: var(--fs-relief); margin-left: -0.05em; padding: 0.06em 0 0.08em; }
+.raised { background: var(--color-bg); box-shadow: var(--relief-raised); border: 1px solid rgba(255,255,255,0.7); border-radius: var(--radius-lg); }
+.inset  { background: var(--color-surface-sunk); box-shadow: var(--relief-inset); border-radius: var(--radius-md); }
+[data-relief='flat'] .relief-word { text-shadow: none; color: var(--uj-mist); -webkit-text-stroke: 1.5px var(--uj-line-strong); }
+[data-relief='flat'] .raised, [data-relief='flat'] .inset { box-shadow: none; border: 1.5px solid var(--uj-line-strong); }
+
+/* ==========================================================================
+   Glass — surfaces that float over imagery or atmosphere.
+   Guardrails: max 3 glass surfaces per viewport; text on glass >= 4.5:1
+   against the worst pixel behind it; glass never nests inside glass.
+   ========================================================================== */
+.glass {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-edge);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  border-radius: var(--radius-md);
+}
+.glass-strong { background: var(--glass-fill-strong); }
+.glass-faint  { background: var(--glass-fill-faint); }
+.glass-lg { -webkit-backdrop-filter: var(--glass-blur-lg); backdrop-filter: var(--glass-blur-lg); box-shadow: var(--glass-highlight), var(--glass-shadow-lg); border-radius: var(--radius-lg); }
+.glass-night { background: var(--glass-fill-night); color: var(--uj-white); border-color: rgba(255,255,255,0.22); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-strong, .glass-faint, .glass-lg { background: var(--glass-fallback); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-strong, .glass-faint, .glass-lg { background: var(--glass-fallback); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+.scrim { position: relative; }
+.scrim::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,30,33,0) 45%, rgba(27,30,33,0.28) 100%); pointer-events: none; border-radius: inherit; }
+
+/* ==========================================================================
+   Signature — Nº ####
+   The journey number is assigned at booking; the title slot stays blank
+   ("Untitled") until the recap film + photobook are titled and gifted.
+   ========================================================================== */
+.no {
+  display: inline-flex; align-items: baseline; gap: 0.35em;
+  font-family: var(--font-sans); font-weight: 600;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: var(--track-signature);
+}
+.no .no-mark { font-weight: 500; }
+.no .no-num { font-weight: 650; }
+.no .no-blank { display: inline-block; width: 3.2em; border-bottom: 1.5px solid currentColor; transform: translateY(-0.12em); opacity: 0.7; }
+.no .no-title { font-family: var(--font-editorial); font-weight: 400; letter-spacing: 0; font-style: normal; }
+.no .no-sep { opacity: 0.45; }
+.no-plate {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 10px 16px; border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+}
+.no-plate.lg { padding: 14px 22px; font-size: 1.125rem; }
+.no-relief { font-size: clamp(3.5rem, 9vw, 8rem); }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--target-primary); padding: 0 26px;
+  border-radius: var(--radius-pill); border: 1px solid transparent;
+  font: 600 0.9375rem/1 var(--font-sans); letter-spacing: 0.01em;
+  text-decoration: none; cursor: pointer;
+  transition: background var(--dur-2) var(--ease-tide), box-shadow var(--dur-2) var(--ease-tide), transform var(--dur-1) var(--ease-tide), color var(--dur-1);
+}
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn-primary { background: var(--color-action); color: var(--color-on-action); box-shadow: 0 8px 24px rgba(0,11,29,0.22); }
+.btn-primary:hover { background: var(--color-action-hover); color: var(--color-on-action); }
+.btn-primary:active { background: var(--color-action-press); transform: translateY(1px); }
+.btn-glass { background: var(--glass-fill-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: var(--glass-edge); color: var(--color-text); box-shadow: var(--glass-highlight), var(--shadow-sm); }
+.btn-glass:hover { background: var(--uj-white); color: var(--color-action); }
+.btn-glass:active { background: var(--uj-mist); transform: translateY(1px); }
+.btn-ghost { background: transparent; color: var(--color-action); border-color: var(--uj-line-strong); }
+.btn-ghost:hover { background: rgba(215,227,236,0.5); color: var(--color-action); }
+.btn-ghost:active { background: var(--uj-sky); }
+.btn-text { min-height: var(--target-min); padding: 0 4px; background: none; color: var(--color-link); text-decoration: underline; text-underline-offset: 4px; }
+.btn-sm { min-height: var(--target-min); padding: 0 18px; font-size: 0.875rem; }
+.btn[disabled], .btn[aria-disabled='true'] { opacity: 0.45; pointer-events: none; box-shadow: none; }
+.btn-icon { width: var(--target-min); min-height: var(--target-min); padding: 0; }
+
+/* ==========================================================================
+   Tags / chips
+   ========================================================================== */
+.tag { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 12px; border-radius: var(--radius-pill); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.tag-glass { background: var(--glass-fill-strong); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); border: var(--glass-edge); color: var(--color-text); }
+.tag-tide { background: rgba(45,92,107,0.1); color: var(--uj-tide); }
+.tag-outline { border: 1px solid var(--uj-line-strong); color: var(--color-text-2); }
+
+/* ==========================================================================
+   Forms (relief wells — glass is for surfaces, relief is for inputs)
+   ========================================================================== */
+.field { display: grid; gap: 8px; }
+.field label { font-size: 0.875rem; font-weight: 600; color: var(--color-text-2); }
+.field .hint { font-size: 0.8125rem; color: var(--color-text-muted); }
+.field .error { font-size: 0.8125rem; color: var(--color-danger); }
+.input {
+  min-height: var(--target-primary); padding: 0 18px; width: 100%;
+  font: 400 1rem/1.4 var(--font-sans); color: var(--color-text);
+  background: var(--color-surface-sunk); box-shadow: var(--relief-inset);
+  border: 1px solid transparent; border-radius: var(--radius-sm);
+  transition: border-color var(--dur-1), background var(--dur-1);
+}
+.input::placeholder { color: #7b858d; }
+.input:hover { border-color: var(--uj-line); }
+.input:focus { outline: none; border-color: var(--color-focus); background: var(--uj-white); box-shadow: 0 0 0 3px rgba(31,58,90,0.14); }
+.input[aria-invalid='true'] { border-color: var(--color-danger); }
+.input:disabled { opacity: 0.5; }
+.option {
+  display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 14px 18px;
+  border-radius: var(--radius-sm); cursor: pointer;
+  background: var(--glass-fill); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: var(--glass-edge); box-shadow: var(--glass-highlight), var(--shadow-sm);
+  transition: border-color var(--dur-1), background var(--dur-2);
+}
+.option:hover { background: var(--glass-fill-strong); }
+.option input { accent-color: var(--uj-harbor); width: 18px; height: 18px; }
+.option:has(input:checked) { border-color: var(--uj-harbor); background: var(--uj-white); box-shadow: 0 0 0 1px var(--uj-harbor), var(--shadow-sm); }
+.seg { display: inline-flex; padding: 4px; gap: 4px; border-radius: var(--radius-pill); background: var(--uj-mist); box-shadow: var(--relief-inset); }
+.seg-opt { min-height: var(--target-min); padding: 0 18px; border: 0; border-radius: var(--radius-pill); background: transparent; font: 600 0.875rem var(--font-sans); color: var(--color-text-muted); cursor: pointer; }
+.seg-opt[aria-pressed='true'] { background: var(--uj-white); color: var(--color-action); box-shadow: var(--shadow-sm); }
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+.card { padding: var(--space-6); border-radius: var(--radius-md); background: var(--color-surface); box-shadow: var(--shadow-sm); border: 1px solid var(--uj-line); }
+.card-kicker { font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: var(--track-eyebrow); text-transform: uppercase; color: var(--color-text-muted); }
+.card-title { font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; margin-top: 10px; letter-spacing: -0.01em; }
+.card-body { margin-top: 10px; color: var(--color-text-2); }
+.card-meta { margin-top: 18px; font-size: 0.8125rem; color: var(--color-text-muted); display: flex; gap: 14px; flex-wrap: wrap; }
+
+.journey-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--uj-sky); isolation: isolate; }
+.journey-card img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-4) var(--ease-settle); }
+.journey-card:hover img { transform: scale(1.03); }
+.journey-card .jc-no { position: absolute; top: 16px; left: 16px; z-index: 2; }
+.journey-card .jc-cap { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; padding: 18px 20px; border-radius: var(--radius-md); }
+.journey-card .jc-cap h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; color: var(--uj-ink); }
+.journey-card .jc-cap p { font-size: 0.875rem; color: var(--uj-ink-2); margin-top: 4px; }
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.nav {
+  position: sticky; top: 12px; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: 64px; padding: 8px 10px 8px 24px; margin: 0 var(--edge);
+  border-radius: var(--radius-pill);
+}
+.nav-brand { font: 800 0.95rem/1 var(--font-sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--uj-ink); text-decoration: none; }
+.nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { display: inline-flex; align-items: center; min-height: var(--target-min); padding: 0 14px; border-radius: var(--radius-pill); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-text-2); text-decoration: none; }
+.nav-links a:hover { background: rgba(255,255,255,0.7); color: var(--color-action); }
+.nav-links a[aria-current='page'] { background: var(--uj-white); color: var(--color-action); box-shadow: var(--shadow-sm); }
+
+/* ==========================================================================
+   Dialog / overlay
+   ========================================================================== */
+.overlay { position: fixed; inset: 0; background: rgba(215, 227, 236, 0.35); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); display: grid; place-items: center; padding: 24px; }
+.dialog { width: min(560px, 100%); padding: var(--space-7) var(--space-6) var(--space-6); }
+.dialog-title { font-size: var(--fs-h3); font-weight: 600; }
+.dialog-body { margin-top: 12px; color: var(--color-text-2); }
+.dialog-actions { display: flex; gap: 12px; justify-content: flex-end; margin-top: var(--space-6); flex-wrap: wrap; }
+
+/* ==========================================================================
+   Dividers, lists, quote
+   ========================================================================== */
+.hr { border: 0; border-top: 1px solid var(--color-divider); margin: var(--space-7) 0; }
+.quote { font-family: var(--font-editorial); font-size: clamp(1.5rem, 2.6vw, 2.2rem); line-height: 1.3; color: var(--uj-ink); max-width: 28ch; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
+.steps li::before { content: counter(s, decimal-leading-zero); font: 650 0.875rem/48px var(--font-sans); font-variant-numeric: tabular-nums; text-align: center; width: 48px; height: 48px; border-radius: 50%; background: var(--uj-white); box-shadow: var(--shadow-sm); color: var(--uj-harbor); }
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+.reveal { animation: uj-rise var(--dur-4) var(--ease-settle) both; }
+@keyframes uj-rise { from { opacity: 0; transform: translateY(14px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
