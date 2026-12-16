@@ -1,0 +1,255 @@
+register_id,website,status
+7785,https://www.castellopetrata.com,browser retry: no image >= 800px (home)
+7190,https://www.levignole.com,ok 4
+17634,https://www.anticafonteassisi.com,no usable image: only banner-shaped images found (rejected)
+18516,https://www.casalesantamargherita.com,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+18218,https://www.agrisorgenti.it/,ok 4
+17499,https://www.paradiso41.it,ok 4
+14426,https://www.assisicountry.com,skipped: domain does not resolve
+15520,https://www.reartuassisi.it,ok 4
+18407,https://www.sottoilcolleassisi.it,ok 3
+5031,https://www.agriturismolongetti.com,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+7220,https://www.oasibattifoglia.com,ok 4
+4921,https://www.agriturismolacastellana.it,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+4948,https://www.nizzi.com,ok 4
+4971,https://www.oasi-assisi.com,ok 3
+5056,https://www.brigolante.com,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+14398,https://www.laterrazzadelsubasio.it,ok 4
+5048,https://www.agriturismocolcacione.it,browser retry: no image >= 800px (home)
+18080,https://www.palombaradiassisi.com,skipped: domain does not resolve
+20205,https://www.leportedelparadiso.com,skipped: domain does not resolve
+13760,https://www.collepu.it,browser retry: no image >= 800px (home)
+14256,https://www.collesanfrancesco.it,ok 4
+18652,https://www.ladimoradifrancesco.it,browser retry error: page.goto: net::ERR_CONNECTION_RESET at https://www.ladimoradifrancesco.it/
+5017,https://www.agriturismolacantina.it,no usable image: only banner-shaped images found (rejected)
+32199,https://www.pianpieve.it,browser retry: no image >= 800px (home + gallery)
+4837,https://www.hotelsangiacomoassisi.it,ok 4
+4844,https://www.hotelpontesanvittorino.com,ok 4
+4905,https://www.lapiaggia.it,ok 4
+17481,https://www.casalefate.it,ok 4
+4849,https://www.hotelproperzioassisi.it,no usable image: only banner-shaped images found (rejected)
+4957,https://www.angeline.it,ok 4 (browser retry)
+4959,https://www.santacroceassisi.com,no usable image: only banner-shaped images found (rejected)
+4975,https://www.agriturismoilgirasole.net,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+4976,https://www.agriturismolapanoramica.it,ok 4
+9089,https://www.bandbnewdayassisi.it,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+17426,https://www.hotelsorellaluna.it,ok 3
+4807,https://www.fontebella.com,ok 4
+4808,https://www.hotelgiottoassisi.it,ok 4
+4812,https://www.hotelcastelloassisi.it,ok 2 (browser retry)
+4814,https://www.hotel-sanpietro.it,ok 2
+4816,https://www.hotelwindsorsavoia.it,ok 1
+4833,https://www.hotelminervaassisi.com,ok 4
+4835,https://www.hotelpostaassisi.it,ok 3
+4847,https://www.hotelarocca.it,ok 3
+4887,https://www.hotelilpalazzo.it,ok 4
+5018,https://www.agriturismoilcastello.com,browser retry: no image >= 800px (home)
+5028,https://www.villamena.info,ok 4
+9653,https://www.alpiandassisi.it,ok 4
+14552,https://www.residenzailfalchetto.com,ok 4
+16794,https://www.villagloriassisi.it,skipped: domain does not resolve
+18299,https://www.auroradellerose.com,ok 4
+18326,https://www.sognandote.it,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+18420,https://www.lacasinacolorata.it,ok 4
+18544,https://www.lazuppainglese.it,ok 4
+19636,https://www.hotelilduomo.it,ok 4
+20371,https://www.antichiortiassisi.com,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+30043,https://www.brunellibb.com,ok 4
+30294,https://www.appartamentoilcielodiassisi.it,ok 4
+30827,https://www.ledimorearcangelo.com,ok 4
+30983,https://www.camerecapoboveassisi.it,ok 3
+31301,https://www.casavacanzefrateelia-assisi.it,ok 2 (browser retry)
+37541,https://www.ostellobello.com,ok 4 (browser retry)
+37618,https://www.ostellobello.com,ok 4 (browser retry)
+4810,https://www.hoteldeipriori.it,ok 3
+4815,https://www.hotelumbra.it,ok 3
+4817,https://www.hotelalexanderassisi.it,no usable image: only banner-shaped images found (rejected)
+4820,https://www.ladimoradiassisi.it,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+4850,https://www.lesilve.it,ok 4
+4870,https://www.hotellatorrettaassisi.com,skipped: domain does not resolve
+4902,https://www.hotelsanrufino.it,ok 3
+4946,https://www.santamariadegliancillotti.com,ok 4
+4973,https://www.pallottaassisi.it,ok 4
+5033,https://www.lequerce.it,ok 4
+6638,https://www.sergiocarfagna.it,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+7485,https://www.camerecarli.it,skipped: domain does not resolve
+8749,https://www.arcodelvento.com,robots.txt disallows home page
+11007,https://www.assisibenessere.it,no usable image: only banner-shaped images found (rejected)
+13537,https://www.alcasalino.it,skipped: domain does not resolve
+14156,https://www.ilcalcinaio.it,ok 4
+14410,https://www.relaisparcodelsubasio.it,no usable image: only banner-shaped images found (rejected)
+15718,https://www.casebriziassisi.it,browser retry: no image >= 600px (home)
+16020,https://www.piramideverde.com,ok 1
+17441,https://www.incantico.it,ok 4 (browser retry)
+17844,https://www.paradiso44.com,ok 4
+18269,https://www.heliosassisi.it,ok 3
+18628,https://www.tenutailcasalino.com,no usable image: only banner-shaped images found (rejected)
+18668,https://www.residenzalacorteassisi.it,ok 1
+18771,https://www.gaiattone.com,ok 4
+20277,https://www.portica10.com,ok 4
+20279,https://www.portica10.it,ok 4
+20469,https://maviturooms.it,ok 3
+30782,https://www.quovadisassisi.com,browser retry: no image >= 600px (home + gallery)
+32264,https://www.lazuppainglese.it,ok 4
+33045,https://www.anfihouse.it,ok 4 (browser retry)
+33445,https://casa-pontemarchetto-umbria.com,ok 4
+35684,https://assisifirmamento.it,browser retry: no image >= 800px (home)
+4824,https://www.hotelpaxassisi.com,ok 4
+4828,https://www.hotelideale.it,ok 4
+4838,https://www.hotelalexanderassisi.com,no usable image: only banner-shaped images found (rejected)
+4845,https://www.ilvicolettoassisi.it,ok 2
+4951,https://www.terziario-santaelisabetta.com,skipped: domain does not resolve
+4962,https://www.cittadelladiassisi.it,no usable image: only banner-shaped images found (rejected)
+4964,https://www.villasantatecla.it,ok 1
+4965,https://www.santacolette.com,ok 4
+4978,https://www.alcantarineassisi.it,ok 2
+6324,https://www.assisihotelsole.com,ok 3
+7666,https://www.assisibenessere.it,no usable image: only banner-shaped images found (rejected)
+9899,https://www.larocchiccioladelleupupe.com,ok 1
+13418,https://www.carfagnasandrocamere.it,skipped: domain does not resolve
+16278,https://www.nunassisi.com,ok 4
+16549,https://www.parcodeicavalieri.it,ok 4
+17563,https://www.residenzasantagnesebb.it,skipped: domain does not resolve
+35227,https://monasterosangiuseppeassisi.it/it/index.php,ok 4
+4836,https://www.assisihotelroma.com,ok 4
+4894,https://www.camere-gambacorta-assisi.it,browser retry error: page.goto: net::ERR_CONNECTION_RESET at https://www.camere-gambacorta-assisi.it/
+9546,https://www.assisigarden.it,browser retry error: page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at https://www.assisigarden.it/
+13271,https://www.villabigio.com,skipped: domain does not resolve
+4819,https://www.assisihotelbelvedere.com,ok 4
+17869,https://www.ilchiostroassisi.it,skipped: domain does not resolve
+4944,https://www.fontemaggio.it,ok 4
+4945,https://www.fontemaggio.it,ok 4
+5025,https://www.fontemaggio.it,ok 4
+18560,https://www.camereimonelli.it,skipped: domain does not resolve
+18978,https://www.fontemaggio.it,ok 4
+4821,https://www.countryhousetreesse.com,no usable image: only banner-shaped images found (rejected)
+4834,https://www.hotelportanuova.it,ok 1
+4954,https://www.domuslaetitiaeassisi.it,ok 4
+9352,https://www.camereramacciaassisi.it,browser retry error: page.goto: Timeout 45000ms exceeded.
+16796,https://www.ospitalitadiocesana.it,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+35359,https://ostelloassisi.com,ok 4 (browser retry)
+14524,https://www.ilcasaledellaquercia.it,browser retry: no image >= 800px (home)
+31648,https://www.lafornace.com,ok 4
+34949,https://www.ascesiresort.it/,ok 4
+4980,https://greenvillage-camping-hotel-assisi.com,ok 2
+6643,https://www.agristar.it,browser retry: no image >= 800px (home)
+18528,https://www.sognidassisi.it,ok 2 (browser retry)
+35866,https://www.casadelvento.com,browser retry: no image >= 800px (home)
+9925,https://www.agriturismosoleluna.it,ok 3
+16441,https://www.allanticamattonata.com,ok 4
+20270,https://www.affittacamereilgranaioassisi.it,ok 3
+20284,https://www.giardinodegliolivi.it,ok 4
+33837,https://www.anticomulinoassisi.com,ok 4 (browser retry)
+19902,https://www.sanmasseoassisi.it,ok 4
+31990,https://www.assisiunica.it,ok 4
+4843,https://www.assisibellavista.it,browser retry: no image >= 600px (home)
+4929,https://greenvillage-camping-hotel-assisi.com,ok 2
+14346,https://ilfruttetodipatriziaassisi.jimdofree.com/,ok 3 (browser retry)
+16343,https://www.ilcanticodisanfrancesco.com,ok 4
+4848,https://www.laterrazzahotel.it,ok 3
+5061,https://www.lecolombe.com,ok 4
+18181,https://www.canticodellecreature.com,ok 4
+4839,https://www.villaelda.com,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+18538,https://www.agriturismolapalazzetta.com,no usable image: only banner-shaped images found (rejected)
+30699,https://www.bvgrandhotelassisi.com,ok 4
+4917,https://www.assisicameredaannamaria.it,browser retry error: page.goto: net::ERR_CONNECTION_RESET at https://www.assisicameredaannamaria.it/
+17633,https://www.bbsandamiano.com,ok 4
+4822,https://www.hoteldaangelo.com,ok 4
+9163,https://www.countryhousegiottoassisi.it/,ok 4
+4853,https://www.legrazieassisi.com,browser retry: no image >= 600px (home)
+9203,https://www.poderedelfalco.it,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+16257,https://www.hotelcenacolo.com,browser retry: no image >= 600px (home + gallery)
+16683,https://www.villabarbarossa.it,ok 4
+14076,https://www.cavalieri.mobi,browser retry: no image >= 800px (home)
+18285,https://www.boscovecchioassisi.it,ok 4
+30484,https://www.casamadreserafina.com/,skipped: domain does not resolve
+31094,https://www.sognodidavidecountryhouse.it,ok 4
+37629,https://www.alcasledegliulivi.it,skipped: domain does not resolve
+16623,https://www.assisium.com,ok 3
+17070,https://www.casaleonori.com,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+18498,https://www.daisy-assisi.com,skipped: domain does not resolve
+18663,https://www.basaletto.it,ok 1 (browser retry)
+6730,https://www.assisicamerecarloni.com,browser retry: no image >= 800px (home + gallery)
+15625,https://www.sanrufinodarce.it,skipped: domain does not resolve
+20033,https://www.casa.francescochiara.it,skipped: domain does not resolve
+4858,https://www.hotelmodernoassisi.com,ok 4
+4863,https://www.assisihoteldaelide.com,ok 4 (browser retry)
+7892,https://www.colledegliolivi.com,no usable image: only banner-shaped images found (rejected)
+18799,https://www.valledifrancesco.it,ok 1 (browser retry)
+4860,https://www.assisihtlsantamaria.it,browser retry error: page.goto: Timeout 45000ms exceeded.
+4906,https://www.hotelmomassisi.it,ok 4
+9176,https://www.cameresantucci.com,ok 4
+10992,https://www.lacasucciadiassisi.it,skipped: domain does not resolve
+17419,https://www.camerelabasilica.it,ok 4
+18918,https://www.lecampanediassisi.it,ok 4
+30606,https://www.camerelabasilica.it,ok 4
+4968,https://www.alzatiecammina.it,ok 4
+7881,https://www.bbassisi.it,ok 1
+17160,https://www.agriturismodolcesentireassisi.it,ok 4
+18638,https://www.madonnadellerose.com,ok 2 (browser retry)
+18778,https://www.assisimagnifica.com,ok 4
+4851,https://www.dalmorogalleryhotel.com,ok 4
+9024,https://www.francescoinassisi.com,ok 3
+9649,https://www.sanpotente.it,ok 1 (browser retry)
+30618,https://www.torrenovassisi.it,browser retry: no image >= 800px (home + gallery)
+9732,https://www.ilborgodmd.it,no usable image: only banner-shaped images found (rejected)
+16910,https://www.appartamentielisa.com,skipped: domain does not resolve
+20313,https://www.assisiprogettogiovani.com,ok 3
+4856,https://www.domuspacis.it,ok 4 (browser retry)
+5068,https://www.hotelfratesole.com,ok 4 (browser retry)
+16957,https://www.raffiori.com,ok 2
+32021,https://www.villaluceassisi.it,ok 4
+4854,https://www.assisihotelantonelli.it,ok 4
+4857,https://www.hotellosangeles.it,ok 3
+4862,https://www.hoteldonnini.it,browser retry: no image >= 600px (home)
+4900,https://www.hotelcristalloassisi.com,skipped: SSL certificate error (error: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAI)
+14547,https://www.lecase.biz,ok 2 (browser retry)
+15245,https://www.agriturismomandriesanpaolo.it,ok 3
+15643,https://www.villaraffaelloassisi.it,ok 4
+18550,https://www.assisibb.it,browser retry error: page.goto: net::ERR_TOO_MANY_REDIRECTS at https://www.assisibb.it/
+19287,https://www.domusangeli.it,ok 4
+32129,https://www.aghouse.it,ok 4
+4974,https://www.hotelpanda.com,no usable image: only banner-shaped images found (rejected)
+7451,https://www.hoteltavolarotonda.com,ok 4
+13358,https://www.poggiofioritoassisi.com,ok 1
+4852,https://www.hotelfratesole.com,ok 4 (browser retry)
+13392,https://www.hotelcladan.it,ok 4
+18853,https://www.fraternadomus.it,ok 4 (browser retry)
+19680,https://www.locandagiustini.com,no usable image: only banner-shaped images found (rejected)
+31681,https://ostellorifugiolefonti.altervista.org,browser retry: no image >= 800px (home)
+4840,https://www.violecountryhotel.it,ok 1
+10910,https://www.residenzacieloterra.com,ok 2
+18068,https://www.lapadronaledelrivo.it,ok 4
+18748,https://www.ilgiardinodegliangeliassisi.it,ok 4
+18855,https://www.residenzailrivo.com,skipped: domain does not resolve
+19223,https://www.ilcasaledimonica.it,ok 3
+19409,https://www.ilcasaledimonica.it,ok 3
+32842,https://eccociqua.casa,ok 1 (browser retry)
+4867,https://hotelfontanellaassisi.com/,ok 2
+30905,https://www.ilgiardinodegliangeliassisi.it,ok 4
+32833,https://www.lucidiassisi.it,ok 2
+4933,https://www.ristorante75.it,skipped: domain does not resolve
+6648,https://www.ilquercione.it,ok 1 (browser retry)
+10437,https://www.ciancaleonivacanze.it,browser retry error: page.goto: Timeout 45000ms exceeded.
+15576,https://www.residenzairicordi.com,ok 2
+5045,https://www.lesilve.it,ok 4
+7902,https://www.ilsentierodiarmenzano.it,browser retry: no image >= 600px (home)
+17159,https://www.residenzadicampagna.it,skipped: domain does not resolve
+4865,https://www.hotelvillaverdeassisi.com,ok 4
+4866,https://www.ostellovictorcenter.com,ok 3 (browser retry)
+5074,https://www.agriturismoilpodere.com,ok 4
+6646,https://www.agriturismoinassisi.it,ok 4
+31117,https://www.ilfienilediassisi.com,ok 4
+35325,https://ilgiardinodeicieliegi.it,skipped: domain does not resolve
+15089,https://www.vallediassisi.com,ok 1
+30728,https://www.bellassisi.it,ok 4
+4977,https://www.malvarina.it,browser retry: no image >= 800px (home)
+15040,https://www.agriturismovillavaldolivi.it,ok 4
+18977,https://www.assisiumanticadimora.octosite.net,browser retry error: page.goto: net::ERR_CONNECTION_REFUSED at https://www.assisiumanticadimora.octosite.net/
+7719,https://www.ostellovictorcenter.com,ok 3 (browser retry)
+18522,https://www.torrettadassisi.it,skipped: domain does not resolve
+30187,https://www.borgodegliangeli.com/,ok 4 (browser retry)
+37408,https://essentiaassisi.it/,ok 4
+4995,https://www.villagabbiano.it,browser retry: no image >= 800px (home)
+18283,https://www.ilpoderedifrancesco.com,ok 1
+18281,https://www.laviafrancigena-assisi.it,ok 4
