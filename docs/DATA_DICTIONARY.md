@@ -68,3 +68,6 @@ Only images at least 800 px wide are kept. The browser retry accepts 600 px or m
 - the 2026-11-13 Fora capture
 - Fora_Wedding_Notion_v3
 - the 11-property shortlist
+
+## data/public/link_overrides.csv
+`register_id, action, url, reason, checked_on`. Corrections to the website a guest sees. `hide` removes the link (dead domain, hijacked site, placeholder); `replace` shows `url` instead. The register's own value in `inventory.csv` is left unchanged. The 25 "did not resolve" rows come from the 2026-12-16 photo pass (`photos_status.csv`); the others were read by hand on the date shown.

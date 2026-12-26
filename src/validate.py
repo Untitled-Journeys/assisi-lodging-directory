@@ -96,6 +96,19 @@ def validate(root):
             if not (c.get("reason") or "").strip():
                 e(f"photo_cover: {c['register_id']} has no reason")
 
+    links_p = pub / "link_overrides.csv"
+    if links_p.exists():
+        seen = set()
+        for o in csv.DictReader(open(links_p, encoding="utf-8")):
+            rid = o["register_id"]
+            if rid not in ids or rid in seen:
+                e(f"link_overrides: {rid} unknown or repeated")
+            seen.add(rid)
+            if o["action"] not in ("hide", "replace") or (o["action"] == "replace") != o["url"].startswith("https://"):
+                e(f"link_overrides: {rid} needs action hide (no url) or replace (https url)")
+            if not o["reason"].strip() or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", o["checked_on"]):
+                e(f"link_overrides: {rid} needs a reason and a date")
+
     for f in sorted(pub.rglob("*")):
         if f.is_file() and f.suffix in (".csv", ".json", ".md", ".txt"):
             for n, line in enumerate(open(f, encoding="utf-8", errors="ignore"), 1):

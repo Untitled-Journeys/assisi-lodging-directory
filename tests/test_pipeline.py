@@ -1,10 +1,11 @@
 """Run: python3 -I -m unittest discover -s tests -v   (from the project root)"""
-import csv, shutil, sys, tempfile, unittest
+import csv, json, os, re, shutil, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import build_inventory as b  # noqa: E402
+import build_site as site  # noqa: E402
 import validate as v  # noqa: E402
 
 
@@ -55,6 +56,31 @@ class PublicData(unittest.TestCase):
         rows = list(csv.DictReader(open(ROOT / "data/public/inventory.csv")))
         self.assertGreater(len(rows), 400)  # Assisi register size; 442 on 2026-12-16
         self.assertTrue(all(r["register_snapshot"] for r in rows))
+
+
+class GuestPage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        os.environ["UJ_PHOTO_BASE"] = "none"
+        site.main()
+        cls.html = open(site.OUT, encoding="utf-8").read()
+        cls.data = json.loads(re.search(r"const D=(\[.*?\]), INTAKE=", cls.html, re.S).group(1))
+        cls.by_id = {x["id"]: x for x in cls.data}
+
+    def test_no_supplier_words_outside_the_booking_link(self):
+        rest = self.html.replace(site.html.escape(site.INTAKE_URL, quote=True), "")
+        self.assertIsNone(re.search(r"\bfora\b|foratravel|commission|advisor portal", rest, re.I))
+
+    def test_hidden_links_are_not_on_the_page(self):
+        for o in csv.DictReader(open(ROOT / "data/public/link_overrides.csv", encoding="utf-8")):
+            self.assertEqual(self.by_id[o["register_id"]]["w"], o["url"])
+
+    def test_only_the_venue_is_marked_as_venue(self):
+        self.assertEqual([x["n"] for x in self.data if x["v"]], ["Castello di Petrata"])
+
+    def test_page_stays_out_of_search(self):
+        self.assertIn('content="noindex, nofollow"', self.html)
+        self.assertNotRegex(self.html, r"__[A-Z_]+__")
 
 
 if __name__ == "__main__":
