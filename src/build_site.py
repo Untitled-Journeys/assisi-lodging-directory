@@ -3,7 +3,8 @@
 Reads data/public/*.csv only. Photos are referenced by relative path
 (../assets/photos/...), so they show only where the git-ignored photo folder exists
 (Mikkoh's Mac). Optional: data/private/perks.csv (register_id,perk,conditions,verified_on)
-adds "Untitled Journeys perks". Never writes the words Fora or commission into the page.
+adds "Untitled Journeys perks"; rates.csv and comparisons.csv add prices (columns in
+docs/DATA_DICTIONARY.md). guard() stops the build if commission, payout or Fora reach the page.
 """
 import csv, json, os, html, datetime, re
 
@@ -41,7 +42,7 @@ NAME_MAP = os.path.join(ROOT, 'site', 'name_map.csv')
 SMALL = {'di', 'del', 'della', 'degli', 'e', 'la', 'il', 'le', 'lo', 'dei', 'delle', 'da', 'in', 'a', "d'"}
 
 def title(s):
-    w = s.lower().split()
+    w = re.sub(r'\bs\.(?=[a-z])', 's. ', s.lower()).split()  # S.MASSEO -> S. Masseo
     out = ' '.join(x if (i and x in SMALL) else x[:1].upper() + x[1:] for i, x in enumerate(w))
     out = re.sub(r"\b([A-Za-z]{1,4})'([a-z])", lambda m: m.group(1) + "'" + m.group(2).upper(), out)  # L'Oasi, D'Assisi
     out = re.sub(r'\b(?:[A-Za-z]\.){2,}', lambda m: m.group(0).upper(), out)  # D.M.D.
@@ -74,6 +75,32 @@ def stars(s):
     if 'chiav' in s: return f'{n} keys'
     return '★' * n + (' L' if s.strip().endswith('L') else '')
 
+RATE_COLS = ['register_id', 'channel', 'room', 'nights', 'currency', 'nightly', 'total', 'tax_basis', 'refundable', 'package', 'checked_on', 'source']
+COMP_COLS = ['register_id', 'room', 'nights', 'our_total', 'platform', 'their_total', 'refundable', 'package', 'note', 'checked_on', 'source']
+# Words and patterns that must never reach a guest. The booking link is removed before the check.
+BLOCKED = re.compile(r"commission|pay-?out|\badvisor|\bfora\b|foratravel|\bIATA\b|net rate|\brebate|booking instructions|\d(?:\.\d+)?\s?[-–]\s?\d+(?:\.\d+)?\s?%", re.I)
+
+def guard(page, intake=INTAKE_URL):
+    m = BLOCKED.search(page.replace(html.escape(intake, quote=True), ''))
+    if m:
+        raise SystemExit(f'BLOCKED: "{m.group(0)}" must not appear on the guest page')
+
+def private(name, cols, ids):
+    """Rows of data/private/<name>, or none. Refuses any column or property it does not know."""
+    p = os.path.join(ROOT, 'data', 'private', name)
+    if not os.path.exists(p): return []
+    with open(p, encoding='utf-8') as f:
+        rd = csv.DictReader(f); rows = list(rd)
+    if rd.fieldnames != cols: raise SystemExit(f'{name}: columns must be exactly {cols}')
+    for r in rows:
+        if r['register_id'] not in ids or not r['source'].strip() or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', r['checked_on']):
+            raise SystemExit(f'{name}: {r["register_id"]} needs a known property, a source and a date')
+    return rows
+
+def saving(ours, theirs):
+    """Percent our total is below (+) or above (-) the other site's total."""
+    return round((theirs - ours) / theirs * 100, 1)
+
 def main():
     inv = list(csv.DictReader(open(os.path.join(PUB, 'inventory.csv'), encoding='utf-8')))
     photos = {}
@@ -92,6 +119,16 @@ def main():
     if os.path.exists(pf):
         for p in csv.DictReader(open(pf, encoding='utf-8')):
             perks.setdefault(p['register_id'], []).append([p['perk'], p.get('conditions', ''), p.get('verified_on', '')])
+    ids = {r['register_id'] for r in inv}
+    rates, comps = {}, {}
+    for p in private('rates.csv', RATE_COLS, ids):
+        rates.setdefault(p['register_id'], []).append({'h': p['channel'], 'r': p['room'], 'n': int(p['nights']), 'c': p['currency'], 'p': float(p['nightly']),
+            't': float(p['total']), 'x': p['tax_basis'], 'f': p['refundable'], 'k': p['package'], 'd': p['checked_on']})
+    for v in rates.values(): v.sort(key=lambda x: (x['n'], x['t']))
+    for p in private('comparisons.csv', COMP_COLS, ids):
+        o, t = float(p['our_total']), float(p['their_total'])
+        comps.setdefault(p['register_id'], []).append({'r': p['room'], 'n': int(p['nights']), 'o': o, 'h': p['platform'], 't': t, 's': saving(o, t),
+            'f': p['refundable'], 'k': p['package'], 'z': p['note'], 'd': p['checked_on']})
     # Website overrides (data/public/link_overrides.csv): hide dead or hijacked sites, or replace a stale one.
     links = {o['register_id']: o for o in csv.DictReader(open(os.path.join(PUB, 'link_overrides.csv'), encoding='utf-8'))}
     rows, changed = [], []
@@ -110,18 +147,20 @@ def main():
                      's': stars(r['stars']), 'a': r['address'], 'w': site, 'tel': '' if site else r['phone'], 'v': r['register_id'] == VENUE_ID,
                      'm': int(float(dm)) if dm else None, 'c': r['historic_centre'] == 'Y',
                      'pk': bool(key), 'y': MEGAN.get(key, ''), 'lat': r['lat'], 'lng': r['lng'],
-                     'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], [])})
+                     'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], []),
+                     'r': rates.get(r['register_id'], []), 'q': comps.get(r['register_id'], [])})
     with open(NAME_MAP, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f); w.writerow(['register_id', 'type', 'register_name', 'display_name', 'rule']); w.writerows(changed)
     snap = max((r['register_snapshot'] for r in inv), default='')
     tpl = open(os.path.join(ROOT, 'site', 'template.html'), encoding='utf-8').read()
     data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = (tpl.replace('__DATA__', data).replace('__INTAKE__', html.escape(INTAKE_URL, quote=True))
-               .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(rows)))
+               .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(rows))).replace('__PRICED__ have prices so far.', f'{len(rates)} have prices so far.' if rates else '')
                .replace('__PHOTO_NOTE__', " Photos come from each property's own website." if any(x['p'] for x in rows) else ''))
+    guard(page)
     open(OUT, 'w', encoding='utf-8').write(page)
     print(f'site/index.html: {len(rows)} properties, {sum(1 for x in rows if x["p"])} with photos, '
-          f'{sum(1 for x in rows if x["b"])} with perks; {len(changed)} display names changed (site/name_map.csv)')
+          f'{sum(1 for x in rows if x["b"])} with perks, {len(rates)} with prices, {len(comps)} compared; {len(changed)} display names changed (site/name_map.csv)')
 
 if __name__ == '__main__':
     main()

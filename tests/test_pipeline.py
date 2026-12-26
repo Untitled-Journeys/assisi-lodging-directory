@@ -91,6 +91,36 @@ class GuestPage(unittest.TestCase):
         self.assertIn('content="noindex, nofollow"', self.html)
         self.assertNotRegex(self.html, r"__[A-Z_]+__")
 
+    def test_commission_cannot_reach_the_page(self):
+        site.guard(self.html)
+        for bad in ("Commission", "Est. net after payout", "ask your advisor", "Fora", "8.06-11.23%", "IATA 123", "View booking instructions"):
+            with self.assertRaises(SystemExit, msg=bad):
+                site.guard(self.html.replace("</main>", f"<p>{bad}</p></main>"))
+
+    def test_private_files_refuse_extra_columns(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "data/private"
+            p.mkdir(parents=True)
+            row = dict.fromkeys(site.RATE_COLS, "x") | {"register_id": "1", "checked_on": "2026-11-26"}
+            old, site.ROOT = site.ROOT, d
+            try:
+                for cols, ok in ((site.RATE_COLS, True), (site.RATE_COLS + ["commission"], False)):
+                    with open(p / "rates.csv", "w", encoding="utf-8", newline="") as f:
+                        w = csv.DictWriter(f, cols, restval="9")
+                        w.writeheader()
+                        w.writerow(row)
+                    if ok:
+                        self.assertEqual(len(site.private("rates.csv", site.RATE_COLS, {"1"})), 1)
+                    else:
+                        with self.assertRaises(SystemExit):
+                            site.private("rates.csv", site.RATE_COLS, {"1"})
+            finally:
+                site.ROOT = old
+
+    def test_saving_is_against_the_other_site(self):
+        self.assertEqual(site.saving(489.06, 533.34), 8.3)
+        self.assertEqual(site.saving(469.16, 421.32), -11.4)
+
 
 if __name__ == "__main__":
     unittest.main()

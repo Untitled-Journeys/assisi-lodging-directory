@@ -57,6 +57,9 @@ Only images at least 800 px wide are kept. The browser retry accepts 600 px or m
 | File | Columns / content |
 |---|---|
 | fora_layer.csv | register_id, name, fora_listing_ids (ASSISI-NNN), fora_portal_ids (portal UUIDs), fora_match_method (`auto:domain`, `auto:name+street`, `auto:name`, `manual`), uj_perks, uj_perks_verified_on, uj_perks_note, fora_capture_date |
+| rates.csv | register_id, channel (`us`, or the name of the other site), room, nights (2 = 28 to 30 May, 4 = 27 to 31 May), currency, nightly, total, tax_basis (`total_incl`: nightly before taxes, total with taxes and fees; `all_incl`: nightly is the total divided by nights; `not_stated`; `local_extra`), refundable (Y/N/blank = not stated), package (Y = transport must be part of the trip), checked_on, source |
+| comparisons.csv | register_id, room, nights, our_total, platform, their_total, refundable, package, note, checked_on, source. Same room, dates and cancellation terms only. The page works out the percentage |
+| perks.csv | register_id, perk, conditions, verified_on |
 | review_decisions.csv | fora_id, decision (matched/open), register_id, related_register_ids, decided_on, evidence |
 | review_queue.csv | Fora listings still unresolved, with reason and candidates |
 | snapshots/fora_YYYY-MM-DD.json, `_diff.json`, status.json | daily read-only portal snapshots (once enabled) |
@@ -71,3 +74,6 @@ Only images at least 800 px wide are kept. The browser retry accepts 600 px or m
 
 ## data/public/link_overrides.csv
 `register_id, action, url, reason, checked_on`. Corrections to the website a guest sees. `hide` removes the link (dead domain, hijacked site, placeholder); `replace` shows `url` instead. The register's own value in `inventory.csv` is left unchanged. The 25 "did not resolve" rows come from the 2026-12-16 photo pass (`photos_status.csv`); the others were read by hand on the date shown.
+
+### Commission never reaches the page
+`rates.csv` and `comparisons.csv` accept only the columns above, so a commission or payout column stops the build. `guard()` in `src/build_site.py` then checks the finished page for commission, payout, percentage ranges and Fora's name, and stops the build if it finds one. Do not use the "USD / night (est.)" column of the lodging sheet for our own rates: it is worked out after payout.

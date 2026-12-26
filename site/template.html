@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Where to stay in Assisi · Megan & Christian · Untitled Journeys</title>
-<meta name="claude:search" content="A guest lodging directory for a wedding weekend in Assisi, Italy. Guests browse the places in the official lodging register, filter by type and drive time to the venue, and open one for its address, website and map. A search box leads the page, with a list beside a map that zooms, in white and pale blue.">
+<meta name="claude:search" content="A guest lodging directory for a wedding weekend in Assisi, Italy. Guests browse the places in the official lodging register, filter by type, drive time and price, and open one for its prices, perks, address, website and map. A search box leads the page, with a list beside a map that zooms, in white and pale blue.">
 <link rel="stylesheet" href="uj-design-system-v1_1_0.css">
 <style>
 /* Page composition only. Visual values come from the UJ design system v1.1.0. Spacing uses its 4px scale. */
@@ -71,6 +71,30 @@ body{overflow-x:clip}
 .row .y{display:block;margin-top:var(--space-2);font-family:var(--font-editorial);font-size:1rem;line-height:1.5;color:var(--color-text-2)}
 .row .t{text-align:right;font-size:.8125rem;line-height:1.3;color:var(--color-text-muted);white-space:nowrap}
 .row .t strong{display:block;font-size:1.0625rem;font-weight:600;color:var(--uj-ink);font-variant-numeric:tabular-nums}
+.row .pr{display:block;margin-top:var(--space-2);font-size:.875rem;line-height:1.45;color:var(--color-text-2)}
+.row .pr strong{font-size:1.125rem;font-weight:600;color:var(--uj-ink);font-variant-numeric:tabular-nums}
+.row .cmp{display:block;margin-top:2px;font-size:.875rem;color:var(--color-text-2)}
+.cmp.less,.less{color:#1d5a43!important;font-weight:600}
+.gh small{display:block;margin-top:2px;font-size:.8125rem;font-weight:400;line-height:1.5;color:var(--color-text-2)}
+.dl h3{margin:var(--space-6) 0 0;font:600 1.0625rem var(--font-sans);color:var(--uj-ink)}
+.dl h3+p,.dl .fine{margin-top:var(--space-1);font-size:.875rem;line-height:1.5;color:var(--color-text-muted)}
+.dl .fine{margin-top:var(--space-3)}
+.pt{list-style:none;margin:var(--space-3) 0 0;padding:0}
+.pt li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--space-4);padding:var(--space-3) 0;border-top:1px solid var(--uj-line);font-size:.9375rem;line-height:1.4}
+.pt small{display:block;margin-top:2px;font-size:.8125rem;color:var(--color-text-muted)}
+.pt .a{text-align:right;font-variant-numeric:tabular-nums}
+.pt .a strong{display:block;font-size:1.125rem;font-weight:600;color:var(--uj-ink)}
+.pt+details{border-top:1px solid var(--uj-line)}
+.dl summary{display:flex;align-items:center;min-height:44px;font-size:.9375rem;font-weight:600;color:var(--color-link);cursor:pointer}
+.dl details .pt{margin-top:0}
+.vip{margin-top:var(--space-8);padding:var(--space-6);border-radius:var(--radius-md);background:var(--uj-mist);scroll-margin-top:96px}
+.vip h2{font-size:1.75rem;line-height:1.15}
+.vip ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-5);list-style:none;margin:var(--space-5) 0 0;padding:0}
+.vip b,.vl b{display:block;font-size:1rem;color:var(--uj-ink)}
+.vip li,.vl li{font-size:.9375rem;line-height:1.5;color:var(--color-text-2)}
+.vip li span,.vl span{display:block;margin-top:var(--space-1)}
+.vl{list-style:none;margin:var(--space-3) 0 0;padding:0;display:grid;gap:var(--space-3)}
+.jump{font-weight:600}
 .badge{display:inline-block;margin-left:var(--space-2);padding:2px 10px;border-radius:var(--radius-pill);background:var(--uj-sky);color:var(--uj-harbor);font-size:.75rem;font-weight:600;vertical-align:2px;white-space:nowrap}
 .empty{padding:var(--space-7) var(--space-5);text-align:center}
 .empty h3{font-size:1.25rem}
@@ -118,6 +142,7 @@ footer{margin-top:var(--space-8);padding:var(--space-7) 0;border-top:1px solid v
 .notes h2{font:600 1rem var(--font-sans);color:var(--uj-ink);margin:0 0 var(--space-2)}
 footer .wrap>p{max-width:90ch}
 @media(max-width:900px){
+.vip ul{grid-template-columns:1fr 1fr}
 .nav-links{display:none}.nav{padding-left:20px;min-height:60px}
 .intro{padding-top:var(--space-6)}.intro .lead{font-size:1rem}
 .hero{padding-bottom:var(--space-5)}
@@ -126,6 +151,7 @@ footer .wrap>p{max-width:90ch}
 .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(clamp(16px,4vw,48px)*-1);padding:2px clamp(16px,4vw,48px);scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .selects{display:grid;grid-template-columns:1fr 1fr}
+.selects .sel:last-child{grid-column:1/-1}
 .sel{max-width:none}
 .work{grid-template-columns:minmax(0,1fr)}
 .mapbox{display:none;position:relative;top:0;height:calc(100dvh - 190px);min-height:380px}
@@ -134,7 +160,7 @@ footer .wrap>p{max-width:90ch}
 .row,.gh{padding-inline:var(--space-4)}.row{column-gap:var(--space-4)}
 .dl{padding-inline:var(--space-5)}
 }
-@media(max-width:480px){.dl dl div{grid-template-columns:7em minmax(0,1fr)}.sbox input{padding-left:46px;font-size:1rem}.sbox svg{left:16px}.badge{margin:var(--space-1) 0 0;display:table}.sort label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sort select{font-size:1rem;padding-left:14px;padding-right:34px;background-position:right 12px center}.status{gap:var(--space-2)}}
+@media(max-width:480px){.vip{padding:var(--space-5)}.vip ul{grid-template-columns:1fr}.dl dl div{grid-template-columns:7em minmax(0,1fr)}.sbox input{padding-left:46px;font-size:1rem}.sbox svg{left:16px}.badge{margin:var(--space-1) 0 0;display:table}.sort label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.sort select{font-size:1rem;padding-left:14px;padding-right:34px;background-position:right 12px center}.status{gap:var(--space-2)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -147,7 +173,7 @@ footer .wrap>p{max-width:90ch}
   <div class="wrap intro">
     <p class="muted" style="font-size:.9375rem;font-weight:600">Megan &amp; Christian, Assisi, 28–30 May 2027</p>
     <h1 class="display">Where to stay for the wedding<span class="dot-r">.</span></h1>
-    <p class="lead">Search __COUNT__ places around Assisi and see how far each one is from Castello di Petrata, the wedding venue.</p>
+    <p class="lead">Search __COUNT__ places around Assisi and see how far each one is from Castello di Petrata, the wedding venue. __PRICED__ have prices so far. <a class="jump" href="#vip">What you get when you book with us</a></p>
   </div>
 </header>
 
@@ -168,10 +194,11 @@ footer .wrap>p{max-width:90ch}
       <div class="selects">
         <div class="sel"><label for="drive">Drive to the venue</label><select id="drive"></select></div>
         <div class="sel"><label for="area">Area</label><select id="area"></select></div>
+        <div class="sel"><label for="price">Prices and perks</label><select id="price"></select></div>
       </div>
     </div>
     <h2 class="sr">Places to stay</h2>
-    <div class="status"><p id="count" role="status"></p><button class="link" id="reset" type="button" hidden>Clear all</button><div class="sel sort"><label for="sort">Sort by</label><select id="sort"><option value="best">Recommended first</option><option value="near">Closest to the venue</option><option value="az">Name, A to Z</option></select></div></div>
+    <div class="status"><p id="count" role="status"></p><button class="link" id="reset" type="button" hidden>Clear all</button><div class="sel sort"><label for="sort">Sort by</label><select id="sort"><option value="best">Recommended first</option><option value="low">Lowest total price</option><option value="near">Closest to the venue</option><option value="az">Name, A to Z</option></select></div></div>
     <div class="work" id="work">
       <div><ul class="list" id="list"></ul><div class="more"><button class="btn btn-ghost" id="more" type="button">Show 30 more</button></div></div>
       <section class="mapbox" id="mapbox" aria-label="Map of the results">
@@ -182,12 +209,13 @@ footer .wrap>p{max-width:90ch}
         <div class="pop" id="pop" hidden></div>
       </section>
     </div>
+    <section class="vip" id="vip" aria-labelledby="vip-h"><h2 id="vip-h">VIP service when you book with us</h2><ul id="vips"></ul></section>
   </div>
 </main>
 
 <footer><div class="wrap">
   <div class="notes">
-    <div><h2>Booking is up to you</h2><p>You can book directly with any place here. Untitled Journeys is a travel business run by Mikkoh, a fellow guest, and asking us to book is optional. Asking does not hold a room. Rates and availability are confirmed before anything is booked.</p></div>
+    <div><h2>Booking is up to you</h2><p>You can book directly with any place here. Untitled Journeys is a travel business run by Mikkoh, a fellow guest, and asking us to book is optional. Asking does not hold a room. Prices here were checked on the dates shown and can change. We confirm the price and the room with you before anything is booked.</p></div>
     <div><h2>Your privacy</h2><p>This page has no form and sets no cookies of its own. "Ask us to book" opens our booking partner's secure form on its own website, and its privacy terms apply there. Only send us what you want us to use to find you a room.</p></div>
     <div><h2>More than eight of you?</h2><p>For a group larger than eight, email untitledjourneys@gmail.com so we can check rooms together.</p></div>
   </div>
@@ -206,7 +234,16 @@ const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLo
 const GROUPS=['Hotels','B&Bs and guest rooms','Farm stays','Apartments and houses','Religious guesthouses','Hostels and camping'];
 // Words guests type that the register does not use. Matched as whole search terms.
 const ALSO={'Farm stays':'agriturismo farm farmhouse farmstay countryside agritourism','B&Bs and guest rooms':'bnb bed and breakfast rooms','Apartments and houses':'flat apartment house villa self catering','Religious guesthouses':'convent monastery religious pilgrim','Hostels and camping':'hostel camping campsite','Hotels':'hotel'};
-const st={q:'',g:'',d:0,f:'',sort:'best',shown:PAGE,sel:null};
+// What every guest who books with us gets. Wording is Mikkoh's to confirm.
+const VIP=[['We find and book your room','Tell us your dates and who is coming. We check what is free, and book the room you choose.'],['We compare prices first','We check our price against other booking sites, and tell you when another site is cheaper.'],['We speak to the hotel for you','We pass on your arrival time and requests. The hotel decides what it can do.'],['One person to write to','Questions about your stay or airport transfers go to Mikkoh, not to Megan and Christian.']];
+const vip=()=>VIP.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
+const PF=[['','Any'],['p','With a price'],['s','Lower price with us'],['b','With perks']],pf={p:x=>x.r.length,s:x=>x.q.some(c=>c.s>=1),b:x=>x.b.length};
+const money=(v,c)=>(c==='EUR'?'€':'$')+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const STAY={2:'28 to 30 May',4:'27 to 31 May'},day=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const TAX={total_incl:['before taxes','with taxes and fees'],not_stated:['','taxes may be extra'],all_incl:['average, with taxes','with taxes and fees'],local_extra:['','local charges may be extra']};
+const ours=x=>x.r[0]?.h==='us',low=x=>ours(x)?x.r[0].n*1e6+x.r[0].t:x.r.length?1e8:1e9;
+const versus=c=>c.s>=1?`${Math.round(c.s)}% less with us than on ${c.h}`:c.s<=-1?`${Math.round(-c.s)}% cheaper on ${c.h}`:`About the same as ${c.h}`;
+const st={q:'',p:'',g:'',d:0,f:'',sort:'best',shown:PAGE,sel:null};
 for(const x of D){
   x.kn=norm(x.n);
   x.kt=norm([x.t.replace('B&B','bnb'),x.g.replace('B&Bs','bnb'),ALSO[x.g],x.s.includes('★')?x.s.split('★').length-1+'star':x.s.replace(/ (?=sunfl)/,''),x.pk?'recommended megan christian':'',x.v?'wedding venue':''].join(' '));
@@ -244,25 +281,31 @@ function score(x,p){ // name matches beat area, type and street matches
   for(const w of p.t)s+=x.kn.split(' ').some(k=>k.startsWith(w))?10:(' '+x.kf).includes(' '+w)?6:(' '+x.kt).includes(' '+w)?5:1;
   return s+(x.pk?3:0);
 }
-const pass=(x,p,skip)=>p.t.every(w=>hit(x,w))&&(!p.max||(x.m!=null&&x.m<=p.max))&&(skip==='g'||!st.g||x.g===st.g)&&(skip==='d'||!st.d||(x.m!=null&&x.m<=st.d))&&(skip==='f'||!st.f||x.f===st.f);
+const pass=(x,p,skip)=>p.t.every(w=>hit(x,w))&&(!p.max||(x.m!=null&&x.m<=p.max))&&(skip==='g'||!st.g||x.g===st.g)&&(skip==='d'||!st.d||(x.m!=null&&x.m<=st.d))&&(skip==='f'||!st.f||x.f===st.f)&&(skip==='p'||!st.p||pf[st.p](x));
 const az=(a,b)=>a.n.localeCompare(b.n), away=x=>x.v?-1:x.m??999, near=(a,b)=>away(a)-away(b)||az(a,b);
 let P=parse(''),R=[];
 function compute(){
   P=query();R=D.filter(x=>pass(x,P));
-  R.sort(st.sort==='az'?az:st.sort==='near'?near:P.t.length?(a,b)=>score(b,P)-score(a,P)||near(a,b):(a,b)=>b.pk-a.pk||near(a,b));
+  R.sort(st.sort==='az'?az:st.sort==='low'?(a,b)=>low(a)-low(b)||near(a,b):st.sort==='near'?near:P.t.length?(a,b)=>score(b,P)-score(a,P)||near(a,b):(a,b)=>b.pk-a.pk||near(a,b));
 }
 const rate=x=>x.s.includes('★')?`${x.s.split('★').length-1}-star`:x.s;
 const kind=x=>[rate(x)?x.t+', '+rate(x):x.t,x.f].map(esc).join(' · ');
 const time=x=>x.v?'<strong>Venue</strong>':x.m!=null?`<strong>${x.m} min</strong>drive`:'Drive time<br>not listed';
-function row(x,quote){
-  return `<li><button type="button" class="row${x.p[0]?' ph':''}${st.sel===x.id?' on':''}" data-id="${esc(x.id)}">${x.p[0]?`<img src="${esc(x.p[0])}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}${x.pk&&!quote?'<span class="badge">Recommended</span>':''}${x.b.length?'<span class="badge">Untitled Journeys perks</span>':''}</b><span class="m">${kind(x)}</span>${quote?`<span class="y">“${esc(x.y)}”</span>`:''}</span><span class="t">${time(x)}</span></button></li>`;
+function price(x){
+  const r=x.r[0];if(!r)return '';
+  const c=x.q[0];
+  return `<span class="pr">${x.r.length>1?'From ':''}<strong>${money(r.t,r.c)}</strong> total · ${money(r.p,r.c)} a night<br>${r.n} nights, ${esc(r.r)}${r.h==='us'?'':`. Price on ${esc(r.h)}`}</span>${c?`<span class="cmp${c.s>=1?' less':''}">${esc(versus(c))}</span>`:''}`;
 }
-const active=()=>st.q.trim()||st.g||st.d||st.f;
+function row(x,quote){
+  return `<li><button type="button" class="row${x.p[0]?' ph':''}${st.sel===x.id?' on':''}" data-id="${esc(x.id)}">${x.p[0]?`<img src="${esc(x.p[0])}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}${x.pk&&!quote?'<span class="badge">Recommended</span>':''}${x.b.length?'<span class="badge">Untitled Journeys perks</span>':''}</b><span class="m">${kind(x)}</span>${quote?`<span class="y">“${esc(x.y)}”</span>`:''}${price(x)}</span><span class="t">${time(x)}</span></button></li>`;
+}
+const BASIS='Prices are for one adult in one room, checked 26 and 27 November 2026. They can change until you book.';
+const active=()=>st.q.trim()||st.g||st.d||st.f||st.p;
 function render(fitMap=true){
   compute();
-  const a=active(),lead=!a&&st.sort==='best',top=lead?R.filter(x=>x.pk):[],rest=lead?R.filter(x=>!x.pk):R,show=rest.slice(0,st.shown);
-  $('list').innerHTML=R.length?(top.length?`<li class="gh">Recommended by Megan and Christian</li>${top.map(x=>row(x,1)).join('')}<li class="gh">All other places, closest to the venue first</li>`:'')+show.map(x=>row(x)).join(''):empty();
-  const bits=[];if(P.fix.length)bits.push(`Showing matches for “${esc(P.t.join(' '))}”`);else if(P.max)bits.push(`Within ${P.max} minutes of the venue`);
+  const a=active(),lead=!a&&st.sort==='best',top=lead?R.filter(x=>x.pk):[],mid=lead?R.filter(x=>!x.pk&&(x.r.length||x.b.length)).sort((a,b)=>low(a)-low(b)):[],rest=lead?R.filter(x=>!x.pk&&!mid.includes(x)):R,show=rest.slice(0,st.shown);
+  $('list').innerHTML=R.length?(top.length?`<li class="gh">Recommended by Megan and Christian${mid.length?`<small>${BASIS}</small>`:''}</li>${top.map(x=>row(x,1)).join('')}${mid.length?`<li class="gh">More places with prices or perks</li>${mid.map(x=>row(x)).join('')}`:''}<li class="gh">All other places, closest to the venue first</li>`:'')+show.map(x=>row(x)).join(''):empty();
+  const bits=[];if(P.fix.length)bits.push(`Showing matches for “${esc(P.t.join(' '))}”`);else if(P.max)bits.push(`Within ${P.max} minutes of the venue`);else if(st.p||st.sort==='low')bits.push(BASIS);
   $('count').innerHTML=`${R.length===D.length?`${D.length} places`:R.length===1?'1 place':`${R.length} places`}${bits.length?`<small>${bits[0]}</small>`:''}`;
   $('reset').hidden=!a;$('more').hidden=rest.length<=st.shown;
   $('more').textContent=`Show ${Math.min(PAGE,rest.length-st.shown)} more`;
@@ -273,10 +316,10 @@ function render(fitMap=true){
 }
 function empty(){
   const o=[];
-  if(st.q.trim()&&(st.g||st.d||st.f))o.push(['keepq','Keep the search, clear filters']);
-  if(st.d)o.push(['nod','Any drive time']);if(st.f)o.push(['nof','Any area']);
+  if(st.q.trim()&&(st.g||st.d||st.f||st.p))o.push(['keepq','Keep the search, clear filters']);
+  if(st.d)o.push(['nod','Any drive time']);if(st.f)o.push(['nof','Any area']);if(st.p)o.push(['nop','With or without a price']);
   if(st.q.trim())o.push(['noq','Clear the search']);
-  return `<li class="empty"><h3>No places match</h3><p>${st.q.trim()?`Nothing fits “${esc(st.q.trim())}”${st.g||st.d||st.f?' with these filters':''}. Try part of a name, a street, or a type such as “farm stay”.`:'These filters rule out every place. Loosen one to see more.'}</p><div>${o.map(([k,t])=>`<button type="button" class="chip" data-fix="${k}">${t}</button>`).join('')}</div></li>`;
+  return `<li class="empty"><h3>No places match</h3><p>${st.q.trim()?`Nothing fits “${esc(st.q.trim())}”${st.g||st.d||st.f||st.p?' with these filters':''}. Try part of a name, a street, or a type such as “farm stay”.`:'These filters rule out every place. Loosen one to see more.'}</p><div>${o.map(([k,t])=>`<button type="button" class="chip" data-fix="${k}">${t}</button>`).join('')}</div></li>`;
 }
 function chips(){
   const base=D.filter(x=>pass(x,P,'g')),n=g=>base.filter(x=>!g||x.g===g).length,h=['',...GROUPS];
@@ -288,8 +331,9 @@ function selects(){
   const bd=D.filter(x=>pass(x,P,'d')),bf=D.filter(x=>pass(x,P,'f'));
   $('drive').innerHTML='<option value="0">Any distance</option>'+[10,15,20,30].map(m=>`<option value="${m}">Up to ${m} min (${bd.filter(x=>x.m!=null&&x.m<=m).length})</option>`).join('');$('drive').value=st.d;
   $('area').innerHTML='<option value="">All areas</option>'+AREAS.map(a=>`<option value="${esc(a)}">${esc(a)} (${bf.filter(x=>x.f===a).length})</option>`).join('');$('area').value=st.f;
+  const bp=D.filter(x=>pass(x,P,'p'));$('price').innerHTML=PF.map(([k,t])=>`<option value="${k}">${t}${k?` (${bp.filter(pf[k]).length})`:''}</option>`).join('');$('price').value=st.p;
 }
-function reset(keep){st.g='';st.d=0;st.f='';if(!keep){st.q='';$('q').value=''}st.shown=PAGE;render()}
+function reset(keep){st.g='';st.d=0;st.f='';st.p='';if(!keep){st.q='';$('q').value=''}st.shown=PAGE;render()}
 /* ---- Search suggestions ---- */
 let S=[],si=-1;
 function suggest(){
@@ -327,12 +371,13 @@ function toResults(){if(matchMedia('(max-width:900px)').matches)$('q').blur();co
 $('groups').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;st.g=st.g===c.dataset.g?'':c.dataset.g;st.shown=PAGE;render()};
 $('drive').onchange=e=>{st.d=+e.target.value;st.shown=PAGE;render()};
 $('area').onchange=e=>{st.f=e.target.value;st.shown=PAGE;render()};
+$('price').onchange=e=>{st.p=e.target.value;st.shown=PAGE;render()};
 $('sort').onchange=e=>{st.sort=e.target.value;st.shown=PAGE;render(false)};
 $('reset').onclick=()=>{reset();$('q').focus({preventScroll:true});openSug(false)};
 $('more').onclick=()=>{const n=$('list').querySelectorAll('.row').length;st.shown+=PAGE;render(false);$('list').querySelectorAll('.row')[n]?.focus({preventScroll:true})};
 $('list').onclick=e=>{
   const f=e.target.closest('[data-fix]');
-  if(f){const k=f.dataset.fix;if(k==='keepq')reset(1);else{if(k==='nod')st.d=0;if(k==='nof')st.f='';if(k==='noq'){st.q='';$('q').value=''}render()}$('count').scrollIntoView({block:'center'});return}
+  if(f){const k=f.dataset.fix;if(k==='keepq')reset(1);else{if(k==='nod')st.d=0;if(k==='nof')st.f='';if(k==='nop')st.p='';if(k==='noq'){st.q='';$('q').value=''}render()}$('count').scrollIntoView({block:'center'});return}
   const r=e.target.closest('.row');if(r)open(r.dataset.id,r);
 };
 const hov=e=>{const r=e.target.closest?.('.row');const id=r?.dataset.id??null;if(id!==hover)hover=id,draw()};
@@ -399,6 +444,21 @@ function select(id){
   s.ondblclick=e=>zoom(1.8,...at(e));
 }
 /* ---- Detail panel ---- */
+const terms=r=>[r.f==='Y'?'Refundable':r.f==='N'?'Non-Refundable':'',r.k==='Y'?'package price':''].filter(Boolean).join(', ');
+const line=r=>`<li><span>${esc(r.r)}<small>${terms(r)||'Ask us for the cancellation terms'}</small></span><span class="a"><strong>${money(r.t,r.c)}</strong><small>${money(r.p,r.c)} a night${TAX[r.x][0]?', '+TAX[r.x][0]:''}</small></span></li>`;
+function prices(x){
+  if(x.v)return '';
+  const r=x.r,q=x.q,o=ours(x);let h='';
+  if(!r.length)h='<h3>Price</h3><p>We have not priced this place yet. Ask us and we will check it for your dates.</p>';
+  else{
+    h=`<h3>${o?'Price with us':`Price on ${esc(r[0].h)}`}</h3><p>${STAY[r[0].n]} 2027, ${r[0].n} nights, one adult in one room. Totals ${TAX[r[0].x][1].replace(/^with/,'include').replace(/^(taxes|local charges) may/,'are as shown; $1 may')}. Checked ${day(r[0].d)}.</p><ul class="pt">${r.slice(0,3).map(line).join('')}</ul>${r.length>3?`<details><summary>Show ${r.length-3} more ${r.length===4?'price':'prices'}</summary><ul class="pt">${r.slice(3).map(line).join('')}</ul></details>`:''}`;
+    if(!o)h+='<p class="fine">We have no price of our own for this place yet. Ask us and we will check.</p>';
+    if(r.some(y=>y.k==='Y'))h+='<p class="fine">Package price: your trip must also include a flight, train, cruise or rental car.</p>';
+  }
+  if(q.length)h+=`<h3>Compared with other sites</h3><p>Same room and cancellation terms, ${STAY[q[0].n]} 2027, ${q[0].n} nights, total for one adult. Checked ${day(q[0].d)}.</p><ul class="pt">${q.map(c=>`<li><span><span class="${c.s>=1?'less':''}">${esc(versus(c))}</span><small>${esc(c.r)}, ${terms(c)}</small>${c.z?`<small>${esc(c.z)}</small>`:''}</span><span class="a"><strong>${money(c.o)}</strong><small>with us</small><small>${money(c.t)} on ${esc(c.h)}</small></span></li>`).join('')}</ul>`;
+  h+=x.b.length?`<h3>Untitled Journeys perks</h3><p>Checked ${day(x.b[0][2])}. We confirm which perks apply before you book.</p><ul class="pt">${x.b.map(p=>`<li><span>${esc(p[0])}${p[1]?`<small>${esc(p[1][0].toUpperCase()+p[1].slice(1))}</small>`:''}</span></li>`).join('')}</ul>`:o?'<p class="fine">No extra perks come with these prices.</p>':'';
+  return h;
+}
 let back=null;
 function open(id,from){
   const x=D.find(y=>y.id===id);if(!x)return;back=from;select(id);
@@ -413,15 +473,17 @@ function open(id,from){
   ${x.y?`<p class="y">“${esc(x.y)}”<small>Megan and Christian</small></p>`:''}
   ${x.v?'<p class="note">This is where the wedding takes place. Check with Megan and Christian before you book a room here.</p>':''}
   <div class="acts">${x.v?'':`<a class="btn btn-primary" href="${esc(INTAKE)}" rel="noopener">Ask us to book this</a>`}${x.w?`<a class="btn btn-ghost" href="${esc(x.w)}" rel="noopener">Visit its website</a>`:''}<div class="two"><a class="btn btn-ghost" href="${maps}" rel="noopener">See on a map</a>${x.v?'':`<a class="btn btn-ghost" href="${dir}" rel="noopener">Route to venue</a>`}</div></div>
-  <dl>${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+  ${prices(x)}
+  ${x.v?'':'<h3>About this place</h3>'}<dl>${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
   ${x.w?'':'<p class="note">We have no working website for this place.</p>'}
-  ${x.b.length?`<div class="note"><b>Untitled Journeys perks</b><ul>${x.b.map(p=>`<li>${esc(p[0])}${p[1]?` (${esc(p[1])})`:''}${p[2]?`, checked ${esc(p[2])}`:''}</li>`).join('')}</ul></div>`:''}</div>`;
+  ${x.v?'':`<h3>VIP service when you book with us</h3><ul class="vl">${vip()}</ul>`}</div>`;
   $('dlg').showModal();$('dlg').scrollTop=0;$('d-close').onclick=()=>$('dlg').close();
 }
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('dlg').addEventListener('close',()=>{const id=st.sel;(back?.isConnected?back:document.querySelector(`.row[data-id="${id}"]`))?.focus({preventScroll:true});openSug(false)});
 new IntersectionObserver(([e])=>$('search').classList.toggle('stuck',!e.isIntersecting)).observe($('top'));
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(fit,120)});
+$('vips').innerHTML=vip();
 render();
 }
 </script>
