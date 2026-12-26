@@ -37,7 +37,8 @@ SMALL = {'di', 'del', 'della', 'degli', 'e', 'la', 'il', 'le', 'lo', 'dei', 'del
 def title(s):
     w = s.lower().split()
     out = ' '.join(x if (i and x in SMALL) else x[:1].upper() + x[1:] for i, x in enumerate(w))
-    out = re.sub(r"\b([A-Za-z]{1,3})'([a-z])", lambda m: m.group(1) + "'" + m.group(2).upper(), out)  # L'Oasi, D'Assisi
+    out = re.sub(r"\b([A-Za-z]{1,4})'([a-z])", lambda m: m.group(1) + "'" + m.group(2).upper(), out)  # L'Oasi, D'Assisi
+    out = re.sub(r'\b(?:[A-Za-z]\.){2,}', lambda m: m.group(0).upper(), out)  # D.M.D.
     return re.sub(r'\bB&b\b', 'B&B', out)
 
 def display_name(r, key):

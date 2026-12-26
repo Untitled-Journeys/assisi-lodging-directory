@@ -88,7 +88,7 @@ footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-m
 <div class="hero">
   <nav class="nav glass glass-strong" aria-label="Main">
     <a class="nav-brand" href="#top">Untitled</a>
-    <ul class="nav-links"><li><a href="#picks">Megan's picks</a></li><li><a href="#all">All stays</a></li></ul>
+    <ul class="nav-links"><li><a href="#picks">Recommended</a></li><li><a href="#all">All stays</a></li></ul>
     <a class="btn btn-primary btn-sm" href="__INTAKE__" rel="noopener">Ask us to book</a>
   </nav>
   <div class="wrap" id="top">
@@ -110,8 +110,8 @@ footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-m
 
 <section class="band" id="picks" aria-labelledby="picks-h">
   <div class="wrap">
-    <div class="eyebrow">Megan's picks</div>
-    <h2 id="picks-h" class="h2" style="margin-top:12px">Three places the couple suggests<span class="dot-r">.</span></h2>
+    <div class="eyebrow">Recommended by Megan and Christian</div>
+    <h2 id="picks-h" class="h2" style="margin-top:12px">Three places to start<span class="dot-r">.</span></h2>
     <div class="picks" id="pick-list"></div>
   </div>
 </section>
@@ -128,7 +128,7 @@ footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-m
       <label for="type" style="position:absolute;left:-999px">Type</label>
       <select class="input" id="type"><option value="">All types</option></select>
       <label for="sort" style="position:absolute;left:-999px">Sort</label>
-      <select class="input" id="sort"><option value="pick">Megan's picks first</option><option value="near">Closest to the venue</option><option value="az">Name A–Z</option></select>
+      <select class="input" id="sort"><option value="pick">Recommended first</option><option value="near">Closest to the venue</option><option value="az">Name A–Z</option></select>
     </div>
     <div class="chips" role="group" aria-label="Filters">
       <button class="chip" data-d="10" aria-pressed="false">≤ 10 min drive</button>
@@ -195,7 +195,7 @@ function list(){
 function render(){
   const r=list();
   $('count').textContent=`${r.length} of ${D.length} stays`;
-  $('grid').innerHTML=r.slice(0,st.shown).map(x=>`<button class="card-btn" data-id="${esc(x.id)}"><div class="thumb">${img(x)}${x.pk?'<span class="tag tag-glass">Megan\'s pick</span>':x.b.length?'<span class="tag tag-glass">Untitled Journeys perks</span>':''}</div><div class="cb">${!PH&&x.pk?'<span class="tag tag-glass">Megan\'s pick</span>':''}<h3>${esc(x.n)}</h3><div class="meta"><span>${esc(x.t)}</span>${x.s?`<span>${esc(x.s)}</span>`:''}${mins(x)}${x.c?'<span>Near the historic centre</span>':''}</div></div></button>`).join('');
+  $('grid').innerHTML=r.slice(0,st.shown).map(x=>`<button class="card-btn" data-id="${esc(x.id)}"><div class="thumb">${img(x)}${x.pk?'<span class="tag tag-glass">Recommended</span>':x.b.length?'<span class="tag tag-glass">Untitled Journeys perks</span>':''}</div><div class="cb">${!PH&&x.pk?'<span class="tag tag-glass">Recommended</span>':''}<h3>${esc(x.n)}</h3><div class="meta"><span>${esc(x.t)}</span>${x.s?`<span>${esc(x.s)}</span>`:''}${mins(x)}${x.c?'<span>Near the historic centre</span>':''}</div></div></button>`).join('');
   $('more').hidden=r.length<=st.shown;
 }
 function open(id){
@@ -203,7 +203,7 @@ function open(id){
   const maps=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.lat+','+x.lng)}`;
   $('d-body').innerHTML=`<div class="gal" tabindex="0" aria-label="Photos">${x.p.length?x.p.map((_,i)=>`<div>${img(x,i)}</div>`).join(''):'<div class="ph">Photo coming soon</div>'}</div>
   <div class="dl"><button class="btn btn-text btn-close" id="d-close">Close</button><div class="eyebrow plain">${esc(x.t)}${x.s?' · '+esc(x.s):''}</div><h2 id="d-name" class="h3" style="margin-top:8px">${esc(x.n)}</h2>
-  ${x.y?`<p class="serif" style="margin-top:10px;font-size:1.1rem">“${esc(x.y)}” <span class="muted small">— Megan</span></p>`:''}
+  ${x.y?`<p class="serif" style="margin-top:10px;font-size:1.1rem">“${esc(x.y)}” <span class="muted small">— Megan and Christian</span></p>`:''}
   <dl><dt>Address</dt><dd>${esc(x.a)}</dd><dt>To the venue</dt><dd>${x.v?'This is the venue':x.m!=null?x.m+' min by car to Castello di Petrata':'Drive time not available'}</dd><dt>Area</dt><dd>${x.c?'In or close to the historic centre':'Outside the historic centre'}</dd></dl>
   ${x.b.length?`<div class="perk glass"><b>Untitled Journeys perks</b><ul>${x.b.map(p=>`<li>${esc(p[0])}${p[1]?` <span class="muted small">(${esc(p[1])})</span>`:''}${p[2]?` <span class="muted small">· checked ${esc(p[2])}</span>`:''}</li>`).join('')}</ul></div>`:''}
   ${x.v?'<p class="venue">This is where the wedding takes place. Check with Megan and Christian before you book a room here.</p>':''}${x.w?'':`<p class="muted small" style="margin-top:14px">We have no working website for this place.${x.tel?' Its phone number in the register is '+esc(/^(0|3)/.test(x.tel)?'+39 '+x.tel:x.tel)+'.':''}</p>`}
