@@ -4,7 +4,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 ## [Unreleased]
 ### Fixed
 - 26 website links are hidden from guests: 25 dead domains and one that now shows casino articles (Colle San Francesco).
-- Website corrected or added for Asisium Boutique Hotel, Case Brizi, Tenuta Le Silve and Casa Fiorelli.
+- Website corrected or added for Asisium Boutique Hotel, Borgo Antichi Orti, Case Brizi, Tenuta Le Silve and Casa Fiorelli.
 - Castello di Petrata, the wedding venue, no longer offers "Ask us to book this".
 - Page copy no longer says "every licensed place", "the couple loves" or "walkable to the Basilica", which the data does not support.
 - Search and filter boxes sit on one row on wide screens; the menu no longer overlaps on phones.
