@@ -1,0 +1,32 @@
+register_id,action,url,reason,checked_on
+14426,hide,,domain did not resolve in the site check,2026-12-16
+18080,hide,,domain did not resolve in the site check,2026-12-16
+20205,hide,,domain did not resolve in the site check,2026-12-16
+16794,hide,,domain did not resolve in the site check,2026-12-16
+4870,hide,,domain did not resolve in the site check,2026-12-16
+7485,hide,,domain did not resolve in the site check,2026-12-16
+13537,hide,,domain did not resolve in the site check,2026-12-16
+4951,hide,,domain did not resolve in the site check,2026-12-16
+13418,hide,,domain did not resolve in the site check,2026-12-16
+17563,hide,,domain did not resolve in the site check,2026-12-16
+13271,hide,,domain did not resolve in the site check,2026-12-16
+17869,hide,,domain did not resolve in the site check,2026-12-16
+18560,hide,,domain did not resolve in the site check,2026-12-16
+30484,hide,,domain did not resolve in the site check,2026-12-16
+37629,hide,,domain did not resolve in the site check,2026-12-16
+18498,hide,,domain did not resolve in the site check,2026-12-16
+15625,hide,,domain did not resolve in the site check,2026-12-16
+20033,hide,,domain did not resolve in the site check,2026-12-16
+10992,hide,,domain did not resolve in the site check,2026-12-16
+16910,hide,,domain did not resolve in the site check,2026-12-16
+18855,hide,,domain did not resolve in the site check,2026-12-16
+4933,hide,,domain did not resolve in the site check,2026-12-16
+17159,hide,,domain did not resolve in the site check,2026-12-16
+35325,hide,,domain did not resolve in the site check,2026-12-16
+18522,hide,,domain did not resolve in the site check,2026-12-16
+14256,hide,,"website now shows online casino articles, not the B&B",2026-12-26
+15718,replace,https://www.suiteassisi.com/en/,"casebriziassisi.it shows an under-construction placeholder; this site has the same street number and the same phone number as the register entry, under the name Suite Assisi",2026-12-26
+4838,replace,https://www.asisiumboutiquehotel.it/,"register link is the old hotelalexanderassisi.com; own site read on this date gives Corso Mazzini 33",2026-12-26
+5045,replace,https://www.tenutalesilve.it/,"farm stay at Armenzano 97 has its own site, separate from Hotel Le Silve at no. 89",2026-12-26
+18920,replace,https://www.casafiorelli.it/,register has no website; own site gives Via del Paduletto 18/20,2026-12-26
+20371,replace,https://www.borgoantichiortiassisi.it/,"register link failed its security check on 2026-12-16; own site read on this date gives the same address",2026-12-26

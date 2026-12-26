@@ -26,6 +26,8 @@ MEGAN = {'giotto': "Giotto is located 600 feet from the Basilica of St. Francis 
          'brizi': "Case Brizi is a charming B&B with self-catering apartments in the medieval heart of Assisi, just off the main square, a short walk up the road from Giotto and Fontebella."}
 # Guest-facing names for the pinned picks (the names the couple uses).
 PICK_NAME = {'giotto': 'Giotto Hotel & Spa', 'fontebella': 'Hotel Fontebella', 'brizi': 'Case Brizi B&B'}
+# The wedding venue is itself a licensed property. It is listed but never offered for booking.
+VENUE_ID = '7785'
 # Upper-case operator suffixes the lower-case " di <Name>" rule cannot catch (reviewed by hand).
 OPERATOR_SUFFIX = {'7220': ' DI ENZO BECCHETTI', '20284': ' DI ELISEI CLAUDIO',
                    '33957': ' DI CHIAVARINI FRANCA', '36534': ' DI DELLA BINA SOFIA'}
@@ -78,6 +80,8 @@ def main():
     if os.path.exists(pf):
         for p in csv.DictReader(open(pf, encoding='utf-8')):
             perks.setdefault(p['register_id'], []).append([p['perk'], p.get('conditions', ''), p.get('verified_on', '')])
+    # Website overrides (data/public/link_overrides.csv): hide dead or hijacked sites, or replace a stale one.
+    links = {o['register_id']: o for o in csv.DictReader(open(os.path.join(PUB, 'link_overrides.csv'), encoding='utf-8'))}
     rows, changed = [], []
     for r in inv:
         n = r['name'].lower()
@@ -88,8 +92,10 @@ def main():
         dn, why = display_name(r, key)
         if why:
             changed.append([r['register_id'], r['type'], r['name'], dn, why])
+        o = links.get(r['register_id'])
+        site = r['official_website'] if not o else (o['url'] if o['action'] == 'replace' else '')
         rows.append({'id': r['register_id'], 'n': dn, 't': TYPE.get(r['type'], r['type']),
-                     's': stars(r['stars']), 'a': r['address'], 'w': r['official_website'],
+                     's': stars(r['stars']), 'a': r['address'], 'w': site, 'tel': '' if site else r['phone'], 'v': r['register_id'] == VENUE_ID,
                      'm': int(float(dm)) if dm else None, 'c': r['historic_centre'] == 'Y',
                      'pk': bool(key), 'y': MEGAN.get(key, ''), 'lat': r['lat'], 'lng': r['lng'],
                      'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], [])})
@@ -99,7 +105,8 @@ def main():
     tpl = open(os.path.join(ROOT, 'site', 'template.html'), encoding='utf-8').read()
     data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = (tpl.replace('__DATA__', data).replace('__INTAKE__', html.escape(INTAKE_URL, quote=True))
-               .replace('__UPDATED__', html.escape(snap)).replace('__COUNT__', str(len(rows))))
+               .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(rows)))
+               .replace('__PHOTO_NOTE__', " Photos come from each property's own website." if any(x['p'] for x in rows) else ''))
     open(OUT, 'w', encoding='utf-8').write(page)
     print(f'site/index.html: {len(rows)} properties, {sum(1 for x in rows if x["p"])} with photos, '
           f'{sum(1 for x in rows if x["b"])} with perks; {len(changed)} display names changed (site/name_map.csv)')

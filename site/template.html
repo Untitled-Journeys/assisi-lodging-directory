@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Where to stay in Assisi · Megan & Christian · Untitled Journeys</title>
-<meta name="claude:search" content="A guest lodging directory for a wedding weekend in Assisi, Italy. Guests browse every licensed place to stay, filter by type, stars and drive time to the venue, and open a property for photos and details. White glass cards on a soft blue-white ground, like a quiet luxury hotel catalogue.">
+<meta name="claude:search" content="A guest lodging directory for a wedding weekend in Assisi, Italy. Guests browse the places in the official lodging register, filter by type and drive time to the venue, and open one for its address, website and map. White glass cards and a dot map on a soft blue-white ground, like a quiet luxury hotel catalogue.">
 <link rel="stylesheet" href="uj-design-system-v1_1_0.css">
 <style>
 /* Page composition only. Visual values come from the UJ design system v1.1.0. */
@@ -62,8 +62,25 @@ dialog::backdrop{background:rgba(215,227,236,.45);backdrop-filter:blur(14px)}
 .perk{margin-top:18px;padding:16px 18px;border-radius:var(--radius-md)}
 .perk li{margin:4px 0}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tools .input{width:auto}
+.tools #q{min-width:200px}
+.map{position:absolute;inset:0;width:100%;height:100%}
+.map text{paint-order:stroke;stroke:var(--uj-white);stroke-width:5px;stroke-linejoin:round;font:600 13px var(--font-sans);fill:var(--uj-ink)}
+.map .sm{font-weight:400;font-size:12px;fill:var(--uj-slate)}
+.nophoto .hero-photo{background:var(--uj-white);border:1px solid var(--uj-line)}
+.nophoto .thumb,.nophoto .gal,.nophoto .pick>.ph{display:none!important}
+.nophoto .card-btn.pick{aspect-ratio:auto;display:flex;align-items:flex-start;background:var(--uj-white);height:100%}
+.nophoto .card-btn.pick .jc-cap{position:static;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:26px 26px 30px}
+.nophoto .cb .tag{margin:0 0 10px -6px;padding-left:10px}
+.nophoto .grid{align-items:stretch}.nophoto .grid .card-btn{display:flex;align-items:flex-start}
+.dl .btn-close{float:right;margin:-6px -8px 0 12px}
+.venue{margin-top:18px;padding:14px 18px;border-radius:var(--radius-md);background:var(--uj-sky);font-size:.9375rem}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px 40px;margin-bottom:28px;color:var(--color-text-2);font-size:.875rem;line-height:1.55}
+.notes h2{font:600 1rem var(--font-sans);color:var(--uj-ink);margin:0 0 6px}
+.notes p{margin:0}
 footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-muted)}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:16/10}.picks{grid-template-columns:1fr;max-width:520px}.dl{padding:22px 20px}.dl dl{grid-template-columns:1fr}.dl dt{margin-top:6px}}
+@media(max-width:640px){.nav-links{display:none}.nophoto .hero-photo{aspect-ratio:4/5!important}.facts{gap:8px}.fact{padding:12px 14px}}
+@media(max-width:900px){.nophoto .hero-photo{aspect-ratio:4/5;max-width:520px}.hero-grid{grid-template-columns:1fr}.hero-photo{aspect-ratio:16/10}.picks{grid-template-columns:1fr;max-width:520px}.dl{padding:22px 20px}.dl dl{grid-template-columns:1fr}.dl dt{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -79,11 +96,11 @@ footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-m
       <div>
         <div class="eyebrow">Megan & Christian · Assisi · 28–30 May 2027</div>
         <h1 class="display" style="max-width:13ch;margin-top:16px">Where to stay for the wedding<span class="dot-r">.</span></h1>
-        <p class="lead" style="margin-top:20px">Every licensed place to stay in Assisi, with drive times to Castello di Petrata. Start with Megan's three favourites, or browse them all.</p>
+        <p class="lead" style="margin-top:20px">__COUNT__ hotels, B&amp;Bs, farm stays and apartments from Assisi's official lodging register, with drive times to Castello di Petrata. Start with the three places Megan and Christian suggest, or browse them all.</p>
         <div class="facts">
-          <div class="fact glass glass-strong"><b>__COUNT__</b><span>licensed stays</span></div>
+          <div class="fact glass glass-strong"><b>__COUNT__</b><span>places to stay</span></div>
           <div class="fact glass glass-strong"><b id="f-near">–</b><span>within 15 min of the venue</span></div>
-          <div class="fact glass glass-strong"><b>__UPDATED__</b><span>last updated</span></div>
+          <div class="fact glass glass-strong"><b>__UPDATED__</b><span>register checked</span></div>
         </div>
       </div>
       <div class="hero-photo" id="hero-photo"><div class="ph">Assisi</div><span class="glass glass-strong no-plate"><span class="no"><span class="no-mark">Nº</span><span class="no-num">0001</span><span class="no-sep"> · </span><span class="no-title">Assisi</span></span></span></div>
@@ -94,7 +111,7 @@ footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-m
 <section class="band" id="picks" aria-labelledby="picks-h">
   <div class="wrap">
     <div class="eyebrow">Megan's picks</div>
-    <h2 id="picks-h" class="h2" style="margin-top:12px">Three places the couple loves<span class="dot-r">.</span></h2>
+    <h2 id="picks-h" class="h2" style="margin-top:12px">Three places the couple suggests<span class="dot-r">.</span></h2>
     <div class="picks" id="pick-list"></div>
   </div>
 </section>
@@ -102,7 +119,7 @@ footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-m
 <section id="all" aria-labelledby="all-h">
   <div class="wrap">
     <div class="eyebrow">All stays</div>
-    <h2 id="all-h" class="h2" style="margin-top:12px">Browse every option<span class="dot-r">.</span></h2>
+    <h2 id="all-h" class="h2" style="margin-top:12px">Browse them all<span class="dot-r">.</span></h2>
   </div>
   <div class="tools"><div class="wrap">
     <div class="bar glass glass-strong">
@@ -117,7 +134,7 @@ footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-m
       <button class="chip" data-d="10" aria-pressed="false">≤ 10 min drive</button>
       <button class="chip" data-d="20" aria-pressed="false">≤ 20 min drive</button>
       <button class="chip" data-d="30" aria-pressed="false">≤ 30 min drive</button>
-      <button class="chip" id="c-centre" aria-pressed="false">In the historic centre</button>
+      <button class="chip" id="c-centre" aria-pressed="false">Near the historic centre</button>
       <button class="chip" id="c-hotel" aria-pressed="false">Hotels only</button>
       <button class="chip" id="c-photo" aria-pressed="false">With photos</button>
       <button class="chip" id="c-perk" aria-pressed="false" hidden>Untitled Journeys perks</button>
@@ -131,7 +148,12 @@ footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-m
 </section>
 
 <footer><div class="wrap">
-  <p>Listings come from the Umbria Region's official register of licensed accommodation. Drive times are routed estimates to Castello di Petrata. Photos come from each property's own website. Rates and availability are confirmed when you ask us to book.</p>
+  <div class="notes">
+    <div><h2>Booking is up to you</h2><p>You can book directly with any place here. Untitled Journeys is a travel business run by Mikkoh, a fellow guest, and asking us to book is optional. Asking does not hold a room. Rates and availability are confirmed before anything is booked.</p></div>
+    <div><h2>Your privacy</h2><p>This page has no form and sets no cookies of its own. "Ask us to book" opens our booking partner's secure form on its own website, and its privacy terms apply there. Only send us what you want us to use to find you a room.</p></div>
+    <div><h2>More than eight of you?</h2><p>For a group larger than eight, email untitledjourneys@gmail.com so we can check rooms together.</p></div>
+  </div>
+  <p>Listings come from the Umbria Region's register of licensed accommodation, checked __UPDATED__. Private tourist rentals are not listed, because the register gives no names for them. Drive times are estimates to Castello di Petrata.__PHOTO_NOTE__ Ask the place itself before you rely on a detail.</p>
   <p style="margin-top:10px">Untitled Journeys · a private page for wedding guests</p>
 </div></footer>
 
@@ -141,16 +163,28 @@ footer{padding:var(--space-8) 0 48px;font-size:.8125rem;color:var(--color-text-m
 {
 const D=__DATA__, INTAKE="__INTAKE__".replace(/&amp;/g,'&');
 const $=i=>document.getElementById(i);
+const PH=D.some(x=>x.p.length);if(!PH)document.body.classList.add('nophoto'),$('c-photo').hidden=true;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const st={q:'',type:'',sort:'pick',d:0,centre:false,hotel:false,photo:false,perk:false,shown:24};
 const types=[...new Set(D.map(x=>x.t))].sort();
 $('type').insertAdjacentHTML('beforeend',types.map(t=>`<option>${esc(t)}</option>`).join(''));
-$('f-near').textContent=D.filter(x=>x.m!=null&&x.m<=15).length;
+$('f-near').textContent=D.filter(x=>!x.v&&x.m!=null&&x.m<=15).length;
 if(D.some(x=>x.b.length))$('c-perk').hidden=false;
 const img=(x,i=0)=>x.p[i]?`<img src="${esc(x.p[i])}" alt="${esc(x.n)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Photo coming soon'}))">`:`<div class="ph">Photo coming soon</div>`;
-const mins=x=>x.m!=null?`<span class="min">${x.m} min drive</span>`:'';
+const mins=x=>x.v?'<span class="min">The wedding venue</span>':x.m!=null?`<span class="min">${x.m} min drive</span>`:'';
 const fp=D.find(x=>x.pk&&x.p.length);if(fp)$('hero-photo').insertAdjacentHTML('afterbegin',img(fp)),$('hero-photo').querySelector('.ph')?.remove();
+if(!PH)drawMap();
 $('pick-list').innerHTML=D.filter(x=>x.pk).map(x=>`<button class="card-btn journey-card pick" data-id="${esc(x.id)}" style="padding:0">${img(x)}<div class="jc-cap glass glass-strong"><h3>${esc(x.n)}</h3><p>${esc(x.t)}${x.s?' · '+esc(x.s):''}${x.m!=null?' · '+x.m+' min drive':''}</p><p class="why">“${esc(x.y)}”</p></div></button>`).join('');
+function drawMap(){
+  // Dot map of every listed place, from the register's coordinates. North is up.
+  const W=460,H=575,pts=D.filter(x=>x.lat&&x.lng&&!x.v),V={lat:43.1122273,lng:12.6193001};
+  const la=[43.035,43.125],k=Math.cos(43.08*Math.PI/180),sc=(H-60)/(la[1]-la[0]),cx=12.603;
+  const X=g=>W/2+(g-cx)*k*sc, Y=l=>30+(la[1]-l)*sc;
+  const inb=x=>X(+x.lng)>8&&X(+x.lng)<W-8&&Y(+x.lat)>8&&Y(+x.lat)<H-8;
+  const dot=x=>`<circle cx="${X(+x.lng).toFixed(1)}" cy="${Y(+x.lat).toFixed(1)}" r="${x.pk?6:2.6}" fill="${x.pk?'var(--uj-harbor)':'var(--uj-chambray)'}" ${x.pk?'stroke="#fff" stroke-width="2"':'opacity=".75"'}/>`;
+  const vx=X(V.lng),vy=Y(V.lat),p=D.find(x=>x.pk),px=X(+p.lng),py=Y(+p.lat);
+  $('hero-photo').innerHTML=`<svg class="map" viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of places to stay around Assisi. Castello di Petrata is north east of the town, and the couple's three suggestions are together in the historic centre.">${pts.filter(x=>inb(x)&&!x.pk).map(dot).join('')}${pts.filter(x=>x.pk).map(dot).join('')}<rect x="${vx-7}" y="${vy-7}" width="14" height="14" transform="rotate(45 ${vx} ${vy})" fill="var(--uj-tide)" stroke="#fff" stroke-width="2"/><text x="${vx-14}" y="${vy+1}" text-anchor="end">Castello di Petrata</text><text class="sm" x="${vx-14}" y="${vy+17}" text-anchor="end">the wedding venue</text><text x="${px-16}" y="${py-6}" text-anchor="end">Three suggestions</text><text class="sm" x="${px-16}" y="${py+10}" text-anchor="end">historic centre</text><text class="sm" x="20" y="28">Each dot is a place to stay</text></svg>`;
+}
 function list(){
   const q=st.q.trim().toLowerCase();
   let r=D.filter(x=>(!q||(x.n+' '+x.a).toLowerCase().includes(q))&&(!st.type||x.t===st.type)&&(!st.d||(x.m!=null&&x.m<=st.d))&&(!st.centre||x.c)&&(!st.hotel||x.t==='Hotel')&&(!st.photo||x.p.length)&&(!st.perk||x.b.length));
@@ -161,18 +195,19 @@ function list(){
 function render(){
   const r=list();
   $('count').textContent=`${r.length} of ${D.length} stays`;
-  $('grid').innerHTML=r.slice(0,st.shown).map(x=>`<button class="card-btn" data-id="${esc(x.id)}"><div class="thumb">${img(x)}${x.pk?'<span class="tag tag-glass">Megan\'s pick</span>':x.b.length?'<span class="tag tag-glass">Untitled Journeys perks</span>':''}</div><div class="cb"><h3>${esc(x.n)}</h3><div class="meta"><span>${esc(x.t)}</span>${x.s?`<span>${esc(x.s)}</span>`:''}${mins(x)}${x.c?'<span>Historic centre</span>':''}</div></div></button>`).join('');
+  $('grid').innerHTML=r.slice(0,st.shown).map(x=>`<button class="card-btn" data-id="${esc(x.id)}"><div class="thumb">${img(x)}${x.pk?'<span class="tag tag-glass">Megan\'s pick</span>':x.b.length?'<span class="tag tag-glass">Untitled Journeys perks</span>':''}</div><div class="cb">${!PH&&x.pk?'<span class="tag tag-glass">Megan\'s pick</span>':''}<h3>${esc(x.n)}</h3><div class="meta"><span>${esc(x.t)}</span>${x.s?`<span>${esc(x.s)}</span>`:''}${mins(x)}${x.c?'<span>Near the historic centre</span>':''}</div></div></button>`).join('');
   $('more').hidden=r.length<=st.shown;
 }
 function open(id){
   const x=D.find(y=>y.id===id);if(!x)return;
   const maps=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.lat+','+x.lng)}`;
   $('d-body').innerHTML=`<div class="gal" tabindex="0" aria-label="Photos">${x.p.length?x.p.map((_,i)=>`<div>${img(x,i)}</div>`).join(''):'<div class="ph">Photo coming soon</div>'}</div>
-  <div class="dl"><div class="eyebrow plain">${esc(x.t)}${x.s?' · '+esc(x.s):''}</div><h2 id="d-name" class="h3" style="margin-top:8px">${esc(x.n)}</h2>
+  <div class="dl"><button class="btn btn-text btn-close" id="d-close">Close</button><div class="eyebrow plain">${esc(x.t)}${x.s?' · '+esc(x.s):''}</div><h2 id="d-name" class="h3" style="margin-top:8px">${esc(x.n)}</h2>
   ${x.y?`<p class="serif" style="margin-top:10px;font-size:1.1rem">“${esc(x.y)}” <span class="muted small">— Megan</span></p>`:''}
-  <dl><dt>Address</dt><dd>${esc(x.a)}</dd><dt>To the venue</dt><dd>${x.m!=null?x.m+' min by car to Castello di Petrata':'Drive time not available'}</dd><dt>Area</dt><dd>${x.c?'Inside the historic centre, walkable to the Basilica':'Outside the historic centre'}</dd></dl>
+  <dl><dt>Address</dt><dd>${esc(x.a)}</dd><dt>To the venue</dt><dd>${x.v?'This is the venue':x.m!=null?x.m+' min by car to Castello di Petrata':'Drive time not available'}</dd><dt>Area</dt><dd>${x.c?'In or close to the historic centre':'Outside the historic centre'}</dd></dl>
   ${x.b.length?`<div class="perk glass"><b>Untitled Journeys perks</b><ul>${x.b.map(p=>`<li>${esc(p[0])}${p[1]?` <span class="muted small">(${esc(p[1])})</span>`:''}${p[2]?` <span class="muted small">· checked ${esc(p[2])}</span>`:''}</li>`).join('')}</ul></div>`:''}
-  <div class="acts"><a class="btn btn-primary" href="${esc(INTAKE)}" rel="noopener">Ask us to book this</a>${x.w?`<a class="btn btn-ghost" href="${esc(x.w)}" rel="noopener">Property website</a>`:''}<a class="btn btn-text" href="${maps}" rel="noopener">Map</a><button class="btn btn-text" id="d-close">Close</button></div></div>`;
+  ${x.v?'<p class="venue">This is where the wedding takes place. Check with Megan and Christian before you book a room here.</p>':''}${x.w?'':`<p class="muted small" style="margin-top:14px">We have no working website for this place.${x.tel?' Its phone number in the register is '+esc(/^(0|3)/.test(x.tel)?'+39 '+x.tel:x.tel)+'.':''}</p>`}
+  <div class="acts">${x.v?'':`<a class="btn btn-primary" href="${esc(INTAKE)}" rel="noopener">Ask us to book this</a>`}${x.w?`<a class="btn btn-ghost" href="${esc(x.w)}" rel="noopener">Property website</a>`:''}<a class="btn btn-text" href="${maps}" rel="noopener">Map</a></div></div>`;
   $('dlg').showModal();$('d-close').onclick=()=>$('dlg').close();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('.card-btn');if(b)open(b.dataset.id)});
