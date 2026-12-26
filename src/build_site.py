@@ -12,13 +12,19 @@ PUB = os.path.join(ROOT, 'data', 'public')
 OUT = os.path.join(ROOT, 'site', 'index.html')
 INTAKE_URL = os.environ.get('UJ_INTAKE_URL', 'https://secure.foratravel.com/intake/untitled-journeys/6dkJXjZoEC?utm_campaign=assisi-wedding-2027')
 
-TYPE = {'Albergo': 'Hotel', 'Affittacamere': 'Guest rooms', 'Agriturismo': 'Agriturismo',
+TYPE = {'Albergo': 'Hotel', 'Affittacamere': 'Guest rooms', 'Agriturismo': 'Farm stay',
         'Bed & Breakfast': 'B&B', 'Case e appartamenti per vacanze': 'Apartment',
         'Casa religiosa di ospitalita': 'Religious guesthouse', 'Country house': 'Country house',
         'Casa per ferie': 'Holiday house', 'Ostello della gioventu': 'Hostel', 'Campeggio': 'Campsite',
         'Villaggio-Albergo': 'Hotel village', "Residenza d'epoca": 'Historic residence',
         'Alloggio del Pellegrino': 'Pilgrim lodging', 'Albergo diffuso': 'Albergo diffuso',
         'Centro soggiorno studi': 'Study centre'}
+# Plain groups for the type filter. Every TYPE value belongs to exactly one.
+GROUP = {'Hotel': 'Hotels', 'Hotel village': 'Hotels', 'Albergo diffuso': 'Hotels', 'Historic residence': 'Hotels',
+         'B&B': 'B&Bs and guest rooms', 'Guest rooms': 'B&Bs and guest rooms', 'Farm stay': 'Farm stays',
+         'Apartment': 'Apartments and houses', 'Country house': 'Apartments and houses', 'Holiday house': 'Apartments and houses',
+         'Religious guesthouse': 'Religious guesthouses', 'Pilgrim lodging': 'Religious guesthouses',
+         'Hostel': 'Hostels and camping', 'Campsite': 'Hostels and camping', 'Study centre': 'Hostels and camping'}
 # Megan's wording, verbatim from the couple's guest site (christian-and-megan.replit.app/guest),
 # as copied into Asana task 1220321463049355. Do not paraphrase.
 MEGAN = {'giotto': "Giotto is located 600 feet from the Basilica of St. Francis of Assisi, with a pool, spa, and wellness center plus a restaurant on site with views of Assisi's rooftops.",
@@ -55,11 +61,16 @@ def display_name(r, key):
         return title(m.group(1).strip()), 'rule: " di <operator>" stripped'
     return title(reg), ''
 
+def area(r):
+    """Guest-facing area: the 0.85 km centre radius, else the register's hamlet, else the rest of the main town."""
+    if r['historic_centre'] == 'Y': return 'In or near the historic centre'
+    return title(r['frazione']) if r['frazione'].strip() else 'Assisi, outside the centre'
+
 def stars(s):
     m = re.match(r'(\d)', s or '')
     if not m: return ''
     n = int(m.group(1))
-    if 'girasol' in s: return f'{n} sunflowers'
+    if 'girasol' in s: return f'{n} sunflower' + ('' if n == 1 else 's')
     if 'chiav' in s: return f'{n} keys'
     return '★' * n + (' L' if s.strip().endswith('L') else '')
 
@@ -95,7 +106,7 @@ def main():
             changed.append([r['register_id'], r['type'], r['name'], dn, why])
         o = links.get(r['register_id'])
         site = r['official_website'] if not o else (o['url'] if o['action'] == 'replace' else '')
-        rows.append({'id': r['register_id'], 'n': dn, 't': TYPE.get(r['type'], r['type']),
+        rows.append({'id': r['register_id'], 'n': dn, 't': TYPE.get(r['type'], r['type']), 'g': GROUP[TYPE.get(r['type'], r['type'])], 'f': area(r), 'u': r['units'], 'k': r['beds'],
                      's': stars(r['stars']), 'a': r['address'], 'w': site, 'tel': '' if site else r['phone'], 'v': r['register_id'] == VENUE_ID,
                      'm': int(float(dm)) if dm else None, 'c': r['historic_centre'] == 'Y',
                      'pk': bool(key), 'y': MEGAN.get(key, ''), 'lat': r['lat'], 'lng': r['lng'],

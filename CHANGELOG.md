@@ -2,6 +2,12 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- Guest page rebuilt around search: the search box is on the first screen and stays in view while the results scroll.
+- Search covers name, area, street, type, rating and drive time, ignores accents, and corrects small typos.
+- One results list replaces the separate recommended cards and the card grid. The couple's three recommendations lead the list.
+- The map now zooms, moves, follows the filters and opens places. On phones a button switches between list and map.
+- Place details show area, register size and a route to the venue.
 ### Fixed
 - 26 website links are hidden from guests: 25 dead domains and one that now shows casino articles (Colle San Francesco).
 - Website corrected or added for Asisium Boutique Hotel, Borgo Antichi Orti, Case Brizi, Tenuta Le Silve and Casa Fiorelli.

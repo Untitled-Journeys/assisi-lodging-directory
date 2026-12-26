@@ -78,6 +78,15 @@ class GuestPage(unittest.TestCase):
     def test_only_the_venue_is_marked_as_venue(self):
         self.assertEqual([x["n"] for x in self.data if x["v"]], ["Castello di Petrata"])
 
+    def test_every_place_can_be_found_by_type_and_area(self):
+        self.assertEqual(set(site.TYPE.values()), set(site.GROUP))
+        src = {r["register_id"]: r for r in csv.DictReader(open(ROOT / "data/public/inventory.csv", encoding="utf-8"))}
+        for x in self.data:
+            row = src[x["id"]]
+            self.assertTrue(x["g"] and x["f"], x["n"])
+            self.assertEqual((x["u"], x["k"]), (row["units"], row["beds"]))
+            self.assertEqual(x["f"] == "In or near the historic centre", row["historic_centre"] == "Y")
+
     def test_page_stays_out_of_search(self):
         self.assertIn('content="noindex, nofollow"', self.html)
         self.assertNotRegex(self.html, r"__[A-Z_]+__")
