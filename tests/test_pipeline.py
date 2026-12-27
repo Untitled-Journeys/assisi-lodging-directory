@@ -158,6 +158,20 @@ class GuestPage(unittest.TestCase):
             finally:
                 site.ROOT = old
 
+    def test_room_sizes_and_times_have_a_source_and_reach_the_page(self):
+        self.assertEqual(site.room_size("15"), "15 m² (161 sq ft)")
+        self.assertEqual(site.room_size("20 to 40"), "20 to 40 m² (215 to 431 sq ft)")
+        self.assertEqual(site.room_size(""), "")
+        with self.assertRaises(SystemExit):
+            site.room_size("about 15")
+        with open(ROOT / "content/rooms.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                self.assertTrue(r["source"].startswith("https://"), r)
+                self.assertIn(r["room"], self.html)
+        with open(ROOT / "content/stays.csv", encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                self.assertEqual(r["source"].startswith("https://"), r["basis"] == "hotel", r)
+
     def test_wording_edits_reach_the_page_and_cannot_break_it(self):
         words = site.wording()
         tpl = (ROOT / "site/template.html").read_text(encoding="utf-8")

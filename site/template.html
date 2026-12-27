@@ -472,6 +472,7 @@ function open(id,from){
   const f=[['Drive to the venue',x.v?'This is the venue':x.m!=null?`About ${x.m} minutes to Castello di Petrata`:'Not available'],['Area',esc(x.f)],['Address',esc(x.a)]];
   if(x.s)f.push(['Rating',/sunfl/.test(x.s)?`${esc(x.s)} out of 5. Italy rates farm stays in sunflowers instead of stars.`:esc(rate(x))]);
   if(+x.u&&+x.k)f.push(['Size',`${x.u} ${+x.u===1?'room or unit':'rooms or units'}, ${x.k} beds, as registered`]);
+  if(x.e.length)f.push(['Check-in',`From ${esc(x.e[0])}${x.e[1]?` to ${esc(x.e[1])}`:''}`],['Check-out',`By ${esc(x.e[2])}${x.e[3]==='listed'?'<br><small>{{times_listed}}</small>':''}`]);
   if(tel)f.push(['Phone',`<a href="tel:${esc(tel.replace(/[^+\d]/g,''))}">${esc(tel)}</a>`]);
   $('d-body').innerHTML=`<div class="dh"><button class="btn btn-ghost btn-sm" id="d-close" type="button">Close</button></div>${x.p.length?`<div class="gal" tabindex="0" aria-label="Photos">${x.p.map(s=>`<img src="${esc(s)}" alt="${esc(x.n)}" loading="lazy">`).join('')}</div>`:''}
   <div class="dl"><h2 id="d-name">${esc(x.n)}</h2><p class="m">${esc(x.t)}</p>${x.o.length?`<p class="m">Also listed as ${esc(x.o.join(', '))}</p>`:''}
@@ -480,6 +481,7 @@ function open(id,from){
   <div class="acts">${x.v?'':`<a class="btn btn-primary" href="${esc(INTAKE)}" rel="noopener">{{button_book_place}}</a>`}${x.w?`<a class="btn btn-ghost" href="${esc(x.w)}" rel="noopener">Visit its website</a>`:''}<div class="two"><a class="btn btn-ghost" href="${maps}" rel="noopener">{{button_map}}</a>${x.v?'':`<a class="btn btn-ghost" href="${dir}" rel="noopener">{{button_route}}</a>`}</div></div>
   ${prices(x)}
   ${x.v?'':'<h3>{{about_title}}</h3>'}<dl>${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+  ${x.h.length?`<h3>{{rooms_title}}</h3><p>{{rooms_note}}</p><ul class="pt">${x.h.map(h=>`<li><span>${esc(h[0])}${h[2]?`<small>${esc(h[2])}</small>`:''}</span>${h[1]?`<span class="a"><small>${esc(h[1])}</small></span>`:''}</li>`).join('')}</ul>`:''}
   ${x.w||!D.some(y=>y.w)?'':'<p class="note">We have no working website for this place.</p>'}
   ${x.v?'':`<h3>{{vip_title}}</h3><ul class="vl">${vip()}</ul>`}</div>`;
   $('dlg').showModal();$('dlg').scrollTop=0;$('d-close').onclick=()=>$('dlg').close();

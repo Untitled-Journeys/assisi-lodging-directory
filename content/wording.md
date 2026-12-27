@@ -130,6 +130,17 @@ We have not found extra perks for this place.
 ## about_title
 About this place
 
+## times_listed
+> Shown when the times are not on the hotel's own website
+These times are from booking sites, not the hotel. We confirm them before you book.
+
+## rooms_title
+Rooms
+
+## rooms_note
+> {date} fills in by itself
+From the hotel's own website, checked {date}. We confirm which room a price is for before you book.
+
 # VIP service
 
 ## vip_title
@@ -181,7 +192,7 @@ For a group larger than eight, email untitledjourneys@gmail.com so we can check 
 
 ## sources
 > {date} is the date of the register
-This page lists the places in Assisi you can book through Untitled Journeys, not every place to stay in the area. Names, addresses and sizes come from the Umbria Region's register of licensed accommodation, checked {date}. Drive times are estimates to Castello di Petrata.
+This page lists the places in Assisi you can book through Untitled Journeys, not every place to stay in the area. Names, addresses and sizes come from the Umbria Region's register of licensed accommodation, checked {date}. Room details come from each hotel's own website. Drive times are estimates to Castello di Petrata.
 
 ## sources_end
 Ask us to confirm a detail before you rely on it.

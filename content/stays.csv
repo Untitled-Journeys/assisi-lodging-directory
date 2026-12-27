@@ -1,0 +1,13 @@
+register_id,place,in_from,in_to,out_by,basis,checked_on,source
+4815,Hotel Umbra,1 PM,10 PM,11 AM,hotel,2026-12-27,https://www.hotelumbra.it/en/contact-us
+30699,Grand Hotel Assisi,3 PM,,11 AM,hotel,2026-12-27,https://www.bvgrandhotelassisi.com/termini-e-condizioni
+15089,Hotel Valle di Assisi,3 PM,,11 AM,hotel,2026-12-27,https://www.vallediassisi.com/en/about-us/faqs
+4850,Hotel le Silve,2 PM,9 PM,11 AM,hotel,2026-12-27,https://lesilve.it/domande-e-risposte/
+17426,Sorella Luna Gallery Hotel,3 PM,9 PM,11 AM,hotel,2026-12-27,https://www.hotelsorellaluna.it
+4824,Hotel Pax Assisi,2 PM,8 PM,10:30 AM,hotel,2026-12-27,https://www.hotelpaxassisi.com
+19902,Tenuta S. Masseo,2 PM,7:30 PM,11 AM,hotel,2026-12-27,https://www.sanmasseoassisi.it/boutique-resort-assisi/servizi
+4807,Hotel Fontebella,2 PM,,11 AM,listed,2026-12-27,Booking.com and HRS agree; not on the hotel website
+4856,Hotel Domus Pacis Assisi,2 PM,,10 AM,listed,2026-12-27,"Hotels.com, Trip.com and trivago agree; not on the hotel website"
+4808,Giotto Hotel & Spa,2 PM,,11 AM,listed,2026-12-27,"Booking.com, Hotels.com and Destinia agree; not on the hotel website"
+4852,Hotel Frate Sole,2 PM,,10:30 AM,listed,2026-12-27,Hotels.com and Agoda agree; not on the hotel website
+4905,Agriturismo la Piaggia,2 PM,,10 AM,listed,2026-12-27,Trip.com and Expedia agree; not on the hotel website

@@ -1,0 +1,60 @@
+register_id,place,room,size_m2,beds,view,note,checked_on,source
+4815,Hotel Umbra,Single,8,,,,2026-12-27,https://www.hotelumbra.it/en/our-rooms
+4815,Hotel Umbra,Standard double,14,Double or two singles,,,2026-12-27,https://www.hotelumbra.it/en/rooms/camera-doppia-standard
+4815,Hotel Umbra,Superior double,20,,,,2026-12-27,https://www.hotelumbra.it/en/our-rooms
+4815,Hotel Umbra,Triple,23,,,,2026-12-27,https://www.hotelumbra.it/en/our-rooms
+30699,Grand Hotel Assisi,Classic,15,,Nature view,,2026-12-27,https://www.bvgrandhotelassisi.com/en/rooms
+30699,Grand Hotel Assisi,Superior,20,,Mountain or garden view,,2026-12-27,https://www.bvgrandhotelassisi.com/en/rooms
+30699,Grand Hotel Assisi,Family,25,,Mountain or garden view,,2026-12-27,https://www.bvgrandhotelassisi.com/en/rooms
+30699,Grand Hotel Assisi,Junior suite,29,Double or twin,,Private terrace and hot tub,2026-12-27,https://www.bvgrandhotelassisi.com/en/rooms
+15089,Hotel Valle di Assisi,Classic,22,,Countryside view,,2026-12-27,https://www.vallediassisi.com/alloggiare/appartamenti/classic
+15089,Hotel Valle di Assisi,Classic family,22,,Countryside view,,2026-12-27,https://www.vallediassisi.com/our-estate/our-hotel
+15089,Hotel Valle di Assisi,Classic triple,22,,Countryside view,,2026-12-27,https://www.vallediassisi.com/our-estate/our-hotel
+15089,Hotel Valle di Assisi,Deluxe,28,King,Countryside view,Private terrace,2026-12-27,https://www.vallediassisi.com/alloggiare/appartamenti/deluxe
+15089,Hotel Valle di Assisi,Executive suite,40,,Assisi view,Terrace,2026-12-27,https://www.vallediassisi.com/our-estate/our-hotel
+15089,Hotel Valle di Assisi,Wellness suite,40,,Assisi view,"Private terrace, steam bath and tub for two",2026-12-27,https://www.vallediassisi.com/alloggiare/appartamenti/suite-wellness
+15089,Hotel Valle di Assisi,Family suite,50,,Countryside view,,2026-12-27,https://www.vallediassisi.com/our-estate/our-hotel
+15089,Hotel Valle di Assisi,Master suite,92,,Countryside view,,2026-12-27,https://www.vallediassisi.com/our-estate/our-hotel
+4807,Hotel Fontebella,Single,11,Single or French bed,,,2026-12-27,https://www.fontebella.com/en/single-room
+4807,Hotel Fontebella,Classic double or twin,15,,Street or valley view,,2026-12-27,https://www.fontebella.com/en/double-room
+4807,Hotel Fontebella,Superior,17,Double or twin,Valley view,,2026-12-27,https://www.fontebella.com/en/double-room
+4807,Hotel Fontebella,Classic triple,23,Three beds,Valley view,,2026-12-27,https://www.fontebella.com/en/triple-room/
+4807,Hotel Fontebella,Superior triple,23,"Double and extra bed, or three singles",Valley view,,2026-12-27,https://www.fontebella.com/en/triple-room/
+4807,Hotel Fontebella,Deluxe,25,Double or twin,Valley view,,2026-12-27,https://www.fontebella.com/en/deluxe
+4807,Hotel Fontebella,Family room for four,25,"Double on the lower level, double or two singles above",Valley view,,2026-12-27,https://www.fontebella.com/en/family
+4807,Hotel Fontebella,Family room for five,27,"Double on the lower level, double or two singles above",Valley view,,2026-12-27,https://www.fontebella.com/en/family
+4807,Hotel Fontebella,Suite,38,,Valley view,,2026-12-27,https://www.fontebella.com/en/suite
+4887,Hotel il Palazzo,Standard,15,,,,2026-12-27,https://www.hotelilpalazzo.it/standard
+4887,Hotel il Palazzo,Superior,20,,,,2026-12-27,https://www.hotelilpalazzo.it/superior
+4887,Hotel il Palazzo,Junior suite,20 to 40,,,,2026-12-27,https://www.hotelilpalazzo.it/junior
+4887,Hotel il Palazzo,Suite,40,,,,2026-12-27,https://www.hotelilpalazzo.it/suite
+4850,Hotel le Silve,Classic,20,,Garden view,Size is without the bathroom,2026-12-27,https://lesilve.it/classic-room
+4850,Hotel le Silve,Comfort,20,Double or twin,Garden view,Size is without the bathroom,2026-12-27,https://lesilve.it/comfort-room/
+4850,Hotel le Silve,Superior,20,,Garden view,Size is without the bathroom,2026-12-27,https://lesilve.it/superior-room/
+4850,Hotel le Silve,Deluxe,25 to 30,,Valley view,Patio and own entrance. Size is without the bathroom,2026-12-27,https://lesilve.it/deluxe-room/
+4850,Hotel le Silve,Gran Suite Jacuzzi,60,,,Whirlpool for two. Size is without the bathroom,2026-12-27,https://lesilve.it/gran-suite-jacuzzi
+4834,Hotel Porta Nuova,Comfort,,,Inner courtyard,,2026-12-27,https://www.hotelportanuova.it
+4834,Hotel Porta Nuova,Superior,,,Some have a view,,2026-12-27,https://www.hotelportanuova.it
+4834,Hotel Porta Nuova,Family superior,,,Courtyard,,2026-12-27,https://www.hotelportanuova.it
+4834,Hotel Porta Nuova,Junior suite,30,Double and sofa bed,,Up to four people,2026-12-27,https://www.hotelportanuova.it
+4834,Hotel Porta Nuova,Suite,58,,Valley and Mount Subasio view,"Two bedrooms and a terrace, up to five people",2026-12-27,https://www.hotelportanuova.it
+17426,Sorella Luna Gallery Hotel,Junior suite,,King,City view,,2026-12-27,https://www.hotelsorellaluna.it
+4852,Hotel Frate Sole,Residence Shalom apartment,,,,"20 m² bedroom, small living room and kitchenette. 150 m from the hotel, 50 m from the Basilica of Santa Maria degli Angeli",2026-12-27,https://www.hotelfratesole.com/appartamenti
+20558,Il Sagrato di Assisi,Room,,Double and sofa bed,,,2026-12-27,https://www.ilsagratodiassisi.it
+20558,Il Sagrato di Assisi,Apartment,50,,,,2026-12-27,https://www.ilsagratodiassisi.it
+4808,Giotto Hotel & Spa,Classic,18,,City view,,2026-12-27,https://www.hotelgiottoassisi.it
+4808,Giotto Hotel & Spa,"Standard, internal view",20,,,,2026-12-27,https://www.hotelgiottoassisi.it
+4808,Giotto Hotel & Spa,"Standard, valley view",20,,,,2026-12-27,https://www.hotelgiottoassisi.it
+4808,Giotto Hotel & Spa,Charme superior,28,,,40 m² terrace,2026-12-27,https://www.hotelgiottoassisi.it
+4808,Giotto Hotel & Spa,Junior suite,35,,,,2026-12-27,https://www.hotelgiottoassisi.it
+4808,Giotto Hotel & Spa,Suite,50,,,,2026-12-27,https://www.hotelgiottoassisi.it
+4808,Giotto Hotel & Spa,Donna Beatrice suite,50,,,,2026-12-27,https://www.hotelgiottoassisi.it
+4808,Giotto Hotel & Spa,Don Giovanni suite,60,,,,2026-12-27,https://www.hotelgiottoassisi.it
+19902,Tenuta S. Masseo,Moresca superior,28,,,,2026-12-27,https://www.sanmasseoassisi.it/dove-dormire-assisi
+19902,Tenuta S. Masseo,Cerasuolo superior,30,King,,,2026-12-27,https://www.sanmasseoassisi.it/dove-dormire-assisi
+19902,Tenuta S. Masseo,Biancolilla superior,35,,,,2026-12-27,https://www.sanmasseoassisi.it/dove-dormire-assisi
+19902,Tenuta S. Masseo,Frantoiano charme,35,King or two singles,Assisi view,Terrace,2026-12-27,https://www.sanmasseoassisi.it/dove-dormire-assisi
+19902,Tenuta S. Masseo,Cardinale charme,35,,,,2026-12-27,https://www.sanmasseoassisi.it/dove-dormire-assisi
+19902,Tenuta S. Masseo,"Ascolana, Bosana and Taggiasca suites",35,,,,2026-12-27,https://www.sanmasseoassisi.it/dove-dormire-assisi
+19902,Tenuta S. Masseo,Leccino and Moraiolo suites,45,,,,2026-12-27,https://www.sanmasseoassisi.it/dove-dormire-assisi
+19902,Tenuta S. Masseo,Carolea suite,60,,,,2026-12-27,https://www.sanmasseoassisi.it/dove-dormire-assisi

@@ -82,9 +82,11 @@ BOOKABLE_COLS = ['register_id', 'place', 'checked_on', 'source']
 NO_RATE_COLS = ['register_id', 'place', 'nights', 'checked_on', 'source']
 ALIAS_COLS = ['register_id', 'place', 'alias', 'checked_on', 'source']
 PERK_COLS = ['register_id', 'place', 'perk', 'conditions', 'checked_on', 'source']
+STAY_COLS = ['register_id', 'place', 'in_from', 'in_to', 'out_by', 'basis', 'checked_on', 'source']
+ROOM_COLS = ['register_id', 'place', 'room', 'size_m2', 'beds', 'view', 'note', 'checked_on', 'source']
 # Values the build works out, for the {placeholders} in content/wording.md.
 FILLS = {'intro': {'count': '__COUNT__'}, 'intro_priced': {'priced': '__PRICED__'}, 'price_basis': {'date': '${day(LAST)}'},
-         'no_price': {'date': '${day(x.z)}'}, 'sources': {'date': '__UPDATED__'}}
+         'no_price': {'date': '${day(x.z)}'}, 'rooms_note': {'date': '${day(x.h[0][3])}'}, 'sources': {'date': '__UPDATED__'}}
 # Words and patterns that must never reach a guest. The booking link is removed before the check.
 BLOCKED = re.compile(r"commission|pay-?out|\badvisor|\bfora\b|foratravel|\bIATA\b|net rate|\brebate|booking instructions|\d(?:\.\d+)?\s?[-–]\s?\d+(?:\.\d+)?\s?%", re.I)
 
@@ -135,6 +137,12 @@ def content(name, cols, ids):
             raise SystemExit(f'{name}: {r["register_id"]} needs a known property, a source and a date')
     return rows
 
+def room_size(m2):
+    """Square metres as the hotel gives them ("15" or "20 to 40"), with square feet worked out."""
+    if not m2: return ''
+    if not re.fullmatch(r'\d+( to \d+)?', m2): raise SystemExit(f'rooms.csv: size_m2 "{m2}" must be like 15 or 20 to 40')
+    return f"{m2} m² ({re.sub(r'[0-9]+', lambda m: str(round(int(m.group(0)) * 10.7639)), m2)} sq ft)"
+
 def saving(ours, theirs):
     """Percent our total is below (+) or above (-) the other site's total."""
     return round((theirs - ours) / theirs * 100, 1)
@@ -179,6 +187,13 @@ def main():
     aliases = {}
     for p in content('aliases.csv', ALIAS_COLS, ids):
         aliases.setdefault(p['register_id'], []).append(p['alias'])
+    stays, rooms = {}, {}
+    for p in content('stays.csv', STAY_COLS, ids):
+        if p['basis'] not in ('hotel', 'listed') or not p['in_from'] or not p['out_by'] or p['register_id'] in stays:
+            raise SystemExit(f'stays.csv: {p["register_id"]} needs one row, both times, and a basis of hotel or listed')
+        stays[p['register_id']] = [p['in_from'], p['in_to'], p['out_by'], p['basis']]
+    for p in content('rooms.csv', ROOM_COLS, ids):
+        rooms.setdefault(p['register_id'], []).append([p['room'], room_size(p['size_m2']), '. '.join(v for v in (p['beds'], p['view'], p['note']) if v), p['checked_on']])
     comps = {i: c for i, c in comps.items() if i in rates}
     # Website overrides (data/public/link_overrides.csv): hide dead or hijacked sites, or replace a stale one.
     links = {o['register_id']: o for o in csv.DictReader(open(os.path.join(PUB, 'link_overrides.csv'), encoding='utf-8'))}
@@ -196,11 +211,12 @@ def main():
         o = links.get(r['register_id'])
         site = r['official_website'] if not o else (o['url'] if o['action'] == 'replace' else '')
         rows.append({'id': r['register_id'], 'n': dn, 't': TYPE.get(r['type'], r['type']), 'g': GROUP[TYPE.get(r['type'], r['type'])], 'f': area(r), 'u': r['units'], 'k': r['beds'],
-                     's': stars(r['stars']), 'a': r['address'], 'w': site if SHOW_DIRECT else '', 'tel': r['phone'] if SHOW_DIRECT and not site else '', 'v': r['register_id'] == VENUE_ID,
+                     's': stars(r['stars']), 'a': re.sub(r'\s*,\s*', ', ', ' '.join(r['address'].split())), 'w': site if SHOW_DIRECT else '', 'tel': r['phone'] if SHOW_DIRECT and not site else '', 'v': r['register_id'] == VENUE_ID,
                      'm': int(float(dm)) if dm else None, 'c': r['historic_centre'] == 'Y',
                      'pk': bool(key), 'y': words['couple_' + key] if key else '', 'lat': r['lat'], 'lng': r['lng'],
                      'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], []),
                      'r': rates.get(r['register_id'], []), 'q': comps.get(r['register_id'], []),
+                     'e': stays.get(r['register_id'], []), 'h': rooms.get(r['register_id'], []),
                      'o': aliases.get(r['register_id'], []),
                      'z': gone.get((r['register_id'], 2), '')})
     with open(NAME_MAP, 'w', encoding='utf-8', newline='') as f:

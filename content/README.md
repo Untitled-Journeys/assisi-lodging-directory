@@ -7,6 +7,8 @@ Change a file here, commit to `main`, and the page rebuilds. A commit that break
 | A price, or what it includes | `rates.csv` |
 | Perks | `perks.csv` |
 | Which places are listed | `bookable.csv` |
+| Check-in and check-out times | `stays.csv` |
+| Room types, sizes, beds and views | `rooms.csv` |
 | Comparisons with other sites | `comparisons.csv` |
 | Other names a place is found by | `aliases.csv` |
 | "We found no price" dates | `no_rates.csv` |

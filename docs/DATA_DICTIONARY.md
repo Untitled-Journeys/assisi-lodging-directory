@@ -63,6 +63,8 @@ Only images at least 800 px wide are kept. The browser retry accepts 600 px or m
 | comparisons.csv | register_id, place (for reading only), room, nights, our_total, platform, their_total, refundable, package, note, checked_on, source. Same room, dates and cancellation terms only. The page works out the percentage |
 | bookable.csv | register_id, place (for reading only), checked_on, source. **The page lists only these places** (Mikkoh, 2026-12-27). Without the file the page lists nothing. `inventory.csv` keeps the full register for matching |
 | aliases.csv | register_id, place (for reading only), alias, checked_on, source. Another name the same place is listed under, matched by address or website. Searchable, and shown as "Also listed as" |
+| stays.csv | register_id, place (for reading only), in_from, in_to (blank = no end time given), out_by, basis (`hotel` = the hotel's own website; `listed` = not on its website, but at least two booking sites agree, and the page says so), checked_on, source. Left out where sources disagree |
+| rooms.csv | register_id, place (for reading only), room, size_m2 (`15` or `20 to 40`; blank = the hotel does not say), beds, view, note, checked_on, source. The hotel's own website only. The build works out square feet |
 | perks.csv | register_id, place (for reading only), perk, conditions, checked_on, source |
 
 ## data/private/ (git-ignored)
