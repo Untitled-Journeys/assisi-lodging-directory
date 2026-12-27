@@ -85,6 +85,7 @@ def stars(s):
 RATE_COLS = ['register_id', 'channel', 'room', 'nights', 'currency', 'nightly', 'total', 'tax_basis', 'refundable', 'package', 'checked_on', 'source']
 COMP_COLS = ['register_id', 'room', 'nights', 'our_total', 'platform', 'their_total', 'refundable', 'package', 'note', 'checked_on', 'source']
 BOOKABLE_COLS = ['register_id', 'listing_names', 'checked_on', 'source']
+NO_RATE_COLS = ['register_id', 'nights', 'checked_on', 'source']
 ALIAS_COLS = ['register_id', 'alias', 'checked_on', 'source']
 # Words and patterns that must never reach a guest. The booking link is removed before the check.
 BLOCKED = re.compile(r"commission|pay-?out|\badvisor|\bfora\b|foratravel|\bIATA\b|net rate|\brebate|booking instructions|\d(?:\.\d+)?\s?[-–]\s?\d+(?:\.\d+)?\s?%", re.I)
@@ -135,6 +136,14 @@ def main():
         if p['channel'] != 'us' and not SHOW_DIRECT: continue
         rates.setdefault(p['register_id'], []).append({'h': p['channel'], 'r': p['room'], 'n': int(p['nights']), 'c': p['currency'], 'p': float(p['nightly']),
             't': float(p['total']), 'x': p['tax_basis'], 'f': p['refundable'], 'k': p['package'], 'd': p['checked_on']})
+    # Show only each place's latest check, and drop a price that a later check could no longer find.
+    gone = {}
+    for p in private('no_rates.csv', NO_RATE_COLS, ids):
+        gone[p['register_id'], int(p['nights'])] = p['checked_on']
+    for i in list(rates):
+        rates[i] = [x for x in rates[i] if x['d'] >= gone.get((i, x['n']), '')]
+        rates[i] = [x for x in rates[i] if x['d'] == max(y['d'] for y in rates[i])]
+        if not rates[i]: del rates[i]
     for v in rates.values(): v.sort(key=lambda x: (x['n'], x['t']))
     for p in private('comparisons.csv', COMP_COLS, ids):
         o, t = float(p['our_total']), float(p['their_total'])
@@ -143,6 +152,7 @@ def main():
     aliases = {}
     for p in private('aliases.csv', ALIAS_COLS, ids):
         aliases.setdefault(p['register_id'], []).append(p['alias'])
+    comps = {i: c for i, c in comps.items() if i in rates}
     # Website overrides (data/public/link_overrides.csv): hide dead or hijacked sites, or replace a stale one.
     links = {o['register_id']: o for o in csv.DictReader(open(os.path.join(PUB, 'link_overrides.csv'), encoding='utf-8'))}
     rows, changed = [], []
@@ -164,7 +174,8 @@ def main():
                      'pk': bool(key), 'y': MEGAN.get(key, ''), 'lat': r['lat'], 'lng': r['lng'],
                      'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], []),
                      'r': rates.get(r['register_id'], []), 'q': comps.get(r['register_id'], []),
-                     'o': aliases.get(r['register_id'], [])})
+                     'o': aliases.get(r['register_id'], []),
+                     'z': gone.get((r['register_id'], 2), '')})
     with open(NAME_MAP, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f); w.writerow(['register_id', 'type', 'register_name', 'display_name', 'rule']); w.writerows(changed)
     snap = max((r['register_snapshot'] for r in inv), default='')

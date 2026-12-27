@@ -88,6 +88,19 @@ class GuestPage(unittest.TestCase):
             self.assertEqual((x["u"], x["k"]), (row["units"], row["beds"]))
             self.assertEqual(x["f"] == "In or near the historic centre", row["historic_centre"] == "Y")
 
+    def test_supplier_links_never_reach_the_page(self):
+        p = ROOT / "data/private/supplier_links.csv"
+        self.assertNotIn("/partners/hotels", self.html)
+        if p.exists():
+            for r in csv.DictReader(open(p, encoding="utf-8")):
+                self.assertNotIn(r["supplier_profile"].rsplit("/", 1)[1], self.html)
+
+    def test_prices_a_later_check_could_not_find_are_dropped(self):
+        for x in self.data:
+            self.assertFalse([r for r in x["r"] if r["n"] == 2 and r["d"] < x["z"]], x["n"])
+            self.assertLessEqual(len({r["d"] for r in x["r"]}), 1, x["n"])
+            self.assertTrue(x["r"] or not x["q"], x["n"])
+
     def test_no_way_to_book_direct(self):
         if not site.SHOW_DIRECT:
             for x in self.data:
