@@ -1,5 +1,8 @@
 """Build site/index.html: the guest-facing Assisi lodging directory (preview).
 
+Only places in data/private/bookable.csv are listed: the ones guests can book through
+Untitled Journeys (Mikkoh, 2026-12-27). Without that file the page lists nothing.
+
 Reads data/public/*.csv only. Photos are referenced by relative path
 (../assets/photos/...), so they show only where the git-ignored photo folder exists
 (Mikkoh's Mac). Optional: data/private/perks.csv (register_id,perk,conditions,verified_on)
@@ -34,7 +37,7 @@ MEGAN = {'giotto': "Giotto is located 600 feet from the Basilica of St. Francis 
          'brizi': "Case Brizi is a charming B&B with self-catering apartments in the medieval heart of Assisi, just off the main square, a short walk up the road from Giotto and Fontebella."}
 # Guest-facing names for the pinned picks (the names the couple uses).
 PICK_NAME = {'giotto': 'Giotto Hotel & Spa', 'fontebella': 'Hotel Fontebella', 'brizi': 'Case Brizi B&B'}
-# The wedding venue is itself a licensed property. It is listed but never offered for booking.
+# The wedding venue is on the map as a landmark. It is never listed as a place to stay.
 VENUE_ID = '7785'
 # Upper-case operator suffixes the lower-case " di <Name>" rule cannot catch (reviewed by hand).
 OPERATOR_SUFFIX = {'7220': ' DI ENZO BECCHETTI', '20284': ' DI ELISEI CLAUDIO',
@@ -78,6 +81,7 @@ def stars(s):
 
 RATE_COLS = ['register_id', 'channel', 'room', 'nights', 'currency', 'nightly', 'total', 'tax_basis', 'refundable', 'package', 'checked_on', 'source']
 COMP_COLS = ['register_id', 'room', 'nights', 'our_total', 'platform', 'their_total', 'refundable', 'package', 'note', 'checked_on', 'source']
+BOOKABLE_COLS = ['register_id', 'listing_names', 'checked_on', 'source']
 ALIAS_COLS = ['register_id', 'alias', 'checked_on', 'source']
 # Words and patterns that must never reach a guest. The booking link is removed before the check.
 BLOCKED = re.compile(r"commission|pay-?out|\badvisor|\bfora\b|foratravel|\bIATA\b|net rate|\brebate|booking instructions|\d(?:\.\d+)?\s?[-–]\s?\d+(?:\.\d+)?\s?%", re.I)
@@ -122,6 +126,7 @@ def main():
         for p in csv.DictReader(open(pf, encoding='utf-8')):
             perks.setdefault(p['register_id'], []).append([p['perk'], p.get('conditions', ''), p.get('verified_on', '')])
     ids = {r['register_id'] for r in inv}
+    bookable = {p['register_id'] for p in private('bookable.csv', BOOKABLE_COLS, ids)} - {VENUE_ID}
     rates, comps = {}, {}
     for p in private('rates.csv', RATE_COLS, ids):
         rates.setdefault(p['register_id'], []).append({'h': p['channel'], 'r': p['room'], 'n': int(p['nights']), 'c': p['currency'], 'p': float(p['nightly']),
@@ -138,6 +143,7 @@ def main():
     links = {o['register_id']: o for o in csv.DictReader(open(os.path.join(PUB, 'link_overrides.csv'), encoding='utf-8'))}
     rows, changed = [], []
     for r in inv:
+        if r['register_id'] not in bookable | {VENUE_ID}: continue
         n = r['name'].lower()
         key = None
         if (r.get('couple_pick') or '').strip():
@@ -161,12 +167,12 @@ def main():
     tpl = open(os.path.join(ROOT, 'site', 'template.html'), encoding='utf-8').read()
     data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = (tpl.replace('__DATA__', data).replace('__INTAKE__', html.escape(INTAKE_URL, quote=True))
-               .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(rows))).replace('__PRICED__ have prices so far.', f'{len(rates)} have prices so far.' if rates else '')
+               .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(bookable))).replace('__PRICED__ have prices so far.', f'{len(bookable & rates.keys())} have prices so far.' if bookable & rates.keys() else '')
                .replace('__PHOTO_NOTE__', " Photos come from each property's own website." if any(x['p'] for x in rows) else ''))
     guard(page)
     open(OUT, 'w', encoding='utf-8').write(page)
-    print(f'site/index.html: {len(rows)} properties, {sum(1 for x in rows if x["p"])} with photos, '
-          f'{sum(1 for x in rows if x["b"])} with perks, {len(rates)} with prices, {len(comps)} compared; {len(changed)} display names changed (site/name_map.csv)')
+    print(f'site/index.html: {len(bookable)} bookable places plus the venue marker, {sum(1 for x in rows if x["p"])} with photos, '
+          f'{sum(1 for x in rows if x["b"])} with perks, {len(bookable & rates.keys())} with prices, {len(bookable & comps.keys())} compared; {len(changed)} display names changed (site/name_map.csv)')
 
 if __name__ == '__main__':
     main()

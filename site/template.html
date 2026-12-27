@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Where to stay in Assisi · Megan & Christian · Untitled Journeys</title>
-<meta name="claude:search" content="A guest lodging directory for a wedding weekend in Assisi, Italy. Guests browse the places in the official lodging register, filter by type, drive time and price, and open one for its prices, perks, address, website and map. A search box leads the page, with a list beside a map that zooms, in white and pale blue.">
+<meta name="claude:search" content="A guest lodging directory for a wedding weekend in Assisi, Italy. Guests browse the places they can book through Untitled Journeys, filter by type, drive time and price, and open one for its prices, perks, address, website and map. A search box leads the page, with a list beside a map that zooms, in white and pale blue.">
 <link rel="stylesheet" href="uj-design-system-v1_1_0.css">
 <style>
 /* Page composition only. Visual values come from the UJ design system v1.1.0. Spacing uses its 4px scale. */
@@ -173,7 +173,7 @@ footer .wrap>p{max-width:90ch}
   <div class="wrap intro">
     <p class="muted" style="font-size:.9375rem;font-weight:600">Megan &amp; Christian, Assisi, 28–30 May 2027</p>
     <h1 class="display">Where to stay for the wedding<span class="dot-r">.</span></h1>
-    <p class="lead">Search __COUNT__ places around Assisi and see how far each one is from Castello di Petrata, the wedding venue. __PRICED__ have prices so far. <a class="jump" href="#vip">What you get when you book with us</a></p>
+    <p class="lead">Search __COUNT__ places you can book through us, and see how far each one is from Castello di Petrata, the wedding venue. __PRICED__ have prices so far. <a class="jump" href="#vip">What you get when you book with us</a></p>
   </div>
 </header>
 
@@ -200,7 +200,7 @@ footer .wrap>p{max-width:90ch}
     <h2 class="sr">Places to stay</h2>
     <div class="status"><p id="count" role="status"></p><button class="link" id="reset" type="button" hidden>Clear all</button><div class="sel sort"><label for="sort">Sort by</label><select id="sort"><option value="best">Recommended first</option><option value="low">Lowest total price</option><option value="near">Closest to the venue</option><option value="az">Name, A to Z</option></select></div></div>
     <div class="work" id="work">
-      <div><ul class="list" id="list"></ul><div class="more"><button class="btn btn-ghost" id="more" type="button">Show 30 more</button></div></div>
+      <div><ul class="list" id="list"></ul><div class="more"><button class="btn btn-ghost" id="more" type="button">Show more</button></div></div>
       <section class="mapbox" id="mapbox" aria-label="Map of the results">
         <svg class="m" id="map" role="img" aria-label="Map of places to stay around Assisi. The list has the same places."></svg>
         <div class="zoom"><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="zo" aria-label="Zoom out">−</button></div>
@@ -215,11 +215,11 @@ footer .wrap>p{max-width:90ch}
 
 <footer><div class="wrap">
   <div class="notes">
-    <div><h2>Booking is up to you</h2><p>You can book directly with any place here. Untitled Journeys is a travel business run by Mikkoh, a fellow guest, and asking us to book is optional. Asking does not hold a room. Prices here were checked on the dates shown and can change. We confirm the price and the room with you before anything is booked.</p></div>
+    <div><h2>Booking is up to you</h2><p>Untitled Journeys is a travel business run by Mikkoh, a fellow guest, and asking us to book is optional. Asking does not hold a room. Prices here were checked on the dates shown and can change. We confirm the price and the room with you before anything is booked.</p></div>
     <div><h2>Your privacy</h2><p>This page has no form and sets no cookies of its own. "Ask us to book" opens our booking partner's secure form on its own website, and its privacy terms apply there. Only send us what you want us to use to find you a room.</p></div>
     <div><h2>More than eight of you?</h2><p>For a group larger than eight, email untitledjourneys@gmail.com so we can check rooms together.</p></div>
   </div>
-  <p>Listings come from the Umbria Region's register of licensed accommodation, checked __UPDATED__. Private tourist rentals are not listed, because the register gives no names for them. Drive times are estimates to Castello di Petrata.__PHOTO_NOTE__ Ask the place itself before you rely on a detail.</p>
+  <p>This page lists the places in Assisi you can book through Untitled Journeys, not every place to stay in the area. Names, addresses and sizes come from the Umbria Region's register of licensed accommodation, checked __UPDATED__. Drive times are estimates to Castello di Petrata.__PHOTO_NOTE__ Ask the place itself before you rely on a detail.</p>
   <p style="margin-top:10px">Untitled Journeys · a private page for wedding guests</p>
 </div></footer>
 
@@ -228,10 +228,10 @@ footer .wrap>p{max-width:90ch}
 <script>
 {
 const D=__DATA__, INTAKE="__INTAKE__".replace(/&amp;/g,'&');
-const $=i=>document.getElementById(i), PAGE=30, VENUE=D.find(x=>x.v);
+const $=i=>document.getElementById(i), PAGE=60, VENUE=D.splice(D.findIndex(x=>x.v),1)[0]; // the venue is a map marker, not a place to stay
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/['’.]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
-const GROUPS=['Hotels','B&Bs and guest rooms','Farm stays','Apartments and houses','Religious guesthouses','Hostels and camping'];
+const GROUPS=['Hotels','B&Bs and guest rooms','Farm stays','Apartments and houses','Religious guesthouses','Hostels and camping'].filter(g=>D.some(x=>x.g===g));
 // Words guests type that the register does not use. Matched as whole search terms.
 const ALSO={'Farm stays':'agriturismo farm farmhouse farmstay countryside agritourism','B&Bs and guest rooms':'bnb bed and breakfast rooms','Apartments and houses':'flat apartment house villa self catering','Religious guesthouses':'convent monastery religious pilgrim','Hostels and camping':'hostel camping campsite','Hotels':'hotel'};
 // What every guest who books with us gets. Wording is Mikkoh's to confirm.
@@ -331,7 +331,7 @@ function chips(){
 const AREAS=[...new Set(D.map(x=>x.f))].sort((a,b)=>D.filter(x=>x.f===b).length-D.filter(x=>x.f===a).length);
 function selects(){
   const bd=D.filter(x=>pass(x,P,'d')),bf=D.filter(x=>pass(x,P,'f'));
-  $('drive').innerHTML='<option value="0">Any distance</option>'+[10,15,20,30].map(m=>`<option value="${m}">Up to ${m} min (${bd.filter(x=>x.m!=null&&x.m<=m).length})</option>`).join('');$('drive').value=st.d;
+  $('drive').innerHTML='<option value="0">Any distance</option>'+[15,20,25,30].map(m=>`<option value="${m}">Up to ${m} min (${bd.filter(x=>x.m!=null&&x.m<=m).length})</option>`).join('');$('drive').value=st.d;
   $('area').innerHTML='<option value="">All areas</option>'+AREAS.map(a=>`<option value="${esc(a)}">${esc(a)} (${bf.filter(x=>x.f===a).length})</option>`).join('');$('area').value=st.f;
   const bp=D.filter(x=>pass(x,P,'p'));$('price').innerHTML=PF.map(([k,t])=>`<option value="${k}">${t}${k?` (${bp.filter(pf[k]).length})`:''}</option>`).join('');$('price').value=st.p;
 }
@@ -388,7 +388,7 @@ $('list').addEventListener('pointerleave',()=>{hover=null;draw()});
 $('view').onclick=()=>{const m=$('work').classList.toggle('asmap');$('view').textContent=m?'List':'Map';if(m)fit();$('count').parentElement.scrollIntoView({block:'start'})};
 /* ---- Map: register coordinates on a flat local projection, north up ---- */
 const K=Math.cos(43.08*Math.PI/180),pt=x=>[(+x.lng-12.6)*K*111.32,-(+x.lat-43.08)*110.57]; // km
-const M=D.filter(x=>x.lat&&x.lng).map(x=>({x,p:pt(x)})),MID=new Map(M.map(o=>[o.x.id,o]));
+const M=[...D,VENUE].filter(x=>x.lat&&x.lng).map(x=>({x,p:pt(x)})),MID=new Map(M.map(o=>[o.x.id,o]));
 const med=a=>{a.sort((p,q)=>p-q);return a[a.length>>1]};
 const LAB=AREAS.filter(a=>!/outside/.test(a)).map(a=>{const o=M.filter(m=>m.x.f===a);return o.length>2&&{a:/historic/.test(a)?'Historic centre':a,n:o.length,p:[med(o.map(m=>m.p[0])),med(o.map(m=>m.p[1]))]}}).filter(Boolean).sort((a,b)=>b.n-a.n);
 let V={x:0,y:0,z:60},hover=null,W=600,H=600;
