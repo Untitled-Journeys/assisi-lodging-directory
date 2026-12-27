@@ -1,0 +1,5 @@
+register_id,place,room,nights,our_total,platform,their_total,refundable,package,note,checked_on,source
+4807,Hotel Fontebella,Classic Single,4,489.06,Booking.com,533.34,Y,Y,Booking.com may add local charges on top.,2026-11-27,Price check 2026-11-27
+4887,Hotel il Palazzo,Single Room,4,361.37,Trip.com,378.00,Y,,"The Trip.com price comes from its hotel list, not its checkout page.",2026-11-27,Price check 2026-11-27
+20558,Il Sagrato di Assisi,Comfort Double,4,450.81,Expedia,451.95,Y,N,,2026-11-27,Price check 2026-11-27
+4905,Agriturismo la Piaggia,"Elite Quadruple, garden view, with breakfast",4,324.97,Expedia,316.40,Y,N,,2026-11-27,Price check 2026-11-27

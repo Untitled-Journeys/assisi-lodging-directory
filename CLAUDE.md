@@ -9,6 +9,7 @@ The operator is MIKKOH Chen (Untitled Journeys). He makes every client-facing an
 3. **Privacy boundary.**
    - `data/public/` holds register-derived data only.
    - Fora IDs, perks, commission, portal text and the review queue live in `data/private/`, which is git-ignored.
+   - `content/` holds the wording, prices and perks that guests see. It is committed, so it never holds Fora names, portal links, commission or private sources.
    - `src/validate.py` fails the build if "Fora", "commission", "perk(s)" or "advisor portal" appear anywhere in `data/public/`.
    - Guest data (names, rooms, contacts) never enters this repo.
 4. **Guest surfaces:**

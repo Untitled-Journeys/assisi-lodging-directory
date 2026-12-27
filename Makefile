@@ -1,9 +1,12 @@
 # Assisi lodging directory — pipeline targets. Run from the project root.
 PY := python3 -I
-.PHONY: help fetch enrich photos photos-retry build validate test report fora-login fora-refresh all
+.PHONY: help site fetch enrich photos photos-retry build validate test report fora-login fora-refresh all
 
 help:            ## list targets
 	@grep -E '^[a-z-]+:.*##' Makefile | sed 's/:.*##/ —/'
+
+site: validate   ## check content/ and build the guest page into site/index.html
+	UJ_PHOTO_BASE=none $(PY) src/build_site.py
 
 fetch:           ## build inventory from raw/ (download the register first; see docs/RUNBOOK.md)
 	$(PY) src/build_inventory.py

@@ -1,14 +1,13 @@
 """Build site/index.html: the guest-facing Assisi lodging directory (preview).
 
-Only places in data/private/bookable.csv are listed: the ones guests can book through
+Only places in content/bookable.csv are listed: the ones guests can book through
 Untitled Journeys (Mikkoh, 2026-12-27). Without that file the page lists nothing.
 
-Reads data/public/*.csv only. Photos are referenced by relative path
-(../assets/photos/...), so they show only where the git-ignored photo folder exists
-(Mikkoh's Mac). Optional: data/private/perks.csv (register_id,perk,conditions,verified_on)
-adds "Untitled Journeys perks"; rates.csv and comparisons.csv add prices; aliases.csv adds
-other names a place is listed under, so a search for them finds it (columns in
-docs/DATA_DICTIONARY.md). guard() stops the build if commission, payout or Fora reach the page.
+Everything Mikkoh edits is in content/: wording.md holds the text, the CSV files hold prices,
+perks and the list of places (columns in docs/DATA_DICTIONARY.md, how-to in content/README.md).
+Property facts come from data/public/. Photos are referenced by relative path and show only where
+the git-ignored photo folder exists. guard() stops the build if commission, payout or Fora
+reach the page.
 """
 import csv, json, os, html, datetime, re
 
@@ -30,11 +29,6 @@ GROUP = {'Hotel': 'Hotels', 'Hotel village': 'Hotels', 'Albergo diffuso': 'Hotel
          'Apartment': 'Apartments and houses', 'Country house': 'Apartments and houses', 'Holiday house': 'Apartments and houses',
          'Religious guesthouse': 'Religious guesthouses', 'Pilgrim lodging': 'Religious guesthouses',
          'Hostel': 'Hostels and camping', 'Campsite': 'Hostels and camping', 'Study centre': 'Hostels and camping'}
-# Megan's wording, verbatim from the couple's guest site (christian-and-megan.replit.app/guest),
-# as copied into Asana task 1220321463049355. Do not paraphrase.
-MEGAN = {'giotto': "Giotto is located 600 feet from the Basilica of St. Francis of Assisi, with a pool, spa, and wellness center plus a restaurant on site with views of Assisi's rooftops.",
-         'fontebella': "Hotel Fontebella is an iconic structure built into Assisi's hills inside a centuries-old palace with a rose garden, rooftop restaurant, and views over the Umbrian Valley.",
-         'brizi': "Case Brizi is a charming B&B with self-catering apartments in the medieval heart of Assisi, just off the main square, a short walk up the road from Giotto and Fontebella."}
 # Guest-facing names for the pinned picks (the names the couple uses).
 PICK_NAME = {'giotto': 'Giotto Hotel & Spa', 'fontebella': 'Hotel Fontebella', 'brizi': 'Case Brizi B&B'}
 # The wedding venue is on the map as a landmark. It is never listed as a place to stay.
@@ -82,11 +76,15 @@ def stars(s):
     if 'chiav' in s: return f'{n} keys'
     return '★' * n + (' L' if s.strip().endswith('L') else '')
 
-RATE_COLS = ['register_id', 'channel', 'room', 'nights', 'currency', 'nightly', 'total', 'tax_basis', 'refundable', 'package', 'includes', 'checked_on', 'source']
-COMP_COLS = ['register_id', 'room', 'nights', 'our_total', 'platform', 'their_total', 'refundable', 'package', 'note', 'checked_on', 'source']
-BOOKABLE_COLS = ['register_id', 'listing_names', 'checked_on', 'source']
-NO_RATE_COLS = ['register_id', 'nights', 'checked_on', 'source']
-ALIAS_COLS = ['register_id', 'alias', 'checked_on', 'source']
+RATE_COLS = ['register_id', 'place', 'channel', 'room', 'nights', 'currency', 'nightly', 'total', 'tax_basis', 'refundable', 'package', 'includes', 'checked_on', 'source']
+COMP_COLS = ['register_id', 'place', 'room', 'nights', 'our_total', 'platform', 'their_total', 'refundable', 'package', 'note', 'checked_on', 'source']
+BOOKABLE_COLS = ['register_id', 'place', 'checked_on', 'source']
+NO_RATE_COLS = ['register_id', 'place', 'nights', 'checked_on', 'source']
+ALIAS_COLS = ['register_id', 'place', 'alias', 'checked_on', 'source']
+PERK_COLS = ['register_id', 'place', 'perk', 'conditions', 'checked_on', 'source']
+# Values the build works out, for the {placeholders} in content/wording.md.
+FILLS = {'intro': {'count': '__COUNT__'}, 'intro_priced': {'priced': '__PRICED__'}, 'price_basis': {'date': '${day(LAST)}'},
+         'no_price': {'date': '${day(x.z)}'}, 'sources': {'date': '__UPDATED__'}}
 # Words and patterns that must never reach a guest. The booking link is removed before the check.
 BLOCKED = re.compile(r"commission|pay-?out|\badvisor|\bfora\b|foratravel|\bIATA\b|net rate|\brebate|booking instructions|\d(?:\.\d+)?\s?[-–]\s?\d+(?:\.\d+)?\s?%", re.I)
 
@@ -95,11 +93,41 @@ def guard(page, intake=INTAKE_URL):
     if m:
         raise SystemExit(f'BLOCKED: "{m.group(0)}" must not appear on the guest page')
 
-def private(name, cols, ids):
-    """Rows of data/private/<name>, or none. Refuses any column or property it does not know."""
-    p = os.path.join(ROOT, 'data', 'private', name)
+def wording():
+    """content/wording.md as {label: text}. A label is a `## ` line; `# ` and `> ` lines never show."""
+    out, key = {}, None
+    for n, line in enumerate(open(os.path.join(ROOT, 'content', 'wording.md'), encoding='utf-8-sig'), 1):
+        line = line.strip()
+        if line.startswith('## '):
+            key = line[3:].strip()
+            if key in out: raise SystemExit(f'wording.md line {n}: the label "{key}" is there twice')
+            out[key] = []
+        elif line.startswith('# '): key = None
+        elif line and not line.startswith('>') and key: out[key].append(line)
+    empty = [k for k, v in out.items() if not v]
+    if empty: raise SystemExit(f'wording.md: no text under {", ".join(empty)}')
+    return {k: ' '.join(v) for k, v in out.items()}
+
+def fill(tpl, words):
+    """Put the wording into the template. Text is escaped, so no wording can break the page."""
+    used = set(re.findall(r'\{\{(\w+)\}\}', tpl))
+    words = {k: v for k, v in words.items() if not k.startswith('couple_')}
+    if used != set(words):
+        raise SystemExit(f'wording.md: missing labels {sorted(used - set(words))}, unknown labels {sorted(set(words) - used)}')
+    def text(m):
+        k = m.group(1); t = html.escape(words[k], quote=True)
+        for a, b in (('\\', '&#92;'), ('`', '&#96;'), ('$', '&#36;')): t = t.replace(a, b)
+        for name, value in FILLS.get(k, {}).items(): t = t.replace('{' + name + '}', value)
+        left = re.search(r'(?<!\$)\{\w*\}', t)
+        if left: raise SystemExit(f'wording.md: {k} cannot use {left.group(0)}')
+        return t
+    return re.sub(r'\{\{(\w+)\}\}', text, tpl)
+
+def content(name, cols, ids):
+    """Rows of content/<name>, or none. Refuses any column or property it does not know."""
+    p = os.path.join(ROOT, 'content', name)
     if not os.path.exists(p): return []
-    with open(p, encoding='utf-8') as f:
+    with open(p, encoding='utf-8-sig') as f:
         rd = csv.DictReader(f); rows = list(rd)
     if rd.fieldnames != cols: raise SystemExit(f'{name}: columns must be exactly {cols}')
     for r in rows:
@@ -125,32 +153,31 @@ def main():
             if base + c['file'] in lst:
                 lst.remove(base + c['file']); lst.insert(0, base + c['file'])
     perks = {}
-    pf = os.path.join(ROOT, 'data', 'private', 'perks.csv')
-    if os.path.exists(pf):
-        for p in csv.DictReader(open(pf, encoding='utf-8')):
-            perks.setdefault(p['register_id'], []).append([p['perk'], p.get('conditions', ''), p.get('verified_on', '')])
     ids = {r['register_id'] for r in inv}
-    bookable = {p['register_id'] for p in private('bookable.csv', BOOKABLE_COLS, ids)} - {VENUE_ID}
+    for p in content('perks.csv', PERK_COLS, ids):
+        perks.setdefault(p['register_id'], []).append([p['perk'], p['conditions'], p['checked_on']])
+    words = wording()
+    bookable = {p['register_id'] for p in content('bookable.csv', BOOKABLE_COLS, ids)} - {VENUE_ID}
     rates, comps = {}, {}
-    for p in private('rates.csv', RATE_COLS, ids):
+    for p in content('rates.csv', RATE_COLS, ids):
         if p['channel'] != 'us' and not SHOW_DIRECT: continue
-        rates.setdefault(p['register_id'], []).append({'h': p['channel'], 'r': p['room'], 'n': int(p['nights']), 'c': p['currency'], 'p': float(p['nightly']),
+        rates.setdefault(p['register_id'], []).append({'h': p['channel'], 'r': p['room'], 'n': int(p['nights']), 'c': p['currency'], 'p': float(p['nightly']) if p['nightly'] else round(float(p['total']) / int(p['nights']) + 1e-9, 2),
             't': float(p['total']), 'x': p['tax_basis'], 'f': p['refundable'], 'k': p['package'], 'i': p['includes'], 'd': p['checked_on']})
     # Show only each place's latest check, and drop a price that a later check could no longer find.
     gone = {}
-    for p in private('no_rates.csv', NO_RATE_COLS, ids):
+    for p in content('no_rates.csv', NO_RATE_COLS, ids):
         gone[p['register_id'], int(p['nights'])] = p['checked_on']
     for i in list(rates):
         rates[i] = [x for x in rates[i] if x['d'] >= gone.get((i, x['n']), '')]
         rates[i] = [x for x in rates[i] if x['d'] == max(y['d'] for y in rates[i])]
         if not rates[i]: del rates[i]
     for v in rates.values(): v.sort(key=lambda x: (x['n'], x['t']))
-    for p in private('comparisons.csv', COMP_COLS, ids):
+    for p in content('comparisons.csv', COMP_COLS, ids):
         o, t = float(p['our_total']), float(p['their_total'])
         comps.setdefault(p['register_id'], []).append({'r': p['room'], 'n': int(p['nights']), 'o': o, 'h': p['platform'], 't': t, 's': saving(o, t),
             'f': p['refundable'], 'k': p['package'], 'z': p['note'], 'd': p['checked_on']})
     aliases = {}
-    for p in private('aliases.csv', ALIAS_COLS, ids):
+    for p in content('aliases.csv', ALIAS_COLS, ids):
         aliases.setdefault(p['register_id'], []).append(p['alias'])
     comps = {i: c for i, c in comps.items() if i in rates}
     # Website overrides (data/public/link_overrides.csv): hide dead or hijacked sites, or replace a stale one.
@@ -171,7 +198,7 @@ def main():
         rows.append({'id': r['register_id'], 'n': dn, 't': TYPE.get(r['type'], r['type']), 'g': GROUP[TYPE.get(r['type'], r['type'])], 'f': area(r), 'u': r['units'], 'k': r['beds'],
                      's': stars(r['stars']), 'a': r['address'], 'w': site if SHOW_DIRECT else '', 'tel': r['phone'] if SHOW_DIRECT and not site else '', 'v': r['register_id'] == VENUE_ID,
                      'm': int(float(dm)) if dm else None, 'c': r['historic_centre'] == 'Y',
-                     'pk': bool(key), 'y': MEGAN.get(key, ''), 'lat': r['lat'], 'lng': r['lng'],
+                     'pk': bool(key), 'y': words['couple_' + key] if key else '', 'lat': r['lat'], 'lng': r['lng'],
                      'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], []),
                      'r': rates.get(r['register_id'], []), 'q': comps.get(r['register_id'], []),
                      'o': aliases.get(r['register_id'], []),
@@ -180,9 +207,10 @@ def main():
         w = csv.writer(f); w.writerow(['register_id', 'type', 'register_name', 'display_name', 'rule']); w.writerows(changed)
     snap = max((r['register_snapshot'] for r in inv), default='')
     tpl = open(os.path.join(ROOT, 'site', 'template.html'), encoding='utf-8').read()
+    tpl = fill(tpl, words)
     data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = (tpl.replace('__DATA__', data).replace('__INTAKE__', html.escape(INTAKE_URL, quote=True))
-               .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(bookable))).replace('__PRICED__ have prices so far.', f'{len(bookable & rates.keys())} have prices so far.' if bookable & rates.keys() else '')
+               .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(bookable))).replace('__PRICED__', str(len(bookable & rates.keys())))
                .replace('__PHOTO_NOTE__', " Photos come from each property's own website." if any(x['p'] for x in rows) else ''))
     guard(page)
     open(OUT, 'w', encoding='utf-8').write(page)

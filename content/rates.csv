@@ -1,0 +1,20 @@
+register_id,place,channel,room,nights,currency,nightly,total,tax_basis,refundable,package,includes,checked_on,source
+4905,Agriturismo la Piaggia,us,"Elite Quadruple, garden view, with breakfast",4,USD,81.24,324.97,all_incl,Y,N,,2026-11-27,Price check 2026-11-27
+4856,Hotel Domus Pacis Assisi,us,Lowest price for any room,2,USD,86.23,172.45,not_stated,,,Breakfast,2026-12-27,Price check 2026-12-27
+4856,Hotel Domus Pacis Assisi,us,Lowest refundable price,2,USD,87.03,174.05,not_stated,Y,,,2026-12-27,Price check 2026-12-27
+20558,Il Sagrato di Assisi,us,Lowest price for any room,2,USD,107.14,214.27,not_stated,,,"Free WiFi, no meals",2026-12-27,Price check 2026-12-27
+30699,Grand Hotel Assisi,us,Lowest price for any room,2,USD,112.02,224.03,not_stated,,,"Room only, no meals",2026-12-27,Price check 2026-12-27
+30699,Grand Hotel Assisi,us,Lowest price with breakfast,2,USD,121.43,242.86,not_stated,,,Breakfast,2026-12-27,Price check 2026-12-27
+4815,Hotel Umbra,us,Lowest price for any room,2,USD,121.01,242.01,not_stated,,,Breakfast,2026-12-27,Price check 2026-12-27
+4807,Hotel Fontebella,us,Lowest price for any room,2,USD,121.50,242.99,not_stated,,,"Free WiFi, no meals",2026-12-27,Price check 2026-12-27
+4887,Hotel il Palazzo,us,Lowest price for any room,2,USD,137.58,275.15,not_stated,,,"Free WiFi, no meals",2026-12-27,Price check 2026-12-27
+4887,Hotel il Palazzo,us,Lowest price with breakfast,2,USD,147.15,294.29,not_stated,,,Breakfast,2026-12-27,Price check 2026-12-27
+16257,Hotel Cenacolo,us,Lowest price for any room,2,USD,150.73,301.46,not_stated,,,Breakfast (half board is also available),2026-12-27,Price check 2026-12-27
+4850,Hotel le Silve,us,Lowest price for any room,2,USD,153.95,307.90,not_stated,N,,Breakfast,2026-12-27,Price check 2026-12-27
+4850,Hotel le Silve,us,Suite with spa bath,2,USD,398.94,797.87,not_stated,N,,Breakfast,2026-12-27,Price check 2026-12-27
+15089,Hotel Valle di Assisi,us,Lowest price for any room,2,USD,163.62,327.24,not_stated,,,"Room only, no meals",2026-12-27,Price check 2026-12-27
+15089,Hotel Valle di Assisi,us,Deluxe room,2,USD,323.68,647.35,not_stated,,,Breakfast and spa access,2026-12-27,Price check 2026-12-27
+4834,Hotel Porta Nuova,us,Lowest price for any room,2,USD,170.63,341.25,not_stated,N,,Breakfast,2026-12-27,Price check 2026-12-27
+17426,Sorella Luna Gallery Hotel,us,Lowest price for any room,2,USD,199.12,398.23,not_stated,,,"Free WiFi, no meals",2026-12-27,Price check 2026-12-27
+17426,Sorella Luna Gallery Hotel,us,Lowest price with breakfast,2,USD,208.75,417.49,not_stated,,,Breakfast,2026-12-27,Price check 2026-12-27
+4852,Hotel Frate Sole,us,Residence for four people,2,USD,264.55,529.09,not_stated,,,"Free WiFi, no meals",2026-12-27,Price check 2026-12-27

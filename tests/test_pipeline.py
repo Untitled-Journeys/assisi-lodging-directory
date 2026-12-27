@@ -109,7 +109,7 @@ class GuestPage(unittest.TestCase):
 
     def test_only_bookable_places_are_listed(self):
         ids = {r["register_id"] for r in csv.DictReader(open(ROOT / "data/public/inventory.csv", encoding="utf-8"))}
-        allowed = {r["register_id"] for r in site.private("bookable.csv", site.BOOKABLE_COLS, ids)}
+        allowed = {r["register_id"] for r in site.content("bookable.csv", site.BOOKABLE_COLS, ids)}
         self.assertEqual({x["id"] for x in self.data if not x["v"]}, allowed - {site.VENUE_ID})
 
     def test_page_stays_out_of_search(self):
@@ -122,9 +122,9 @@ class GuestPage(unittest.TestCase):
             with self.assertRaises(SystemExit, msg=bad):
                 site.guard(self.html.replace("</main>", f"<p>{bad}</p></main>"))
 
-    def test_private_files_refuse_extra_columns(self):
+    def test_content_files_refuse_extra_columns(self):
         with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / "data/private"
+            p = Path(d) / "content"
             p.mkdir(parents=True)
             row = dict.fromkeys(site.RATE_COLS, "x") | {"register_id": "1", "checked_on": "2026-11-26"}
             old, site.ROOT = site.ROOT, d
@@ -135,28 +135,37 @@ class GuestPage(unittest.TestCase):
                         w.writeheader()
                         w.writerow(row)
                     if ok:
-                        self.assertEqual(len(site.private("rates.csv", site.RATE_COLS, {"1"})), 1)
+                        self.assertEqual(len(site.content("rates.csv", site.RATE_COLS, {"1"})), 1)
                     else:
                         with self.assertRaises(SystemExit):
-                            site.private("rates.csv", site.RATE_COLS, {"1"})
+                            site.content("rates.csv", site.RATE_COLS, {"1"})
             finally:
                 site.ROOT = old
 
     def test_aliases_need_a_source_and_a_known_place(self):
         with tempfile.TemporaryDirectory() as d:
-            p = Path(d) / "data/private"
+            p = Path(d) / "content"
             p.mkdir(parents=True)
             old, site.ROOT = site.ROOT, d
             try:
                 for rid, src, ok in (("1", "seen", True), ("2", "seen", False), ("1", "", False)):
-                    (p / "aliases.csv").write_text(f"register_id,alias,checked_on,source\n{rid},Other name,2026-11-13,{src}\n", encoding="utf-8")
+                    (p / "aliases.csv").write_text(f"register_id,place,alias,checked_on,source\n{rid},Name,Other name,2026-11-13,{src}\n", encoding="utf-8")
                     if ok:
-                        self.assertEqual(site.private("aliases.csv", site.ALIAS_COLS, {"1"})[0]["alias"], "Other name")
+                        self.assertEqual(site.content("aliases.csv", site.ALIAS_COLS, {"1"})[0]["alias"], "Other name")
                     else:
                         with self.assertRaises(SystemExit):
-                            site.private("aliases.csv", site.ALIAS_COLS, {"1"})
+                            site.content("aliases.csv", site.ALIAS_COLS, {"1"})
             finally:
                 site.ROOT = old
+
+    def test_wording_edits_reach_the_page_and_cannot_break_it(self):
+        words = site.wording()
+        tpl = (ROOT / "site/template.html").read_text(encoding="utf-8")
+        out = site.fill(tpl, words | {"button_book": "It's `new` $x <b> \\\\"})
+        self.assertIn("It&#x27;s &#96;new&#96; &#36;x &lt;b&gt; &#92;", out)
+        for bad in (words | {"extra": "x"}, {k: t for k, t in words.items() if k != "heading"}, words | {"heading": "{date}"}):
+            with self.assertRaises(SystemExit):
+                site.fill(tpl, bad)
 
     def test_saving_is_against_the_other_site(self):
         self.assertEqual(site.saving(489.06, 533.34), 8.3)

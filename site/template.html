@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Where to stay in Assisi · Megan & Christian · Untitled Journeys</title>
+<title>{{title}}</title>
 <meta name="claude:search" content="A guest lodging directory for a wedding weekend in Assisi, Italy. Guests browse the places they can book through Untitled Journeys, filter by type, drive time and price, and open one for its prices, perks, address and map. A search box leads the page, with a list beside a map that zooms, in white and pale blue.">
 <link rel="stylesheet" href="uj-design-system-v1_1_0.css">
 <style>
@@ -168,12 +168,12 @@ footer .wrap>p{max-width:90ch}
 <header class="hero" id="top">
   <nav class="nav glass glass-strong" aria-label="Main">
     <a class="nav-brand" href="#top">Untitled</a>
-    <a class="btn btn-primary btn-sm" href="__INTAKE__" rel="noopener">Ask us to book</a>
+    <a class="btn btn-primary btn-sm" href="__INTAKE__" rel="noopener">{{button_book}}</a>
   </nav>
   <div class="wrap intro">
-    <p class="muted" style="font-size:.9375rem;font-weight:600">Megan &amp; Christian, Assisi, 28–30 May 2027</p>
-    <h1 class="display">Where to stay for the wedding<span class="dot-r">.</span></h1>
-    <p class="lead">Search __COUNT__ places you can book through us, and see how far each one is from Castello di Petrata, the wedding venue. __PRICED__ have prices so far. <a class="jump" href="#vip">What you get when you book with us</a></p>
+    <p class="muted" style="font-size:.9375rem;font-weight:600">{{top_line}}</p>
+    <h1 class="display">{{heading}}<span class="dot-r">.</span></h1>
+    <p class="lead">{{intro}} {{intro_priced}} <a class="jump" href="#vip">{{intro_link}}</a></p>
   </div>
 </header>
 
@@ -182,7 +182,7 @@ footer .wrap>p{max-width:90ch}
     <div class="sbox">
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
       <label class="sr" for="q">Search by name, area, street or type of place</label>
-      <input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" placeholder="Name, area or type" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      <input id="q" type="search" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list" placeholder="{{search_hint}}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
       <button class="x" id="qx" type="button" aria-label="Clear search" hidden>×</button>
       <ul class="sug" id="sug" role="listbox" aria-label="Suggestions" hidden></ul>
     </div>
@@ -192,9 +192,9 @@ footer .wrap>p{max-width:90ch}
     <div class="filters">
       <div class="chips" id="groups" role="group" aria-label="Type of place"></div>
       <div class="selects">
-        <div class="sel"><label for="drive">Drive to the venue</label><select id="drive"></select></div>
-        <div class="sel"><label for="area">Area</label><select id="area"></select></div>
-        <div class="sel"><label for="price">Prices and perks</label><select id="price"></select></div>
+        <div class="sel"><label for="drive">{{filter_drive}}</label><select id="drive"></select></div>
+        <div class="sel"><label for="area">{{filter_area}}</label><select id="area"></select></div>
+        <div class="sel"><label for="price">{{filter_price}}</label><select id="price"></select></div>
       </div>
     </div>
     <h2 class="sr">Places to stay</h2>
@@ -209,18 +209,18 @@ footer .wrap>p{max-width:90ch}
         <div class="pop" id="pop" hidden></div>
       </section>
     </div>
-    <section class="vip" id="vip" aria-labelledby="vip-h"><h2 id="vip-h">VIP service when you book with us</h2><ul id="vips"></ul></section>
+    <section class="vip" id="vip" aria-labelledby="vip-h"><h2 id="vip-h">{{vip_title}}</h2><ul id="vips"></ul></section>
   </div>
 </main>
 
 <footer><div class="wrap">
   <div class="notes">
-    <div><h2>Booking is up to you</h2><p>Untitled Journeys is a travel business run by Mikkoh, a fellow guest, and asking us to book is optional. Asking does not hold a room. Prices here were checked on the dates shown and can change. We confirm the price and the room with you before anything is booked.</p></div>
-    <div><h2>Your privacy</h2><p>This page has no form and sets no cookies of its own. "Ask us to book" opens our booking partner's secure form on its own website, and its privacy terms apply there. Only send us what you want us to use to find you a room.</p></div>
-    <div><h2>More than eight of you?</h2><p>For a group larger than eight, email untitledjourneys@gmail.com so we can check rooms together.</p></div>
+    <div><h2>{{booking_title}}</h2><p>{{booking_text}}</p></div>
+    <div><h2>{{privacy_title}}</h2><p>{{privacy_text}}</p></div>
+    <div><h2>{{groups_title}}</h2><p>{{groups_text}}</p></div>
   </div>
-  <p>This page lists the places in Assisi you can book through Untitled Journeys, not every place to stay in the area. Names, addresses and sizes come from the Umbria Region's register of licensed accommodation, checked __UPDATED__. Drive times are estimates to Castello di Petrata.__PHOTO_NOTE__ Ask us to confirm a detail before you rely on it.</p>
-  <p style="margin-top:10px">Untitled Journeys · a private page for wedding guests</p>
+  <p>{{sources}}__PHOTO_NOTE__ {{sources_end}}</p>
+  <p style="margin-top:10px">{{sign_off}}</p>
 </div></footer>
 
 <dialog id="dlg" aria-labelledby="d-name"><div id="d-body"></div></dialog>
@@ -235,9 +235,9 @@ const GROUPS=['Hotels','B&Bs and guest rooms','Farm stays','Apartments and house
 // Words guests type that the register does not use. Matched as whole search terms.
 const ALSO={'Farm stays':'agriturismo farm farmhouse farmstay countryside agritourism','B&Bs and guest rooms':'bnb bed and breakfast rooms','Apartments and houses':'flat apartment house villa self catering','Religious guesthouses':'convent monastery religious pilgrim','Hostels and camping':'hostel camping campsite','Hotels':'hotel'};
 // What every guest who books with us gets. Wording is Mikkoh's to confirm.
-const VIP=[['We find and book your room','Tell us your dates and who is coming. We check what is free, and book the room you choose.'],['We compare prices first','We check our price against other booking sites, and tell you when another site is cheaper.'],['We speak to the hotel for you','We pass on your arrival time and requests. The hotel decides what it can do.'],['One person to write to','Questions about your stay or airport transfers go to Mikkoh, not to Megan and Christian.']];
+const VIP=[['{{vip_1_title}}','{{vip_1_text}}'],['{{vip_2_title}}','{{vip_2_text}}'],['{{vip_3_title}}','{{vip_3_text}}'],['{{vip_4_title}}','{{vip_4_text}}']];
 const vip=()=>VIP.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
-const PF=[['','Any'],['p','With a price'],['s','Lower price with us'],['m','With breakfast'],['b','With perks']],pf={p:x=>x.r.length,s:x=>x.q.some(c=>c.s>=1),b:x=>x.b.length,m:x=>x.r.some(r=>/^Breakfast/.test(r.i)||/with breakfast/.test(r.r))};
+const PF=[['','Any'],['p','{{filter_with_price}}'],['s','{{filter_lower}}'],['m','{{filter_breakfast}}'],['b','{{filter_perks}}']],pf={p:x=>x.r.length,s:x=>x.q.some(c=>c.s>=1),b:x=>x.b.length,m:x=>x.r.some(r=>/^Breakfast/.test(r.i)||/with breakfast/.test(r.r))};
 const money=(v,c)=>(c==='EUR'?'€':'$')+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const STAY={2:'28 to 30 May',4:'27 to 31 May'},day=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const TAX={total_incl:['before taxes','with taxes and fees'],not_stated:['','taxes may be extra'],all_incl:['average, with taxes','with taxes and fees'],local_extra:['','local charges may be extra']};
@@ -300,15 +300,15 @@ function price(x){
   return `<span class="pr">${x.r.length>1?'From ':''}<strong>${money(r.t,r.c)}</strong> total · ${money(r.p,r.c)} a night<br>${r.n} nights, ${esc(r.r.replace(/^Lowest/,"lowest"))}${r.h==='us'?'':`. Price on ${esc(r.h)}`}${r.d<LAST?`. Checked ${day(r.d)}`:''}${r.i?`<br>${incl(r.i)}`:''}</span>${c?`<span class="cmp${c.s>=1?' less':''}">${esc(versus(c))}${c.d<LAST?`, checked ${day(c.d)}`:''}</span>`:''}`;
 }
 function row(x,quote){
-  return `<li><button type="button" class="row${x.p[0]?' ph':''}${st.sel===x.id?' on':''}" data-id="${esc(x.id)}">${x.p[0]?`<img src="${esc(x.p[0])}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}${x.pk&&!quote?'<span class="badge">Recommended</span>':''}${x.b.length?'<span class="badge">Untitled Journeys perks</span>':''}</b><span class="m">${kind(x)}</span>${also(x)}${quote?`<span class="y">“${esc(x.y)}”</span>`:''}${price(x)}</span><span class="t">${time(x)}</span></button></li>`;
+  return `<li><button type="button" class="row${x.p[0]?' ph':''}${st.sel===x.id?' on':''}" data-id="${esc(x.id)}">${x.p[0]?`<img src="${esc(x.p[0])}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}${x.pk&&!quote?'<span class="badge">Recommended</span>':''}${x.b.length?'<span class="badge">{{perks_badge}}</span>':''}</b><span class="m">${kind(x)}</span>${also(x)}${quote?`<span class="y">“${esc(x.y)}”</span>`:''}${price(x)}</span><span class="t">${time(x)}</span></button></li>`;
 }
 const LAST=D.flatMap(x=>x.r.map(r=>r.d)).sort().pop();
-const BASIS=LAST?`Prices are for one adult in one room, checked ${day(LAST)} unless another date is shown. Taxes may be extra, and prices can change until you book.`:'';
+const BASIS=LAST?`{{price_basis}}`:'';
 const active=()=>st.q.trim()||st.g||st.d||st.f||st.p;
 function render(fitMap=true){
   compute();
   const a=active(),lead=!a&&st.sort==='best',top=lead?R.filter(x=>x.pk):[],mid=lead?R.filter(x=>!x.pk&&(x.r.length||x.b.length)).sort((a,b)=>low(a)-low(b)):[],rest=lead?R.filter(x=>!x.pk&&!mid.includes(x)):R,show=rest.slice(0,st.shown);
-  $('list').innerHTML=R.length?(top.length?`<li class="gh">Recommended by Megan and Christian${mid.length?`<small>${BASIS}</small>`:''}</li>${top.map(x=>row(x,1)).join('')}${mid.length?`<li class="gh">More places with prices or perks</li>${mid.map(x=>row(x)).join('')}`:''}<li class="gh">All other places, closest to the venue first</li>`:'')+show.map(x=>row(x)).join(''):empty();
+  $('list').innerHTML=R.length?(top.length?`<li class="gh">{{list_recommended}}${mid.length?`<small>${BASIS}</small>`:''}</li>${top.map(x=>row(x,1)).join('')}${mid.length?`<li class="gh">{{list_priced}}</li>${mid.map(x=>row(x)).join('')}`:''}<li class="gh">{{list_rest}}</li>`:'')+show.map(x=>row(x)).join(''):empty();
   const bits=[];if(P.fix.length)bits.push(`Showing matches for “${esc(P.t.join(' '))}”`);else if(P.max)bits.push(`Within ${P.max} minutes of the venue`);else if(st.p||st.sort==='low')bits.push(BASIS);
   $('count').innerHTML=`${R.length===D.length?`${D.length} places`:R.length===1?'1 place':`${R.length} places`}${bits.length?`<small>${bits[0]}</small>`:''}`;
   $('reset').hidden=!a;$('more').hidden=rest.length<=st.shown;
@@ -323,7 +323,7 @@ function empty(){
   if(st.q.trim()&&(st.g||st.d||st.f||st.p))o.push(['keepq','Keep the search, clear filters']);
   if(st.d)o.push(['nod','Any drive time']);if(st.f)o.push(['nof','Any area']);if(st.p)o.push(['nop','With or without a price']);
   if(st.q.trim())o.push(['noq','Clear the search']);
-  return `<li class="empty"><h3>No places match</h3><p>${st.q.trim()?`Nothing fits “${esc(st.q.trim())}”${st.g||st.d||st.f||st.p?' with these filters':''}. Try part of a name, a street, or a type such as “farm stay”.`:'These filters rule out every place. Loosen one to see more.'}</p><div>${o.map(([k,t])=>`<button type="button" class="chip" data-fix="${k}">${t}</button>`).join('')}</div></li>`;
+  return `<li class="empty"><h3>{{no_match_title}}</h3><p>${st.q.trim()?`Nothing fits “${esc(st.q.trim())}”${st.g||st.d||st.f||st.p?' with these filters':''}. Try part of a name, a street, or a type such as “farm stay”.`:'These filters rule out every place. Loosen one to see more.'}</p><div>${o.map(([k,t])=>`<button type="button" class="chip" data-fix="${k}">${t}</button>`).join('')}</div></li>`;
 }
 function chips(){
   const base=D.filter(x=>pass(x,P,'g')),n=g=>base.filter(x=>!g||x.g===g).length,h=['',...GROUPS];
@@ -449,19 +449,19 @@ function select(id){
 }
 /* ---- Detail panel ---- */
 const terms=r=>[r.f==='Y'?'Refundable':r.f==='N'?'Non-Refundable':'',r.k==='Y'?'package price':''].filter(Boolean).join(', ');
-const line=r=>`<li><span>${esc(r.r)}${r.i?`<small>${incl(r.i)}</small>`:''}<small>${terms(r)||'Ask us for the cancellation terms'}</small></span><span class="a"><strong>${money(r.t,r.c)}</strong><small>${money(r.p,r.c)} a night${TAX[r.x][0]?', '+TAX[r.x][0]:''}</small></span></li>`;
+const line=r=>`<li><span>${esc(r.r)}${r.i?`<small>${incl(r.i)}</small>`:''}<small>${terms(r)||'{{ask_terms}}'}</small></span><span class="a"><strong>${money(r.t,r.c)}</strong><small>${money(r.p,r.c)} a night${TAX[r.x][0]?', '+TAX[r.x][0]:''}</small></span></li>`;
 function prices(x){
   if(x.v)return '';
   const r=x.r,q=x.q,o=ours(x);let h='';
-  if(!r.length)h=`<h3>Price</h3><p>${x.z?`We found no price for 28 to 30 May when we checked on ${day(x.z)}. Ask us and we will check again, or try other dates.`:'We have not priced this place yet. Ask us and we will check it for your dates.'}</p>`;
+  if(!r.length)h=`<h3>Price</h3><p>${x.z?`{{no_price}}`:'{{not_priced}}'}</p>`;
   else{
-    h=`<h3>${o?'Price with us':`Price on ${esc(r[0].h)}`}</h3><p>${STAY[r[0].n]} 2027, ${r[0].n} nights, one adult in one room. Totals ${TAX[r[0].x][1].replace(/^with/,'include').replace(/^(taxes|local charges) may/,'are as shown; $1 may')}. Checked ${day(r[0].d)}.</p><ul class="pt">${r.slice(0,3).map(line).join('')}</ul>${r.length>3?`<details><summary>Show ${r.length-3} more ${r.length===4?'price':'prices'}</summary><ul class="pt">${r.slice(3).map(line).join('')}</ul></details>`:''}`;
+    h=`<h3>${o?'{{price_title}}':`Price on ${esc(r[0].h)}`}</h3><p>${STAY[r[0].n]} 2027, ${r[0].n} nights, one adult in one room. Totals ${TAX[r[0].x][1].replace(/^with/,'include').replace(/^(taxes|local charges) may/,'are as shown; $1 may')}. Checked ${day(r[0].d)}.</p><ul class="pt">${r.slice(0,3).map(line).join('')}</ul>${r.length>3?`<details><summary>Show ${r.length-3} more ${r.length===4?'price':'prices'}</summary><ul class="pt">${r.slice(3).map(line).join('')}</ul></details>`:''}`;
     if(!o)h+='<p class="fine">We have no price of our own for this place yet. Ask us and we will check.</p>';
     if(o&&!r[0].k)h+=`<p class="fine">The lowest price can come with conditions. It may ${r[0].f?'':'be Non-Refundable, or '}need a flight, train, cruise or rental car in the same trip. We confirm the room and terms before you book.</p>`;
-    if(r.some(y=>y.k==='Y'))h+='<p class="fine">Package price: your trip must also include a flight, train, cruise or rental car.</p>';
+    if(r.some(y=>y.k==='Y'))h+='<p class="fine">{{package_note}}</p>';
   }
-  if(q.length)h+=`<h3>Compared with other sites</h3><p>Same room and cancellation terms, ${STAY[q[0].n]} 2027, ${q[0].n} nights, total for one adult. Checked ${day(q[0].d)}.</p><ul class="pt">${q.map(c=>`<li><span><span class="${c.s>=1?'less':''}">${esc(versus(c))}</span><small>${esc(c.r)}, ${terms(c)}</small>${c.z?`<small>${esc(c.z)}</small>`:''}</span><span class="a"><strong>${money(c.o)}</strong><small>with us</small><small>${money(c.t)} on ${esc(c.h)}</small></span></li>`).join('')}</ul>`;
-  h+=x.b.length?`<h3>Untitled Journeys perks</h3><p>Checked ${day(x.b[0][2])}. ${x.r.length?'':'They can apply once a room is available for your dates. '}We confirm which perks apply before you book.</p><ul class="pt">${x.b.map(p=>`<li><span>${esc(p[0])}${p[1]?`<small>${esc(p[1][0].toUpperCase()+p[1].slice(1))}</small>`:''}</span></li>`).join('')}</ul>`:o?'<p class="fine">We have not found extra perks for this place.</p>':'';
+  if(q.length)h+=`<h3>{{compare_title}}</h3><p>Same room and cancellation terms, ${STAY[q[0].n]} 2027, ${q[0].n} nights, total for one adult. Checked ${day(q[0].d)}.</p><ul class="pt">${q.map(c=>`<li><span><span class="${c.s>=1?'less':''}">${esc(versus(c))}</span><small>${esc(c.r)}, ${terms(c)}</small>${c.z?`<small>${esc(c.z)}</small>`:''}</span><span class="a"><strong>${money(c.o)}</strong><small>with us</small><small>${money(c.t)} on ${esc(c.h)}</small></span></li>`).join('')}</ul>`;
+  h+=x.b.length?`<h3>{{perks_title}}</h3><p>Checked ${day(x.b[0][2])}. ${x.r.length?'':'{{perks_when}} '}{{perks_confirm}}</p><ul class="pt">${x.b.map(p=>`<li><span>${esc(p[0])}${p[1]?`<small>${esc(p[1][0].toUpperCase()+p[1].slice(1))}</small>`:''}</span></li>`).join('')}</ul>`:o?'<p class="fine">{{no_perks}}</p>':'';
   return h;
 }
 let back=null;
@@ -477,11 +477,11 @@ function open(id,from){
   <div class="dl"><h2 id="d-name">${esc(x.n)}</h2><p class="m">${esc(x.t)}</p>${x.o.length?`<p class="m">Also listed as ${esc(x.o.join(', '))}</p>`:''}
   ${x.y?`<p class="y">“${esc(x.y)}”<small>Megan and Christian</small></p>`:''}
   ${x.v?'<p class="note">This is where the wedding takes place. Check with Megan and Christian before you book a room here.</p>':''}
-  <div class="acts">${x.v?'':`<a class="btn btn-primary" href="${esc(INTAKE)}" rel="noopener">Ask us to book this</a>`}${x.w?`<a class="btn btn-ghost" href="${esc(x.w)}" rel="noopener">Visit its website</a>`:''}<div class="two"><a class="btn btn-ghost" href="${maps}" rel="noopener">See on a map</a>${x.v?'':`<a class="btn btn-ghost" href="${dir}" rel="noopener">Route to venue</a>`}</div></div>
+  <div class="acts">${x.v?'':`<a class="btn btn-primary" href="${esc(INTAKE)}" rel="noopener">{{button_book_place}}</a>`}${x.w?`<a class="btn btn-ghost" href="${esc(x.w)}" rel="noopener">Visit its website</a>`:''}<div class="two"><a class="btn btn-ghost" href="${maps}" rel="noopener">{{button_map}}</a>${x.v?'':`<a class="btn btn-ghost" href="${dir}" rel="noopener">{{button_route}}</a>`}</div></div>
   ${prices(x)}
-  ${x.v?'':'<h3>About this place</h3>'}<dl>${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+  ${x.v?'':'<h3>{{about_title}}</h3>'}<dl>${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
   ${x.w||!D.some(y=>y.w)?'':'<p class="note">We have no working website for this place.</p>'}
-  ${x.v?'':`<h3>VIP service when you book with us</h3><ul class="vl">${vip()}</ul>`}</div>`;
+  ${x.v?'':`<h3>{{vip_title}}</h3><ul class="vl">${vip()}</ul>`}</div>`;
   $('dlg').showModal();$('dlg').scrollTop=0;$('d-close').onclick=()=>$('dlg').close();
 }
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});

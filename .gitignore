@@ -12,3 +12,4 @@ __pycache__/
 site/index.html
 site/screenshots/
 site/name_map.csv
+dist/

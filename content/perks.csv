@@ -1,0 +1,5 @@
+register_id,place,perk,conditions,checked_on,source
+19902,Tenuta S. Masseo,Upgrade to the next room category,"if one is free at check-in, on an eligible booking",2026-12-27,Perks check 2026-12-27
+19902,Tenuta S. Masseo,Guaranteed 12pm checkout,on an eligible booking,2026-12-27,Perks check 2026-12-27
+19902,Tenuta S. Masseo,A welcome treat in your room,on an eligible booking,2026-12-27,Perks check 2026-12-27
+19902,Tenuta S. Masseo,"€20 hotel credit per room, per day, for extras at the hotel",on an eligible booking,2026-12-27,Perks check 2026-12-27

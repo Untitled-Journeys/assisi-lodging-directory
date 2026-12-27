@@ -16,6 +16,7 @@ PUBLIC_COLS = ["register_id", "cir", "name", "type", "stars", "address", "frazio
                "beds", "units", "register_snapshot"]
 PHOTO_COLS = ["register_id", "file", "page_url", "image_url", "width", "height", "sha256", "fetched_at"]
 FORBIDDEN = re.compile(r"\bfora\b|fora\.travel|commission|advisor portal|\bperks?\b", re.I)
+PRIVATE = re.compile(r"\bfora\b|fora\.travel|commission|pay-?out|\badvisor|\bvia portal|net rate", re.I)
 BBOX = (42.95, 43.25, 12.45, 12.80)  # generous box around Comune di Assisi
 
 
@@ -116,6 +117,12 @@ def validate(root):
                 if m:
                     e(f"privacy: '{m.group(0)}' in {f.relative_to(root)}:{n}")
                     break
+    # content/ is on a page guests open. It may say "perks", never the supplier network, its links or our pay.
+    for f in sorted((root / "content").glob("*")):
+        for n, line in enumerate(open(f, encoding="utf-8", errors="ignore"), 1):
+            m = PRIVATE.search(line)
+            if m:
+                e(f"privacy: '{m.group(0)}' in {f.relative_to(root)}:{n}")
     return errs
 
 
@@ -124,5 +131,5 @@ if __name__ == "__main__":
     errs = validate(root)
     for x in errs[:50]:
         print("ERROR", x)
-    print(f"{len(errs)} error(s)" if errs else "OK: data/public valid")
+    print(f"{len(errs)} error(s)" if errs else "OK: data/public and content valid")
     sys.exit(1 if errs else 0)

@@ -2,6 +2,8 @@
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- `content/`: all page wording, prices and perks in files that can be edited on GitHub. `vercel.json` rebuilds the page from them.
 ### Changed
 - Guest page rebuilt around search: the search box is on the first screen and stays in view while the results scroll.
 - Search covers name, area, street, type, rating and drive time, ignores accents, and corrects small typos.
