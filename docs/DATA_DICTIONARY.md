@@ -77,5 +77,8 @@ Only images at least 800 px wide are kept. The browser retry accepts 600 px or m
 ## data/public/link_overrides.csv
 `register_id, action, url, reason, checked_on`. Corrections to the website a guest sees. `hide` removes the link (dead domain, hijacked site, placeholder); `replace` shows `url` instead. The register's own value in `inventory.csv` is left unchanged. The 25 "did not resolve" rows come from the 2026-12-16 photo pass (`photos_status.csv`); the others were read by hand on the date shown.
 
+### No direct booking on the page
+`SHOW_DIRECT = False` in `src/build_site.py` keeps property websites, phone numbers and prices on a hotel's own site off the page. The data stays in the files; set it to `True` to bring them back.
+
 ### Commission never reaches the page
 `rates.csv` and `comparisons.csv` accept only the columns above, so a commission or payout column stops the build. `guard()` in `src/build_site.py` then checks the finished page for commission, payout, percentage ranges and Fora's name, and stops the build if it finds one. Do not use the "USD / night (est.)" column of the lodging sheet for our own rates: it is worked out after payout.

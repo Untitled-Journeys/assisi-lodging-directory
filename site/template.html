@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Where to stay in Assisi · Megan & Christian · Untitled Journeys</title>
-<meta name="claude:search" content="A guest lodging directory for a wedding weekend in Assisi, Italy. Guests browse the places they can book through Untitled Journeys, filter by type, drive time and price, and open one for its prices, perks, address, website and map. A search box leads the page, with a list beside a map that zooms, in white and pale blue.">
+<meta name="claude:search" content="A guest lodging directory for a wedding weekend in Assisi, Italy. Guests browse the places they can book through Untitled Journeys, filter by type, drive time and price, and open one for its prices, perks, address and map. A search box leads the page, with a list beside a map that zooms, in white and pale blue.">
 <link rel="stylesheet" href="uj-design-system-v1_1_0.css">
 <style>
 /* Page composition only. Visual values come from the UJ design system v1.1.0. Spacing uses its 4px scale. */
@@ -219,7 +219,7 @@ footer .wrap>p{max-width:90ch}
     <div><h2>Your privacy</h2><p>This page has no form and sets no cookies of its own. "Ask us to book" opens our booking partner's secure form on its own website, and its privacy terms apply there. Only send us what you want us to use to find you a room.</p></div>
     <div><h2>More than eight of you?</h2><p>For a group larger than eight, email untitledjourneys@gmail.com so we can check rooms together.</p></div>
   </div>
-  <p>This page lists the places in Assisi you can book through Untitled Journeys, not every place to stay in the area. Names, addresses and sizes come from the Umbria Region's register of licensed accommodation, checked __UPDATED__. Drive times are estimates to Castello di Petrata.__PHOTO_NOTE__ Ask the place itself before you rely on a detail.</p>
+  <p>This page lists the places in Assisi you can book through Untitled Journeys, not every place to stay in the area. Names, addresses and sizes come from the Umbria Region's register of licensed accommodation, checked __UPDATED__. Drive times are estimates to Castello di Petrata.__PHOTO_NOTE__ Ask us to confirm a detail before you rely on it.</p>
   <p style="margin-top:10px">Untitled Journeys · a private page for wedding guests</p>
 </div></footer>
 
@@ -477,7 +477,7 @@ function open(id,from){
   <div class="acts">${x.v?'':`<a class="btn btn-primary" href="${esc(INTAKE)}" rel="noopener">Ask us to book this</a>`}${x.w?`<a class="btn btn-ghost" href="${esc(x.w)}" rel="noopener">Visit its website</a>`:''}<div class="two"><a class="btn btn-ghost" href="${maps}" rel="noopener">See on a map</a>${x.v?'':`<a class="btn btn-ghost" href="${dir}" rel="noopener">Route to venue</a>`}</div></div>
   ${prices(x)}
   ${x.v?'':'<h3>About this place</h3>'}<dl>${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
-  ${x.w?'':'<p class="note">We have no working website for this place.</p>'}
+  ${x.w||!D.some(y=>y.w)?'':'<p class="note">We have no working website for this place.</p>'}
   ${x.v?'':`<h3>VIP service when you book with us</h3><ul class="vl">${vip()}</ul>`}</div>`;
   $('dlg').showModal();$('dlg').scrollTop=0;$('d-close').onclick=()=>$('dlg').close();
 }

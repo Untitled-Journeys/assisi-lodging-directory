@@ -74,7 +74,7 @@ class GuestPage(unittest.TestCase):
     def test_hidden_links_are_not_on_the_page(self):
         for o in csv.DictReader(open(ROOT / "data/public/link_overrides.csv", encoding="utf-8")):
             if o["register_id"] in self.by_id:
-                self.assertEqual(self.by_id[o["register_id"]]["w"], o["url"])
+                self.assertEqual(self.by_id[o["register_id"]]["w"], o["url"] if site.SHOW_DIRECT else "")
 
     def test_only_the_venue_is_marked_as_venue(self):
         self.assertEqual([x["n"] for x in self.data if x["v"]], ["Castello di Petrata"])
@@ -87,6 +87,12 @@ class GuestPage(unittest.TestCase):
             self.assertTrue(x["g"] and x["f"], x["n"])
             self.assertEqual((x["u"], x["k"]), (row["units"], row["beds"]))
             self.assertEqual(x["f"] == "In or near the historic centre", row["historic_centre"] == "Y")
+
+    def test_no_way_to_book_direct(self):
+        if not site.SHOW_DIRECT:
+            for x in self.data:
+                self.assertEqual((x["w"], x["tel"]), ("", ""), x["n"])
+                self.assertTrue(all(r["h"] == "us" for r in x["r"]), x["n"])
 
     def test_only_bookable_places_are_listed(self):
         ids = {r["register_id"] for r in csv.DictReader(open(ROOT / "data/public/inventory.csv", encoding="utf-8"))}

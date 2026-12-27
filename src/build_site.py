@@ -39,6 +39,9 @@ MEGAN = {'giotto': "Giotto is located 600 feet from the Basilica of St. Francis 
 PICK_NAME = {'giotto': 'Giotto Hotel & Spa', 'fontebella': 'Hotel Fontebella', 'brizi': 'Case Brizi B&B'}
 # The wedding venue is on the map as a landmark. It is never listed as a place to stay.
 VENUE_ID = '7785'
+# False keeps out anything that lets a guest book direct: websites, phone numbers and prices that are
+# not ours. Set to True to bring them back.
+SHOW_DIRECT = False
 # Upper-case operator suffixes the lower-case " di <Name>" rule cannot catch (reviewed by hand).
 OPERATOR_SUFFIX = {'7220': ' DI ENZO BECCHETTI', '20284': ' DI ELISEI CLAUDIO',
                    '33957': ' DI CHIAVARINI FRANCA', '36534': ' DI DELLA BINA SOFIA'}
@@ -129,6 +132,7 @@ def main():
     bookable = {p['register_id'] for p in private('bookable.csv', BOOKABLE_COLS, ids)} - {VENUE_ID}
     rates, comps = {}, {}
     for p in private('rates.csv', RATE_COLS, ids):
+        if p['channel'] != 'us' and not SHOW_DIRECT: continue
         rates.setdefault(p['register_id'], []).append({'h': p['channel'], 'r': p['room'], 'n': int(p['nights']), 'c': p['currency'], 'p': float(p['nightly']),
             't': float(p['total']), 'x': p['tax_basis'], 'f': p['refundable'], 'k': p['package'], 'd': p['checked_on']})
     for v in rates.values(): v.sort(key=lambda x: (x['n'], x['t']))
@@ -155,7 +159,7 @@ def main():
         o = links.get(r['register_id'])
         site = r['official_website'] if not o else (o['url'] if o['action'] == 'replace' else '')
         rows.append({'id': r['register_id'], 'n': dn, 't': TYPE.get(r['type'], r['type']), 'g': GROUP[TYPE.get(r['type'], r['type'])], 'f': area(r), 'u': r['units'], 'k': r['beds'],
-                     's': stars(r['stars']), 'a': r['address'], 'w': site, 'tel': '' if site else r['phone'], 'v': r['register_id'] == VENUE_ID,
+                     's': stars(r['stars']), 'a': r['address'], 'w': site if SHOW_DIRECT else '', 'tel': r['phone'] if SHOW_DIRECT and not site else '', 'v': r['register_id'] == VENUE_ID,
                      'm': int(float(dm)) if dm else None, 'c': r['historic_centre'] == 'Y',
                      'pk': bool(key), 'y': MEGAN.get(key, ''), 'lat': r['lat'], 'lng': r['lng'],
                      'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], []),
