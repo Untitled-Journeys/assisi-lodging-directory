@@ -82,7 +82,7 @@ def stars(s):
     if 'chiav' in s: return f'{n} keys'
     return '★' * n + (' L' if s.strip().endswith('L') else '')
 
-RATE_COLS = ['register_id', 'channel', 'room', 'nights', 'currency', 'nightly', 'total', 'tax_basis', 'refundable', 'package', 'checked_on', 'source']
+RATE_COLS = ['register_id', 'channel', 'room', 'nights', 'currency', 'nightly', 'total', 'tax_basis', 'refundable', 'package', 'includes', 'checked_on', 'source']
 COMP_COLS = ['register_id', 'room', 'nights', 'our_total', 'platform', 'their_total', 'refundable', 'package', 'note', 'checked_on', 'source']
 BOOKABLE_COLS = ['register_id', 'listing_names', 'checked_on', 'source']
 NO_RATE_COLS = ['register_id', 'nights', 'checked_on', 'source']
@@ -135,7 +135,7 @@ def main():
     for p in private('rates.csv', RATE_COLS, ids):
         if p['channel'] != 'us' and not SHOW_DIRECT: continue
         rates.setdefault(p['register_id'], []).append({'h': p['channel'], 'r': p['room'], 'n': int(p['nights']), 'c': p['currency'], 'p': float(p['nightly']),
-            't': float(p['total']), 'x': p['tax_basis'], 'f': p['refundable'], 'k': p['package'], 'd': p['checked_on']})
+            't': float(p['total']), 'x': p['tax_basis'], 'f': p['refundable'], 'k': p['package'], 'i': p['includes'], 'd': p['checked_on']})
     # Show only each place's latest check, and drop a price that a later check could no longer find.
     gone = {}
     for p in private('no_rates.csv', NO_RATE_COLS, ids):

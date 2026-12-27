@@ -237,7 +237,7 @@ const ALSO={'Farm stays':'agriturismo farm farmhouse farmstay countryside agrito
 // What every guest who books with us gets. Wording is Mikkoh's to confirm.
 const VIP=[['We find and book your room','Tell us your dates and who is coming. We check what is free, and book the room you choose.'],['We compare prices first','We check our price against other booking sites, and tell you when another site is cheaper.'],['We speak to the hotel for you','We pass on your arrival time and requests. The hotel decides what it can do.'],['One person to write to','Questions about your stay or airport transfers go to Mikkoh, not to Megan and Christian.']];
 const vip=()=>VIP.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('');
-const PF=[['','Any'],['p','With a price'],['s','Lower price with us'],['b','With perks']],pf={p:x=>x.r.length,s:x=>x.q.some(c=>c.s>=1),b:x=>x.b.length};
+const PF=[['','Any'],['p','With a price'],['s','Lower price with us'],['m','With breakfast'],['b','With perks']],pf={p:x=>x.r.length,s:x=>x.q.some(c=>c.s>=1),b:x=>x.b.length,m:x=>x.r.some(r=>/^Breakfast/.test(r.i)||/with breakfast/.test(r.r))};
 const money=(v,c)=>(c==='EUR'?'€':'$')+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
 const STAY={2:'28 to 30 May',4:'27 to 31 May'},day=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const TAX={total_incl:['before taxes','with taxes and fees'],not_stated:['','taxes may be extra'],all_incl:['average, with taxes','with taxes and fees'],local_extra:['','local charges may be extra']};
@@ -293,16 +293,17 @@ const also=x=>{const o=x.o.find((o,i)=>P.t.length&&P.t.every(w=>(' '+x.ko[i]).in
 const rate=x=>x.s.includes('★')?`${x.s.split('★').length-1}-star`:x.s;
 const kind=x=>[rate(x)?x.t+', '+rate(x):x.t,x.f].map(esc).join(' · ');
 const time=x=>x.v?'<strong>Venue</strong>':x.m!=null?`<strong>${x.m} min</strong>drive`:'Drive time<br>not listed';
+const incl=i=>/^Breakfast/.test(i)?`Includes ${esc(i[0].toLowerCase()+i.slice(1))}`:esc(i);
 function price(x){
   const r=x.r[0];if(!r)return '';
   const c=x.q[0];
-  return `<span class="pr">${x.r.length>1?'From ':''}<strong>${money(r.t,r.c)}</strong> total · ${money(r.p,r.c)} a night<br>${r.n} nights, ${esc(r.r.replace(/^Lowest/,"lowest"))}${r.h==='us'?'':`. Price on ${esc(r.h)}`}${r.d<LAST?`. Checked ${day(r.d)}`:''}</span>${c?`<span class="cmp${c.s>=1?' less':''}">${esc(versus(c))}${c.d<LAST?`, checked ${day(c.d)}`:''}</span>`:''}`;
+  return `<span class="pr">${x.r.length>1?'From ':''}<strong>${money(r.t,r.c)}</strong> total · ${money(r.p,r.c)} a night<br>${r.n} nights, ${esc(r.r.replace(/^Lowest/,"lowest"))}${r.h==='us'?'':`. Price on ${esc(r.h)}`}${r.d<LAST?`. Checked ${day(r.d)}`:''}${r.i?`<br>${incl(r.i)}`:''}</span>${c?`<span class="cmp${c.s>=1?' less':''}">${esc(versus(c))}${c.d<LAST?`, checked ${day(c.d)}`:''}</span>`:''}`;
 }
 function row(x,quote){
   return `<li><button type="button" class="row${x.p[0]?' ph':''}${st.sel===x.id?' on':''}" data-id="${esc(x.id)}">${x.p[0]?`<img src="${esc(x.p[0])}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}${x.pk&&!quote?'<span class="badge">Recommended</span>':''}${x.b.length?'<span class="badge">Untitled Journeys perks</span>':''}</b><span class="m">${kind(x)}</span>${also(x)}${quote?`<span class="y">“${esc(x.y)}”</span>`:''}${price(x)}</span><span class="t">${time(x)}</span></button></li>`;
 }
 const LAST=D.flatMap(x=>x.r.map(r=>r.d)).sort().pop();
-const BASIS=LAST?`Prices are for one adult in one room, checked ${day(LAST)} unless another date is shown. They can change until you book.`:'';
+const BASIS=LAST?`Prices are for one adult in one room, checked ${day(LAST)} unless another date is shown. Taxes may be extra, and prices can change until you book.`:'';
 const active=()=>st.q.trim()||st.g||st.d||st.f||st.p;
 function render(fitMap=true){
   compute();
@@ -448,7 +449,7 @@ function select(id){
 }
 /* ---- Detail panel ---- */
 const terms=r=>[r.f==='Y'?'Refundable':r.f==='N'?'Non-Refundable':'',r.k==='Y'?'package price':''].filter(Boolean).join(', ');
-const line=r=>`<li><span>${esc(r.r)}<small>${terms(r)||'Ask us for the cancellation terms'}</small></span><span class="a"><strong>${money(r.t,r.c)}</strong><small>${money(r.p,r.c)} a night${TAX[r.x][0]?', '+TAX[r.x][0]:''}</small></span></li>`;
+const line=r=>`<li><span>${esc(r.r)}${r.i?`<small>${incl(r.i)}</small>`:''}<small>${terms(r)||'Ask us for the cancellation terms'}</small></span><span class="a"><strong>${money(r.t,r.c)}</strong><small>${money(r.p,r.c)} a night${TAX[r.x][0]?', '+TAX[r.x][0]:''}</small></span></li>`;
 function prices(x){
   if(x.v)return '';
   const r=x.r,q=x.q,o=ours(x);let h='';
@@ -456,11 +457,11 @@ function prices(x){
   else{
     h=`<h3>${o?'Price with us':`Price on ${esc(r[0].h)}`}</h3><p>${STAY[r[0].n]} 2027, ${r[0].n} nights, one adult in one room. Totals ${TAX[r[0].x][1].replace(/^with/,'include').replace(/^(taxes|local charges) may/,'are as shown; $1 may')}. Checked ${day(r[0].d)}.</p><ul class="pt">${r.slice(0,3).map(line).join('')}</ul>${r.length>3?`<details><summary>Show ${r.length-3} more ${r.length===4?'price':'prices'}</summary><ul class="pt">${r.slice(3).map(line).join('')}</ul></details>`:''}`;
     if(!o)h+='<p class="fine">We have no price of our own for this place yet. Ask us and we will check.</p>';
-    if(o&&!r[0].k&&!r[0].f)h+='<p class="fine">The lowest price can come with conditions. It may be Non-Refundable, or need a flight, train, cruise or rental car in the same trip. We confirm the room and terms before you book.</p>';
+    if(o&&!r[0].k)h+=`<p class="fine">The lowest price can come with conditions. It may ${r[0].f?'':'be Non-Refundable, or '}need a flight, train, cruise or rental car in the same trip. We confirm the room and terms before you book.</p>`;
     if(r.some(y=>y.k==='Y'))h+='<p class="fine">Package price: your trip must also include a flight, train, cruise or rental car.</p>';
   }
   if(q.length)h+=`<h3>Compared with other sites</h3><p>Same room and cancellation terms, ${STAY[q[0].n]} 2027, ${q[0].n} nights, total for one adult. Checked ${day(q[0].d)}.</p><ul class="pt">${q.map(c=>`<li><span><span class="${c.s>=1?'less':''}">${esc(versus(c))}</span><small>${esc(c.r)}, ${terms(c)}</small>${c.z?`<small>${esc(c.z)}</small>`:''}</span><span class="a"><strong>${money(c.o)}</strong><small>with us</small><small>${money(c.t)} on ${esc(c.h)}</small></span></li>`).join('')}</ul>`;
-  h+=x.b.length?`<h3>Untitled Journeys perks</h3><p>Checked ${day(x.b[0][2])}. We confirm which perks apply before you book.</p><ul class="pt">${x.b.map(p=>`<li><span>${esc(p[0])}${p[1]?`<small>${esc(p[1][0].toUpperCase()+p[1].slice(1))}</small>`:''}</span></li>`).join('')}</ul>`:o?'<p class="fine">We have not found extra perks for this place.</p>':'';
+  h+=x.b.length?`<h3>Untitled Journeys perks</h3><p>Checked ${day(x.b[0][2])}. ${x.r.length?'':'They can apply once a room is available for your dates. '}We confirm which perks apply before you book.</p><ul class="pt">${x.b.map(p=>`<li><span>${esc(p[0])}${p[1]?`<small>${esc(p[1][0].toUpperCase()+p[1].slice(1))}</small>`:''}</span></li>`).join('')}</ul>`:o?'<p class="fine">We have not found extra perks for this place.</p>':'';
   return h;
 }
 let back=null;

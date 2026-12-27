@@ -57,7 +57,7 @@ Only images at least 800 px wide are kept. The browser retry accepts 600 px or m
 | File | Columns / content |
 |---|---|
 | fora_layer.csv | register_id, name, fora_listing_ids (ASSISI-NNN), fora_portal_ids (portal UUIDs), fora_match_method (`auto:domain`, `auto:name+street`, `auto:name`, `manual`), uj_perks, uj_perks_verified_on, uj_perks_note, fora_capture_date |
-| rates.csv | register_id, channel (`us`, or the name of the other site), room, nights (2 = 28 to 30 May, 4 = 27 to 31 May), currency, nightly, total, tax_basis (`total_incl`: nightly before taxes, total with taxes and fees; `all_incl`: nightly is the total divided by nights; `not_stated`; `local_extra`), refundable (Y/N/blank = not stated), package (Y = transport must be part of the trip), checked_on, source |
+| rates.csv | register_id, channel (`us`, or the name of the other site), room, nights (2 = 28 to 30 May, 4 = 27 to 31 May), currency, nightly, total, tax_basis (`total_incl`: nightly before taxes, total with taxes and fees; `all_incl`: nightly is the total divided by nights; `not_stated`; `local_extra`), refundable (Y/N/blank = not stated), package (Y = transport must be part of the trip), includes (meals or WiFi in the rate; these are not perks), checked_on, source |
 | no_rates.csv | register_id, nights, checked_on, source. A check that found no price. It takes older prices for the same stay off the page |
 | supplier_links.csv | Supplier profile links for Mikkoh only. Never read by the build, never on the page |
 | comparisons.csv | register_id, room, nights, our_total, platform, their_total, refundable, package, note, checked_on, source. Same room, dates and cancellation terms only. The page works out the percentage |
