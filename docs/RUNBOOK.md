@@ -43,3 +43,10 @@ launchctl print gui/$(id -u)/com.untitledjourneys.assisi-fora-refresh | head
 - **Data:** `git checkout <previous tag or commit> -- data/public`. Private snapshots are dated files; delete the bad day.
 - **Photos:** `data/private/photos_v1_backup.csv` and `photos_status_v1_backup.csv` keep the manifest from before the 2026-12-16 browser retry.
 - **Session:** delete `profile/` to drop the Fora session completely.
+
+## Host the guest page (Cloudflare free plan)
+Do this once, after the page is on `main`. Merging alone publishes nothing until this link exists.
+1. Cloudflare dashboard: Workers & Pages, Create application, import a Git repository. Give the GitHub app access to this repository only.
+2. Production branch `main`. Build command `make dist`. Deploy command `npx wrangler deploy`. Turn off builds for other branches.
+3. The page appears at `assisi-wedding-stays.<your subdomain>.workers.dev`. Anyone with the link can open it. It asks search engines to stay away (`site/_headers` and the page's own tag).
+After that, every commit to `main` rebuilds it. A failed check leaves the last good page up.

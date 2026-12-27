@@ -1,6 +1,13 @@
 # Changelog
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [SemVer](https://semver.org/).
 
+## Unreleased, 2026-12-27
+- Every place has a score, a rank and its own booking button. `content/scoring.csv` holds the weights and "How we rank" explains them.
+- Google Maps replaces the drawn map.
+- `content/` holds everything guests read, so edits need no code.
+- `make dist` and `wrangler.jsonc` publish the page on Cloudflare's free plan.
+- Known: stored drive times end 0.9 km from the venue; rerun `src/route_times.py`.
+
 ## [Unreleased]
 ### Added
 - `content/`: all page wording, prices and perks in files that can be edited on GitHub. `vercel.json` rebuilds the page from them.
