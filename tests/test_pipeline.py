@@ -117,6 +117,22 @@ class GuestPage(unittest.TestCase):
             finally:
                 site.ROOT = old
 
+    def test_aliases_need_a_source_and_a_known_place(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "data/private"
+            p.mkdir(parents=True)
+            old, site.ROOT = site.ROOT, d
+            try:
+                for rid, src, ok in (("1", "seen", True), ("2", "seen", False), ("1", "", False)):
+                    (p / "aliases.csv").write_text(f"register_id,alias,checked_on,source\n{rid},Other name,2026-11-13,{src}\n", encoding="utf-8")
+                    if ok:
+                        self.assertEqual(site.private("aliases.csv", site.ALIAS_COLS, {"1"})[0]["alias"], "Other name")
+                    else:
+                        with self.assertRaises(SystemExit):
+                            site.private("aliases.csv", site.ALIAS_COLS, {"1"})
+            finally:
+                site.ROOT = old
+
     def test_saving_is_against_the_other_site(self):
         self.assertEqual(site.saving(489.06, 533.34), 8.3)
         self.assertEqual(site.saving(469.16, 421.32), -11.4)

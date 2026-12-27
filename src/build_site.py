@@ -3,7 +3,8 @@
 Reads data/public/*.csv only. Photos are referenced by relative path
 (../assets/photos/...), so they show only where the git-ignored photo folder exists
 (Mikkoh's Mac). Optional: data/private/perks.csv (register_id,perk,conditions,verified_on)
-adds "Untitled Journeys perks"; rates.csv and comparisons.csv add prices (columns in
+adds "Untitled Journeys perks"; rates.csv and comparisons.csv add prices; aliases.csv adds
+other names a place is listed under, so a search for them finds it (columns in
 docs/DATA_DICTIONARY.md). guard() stops the build if commission, payout or Fora reach the page.
 """
 import csv, json, os, html, datetime, re
@@ -77,6 +78,7 @@ def stars(s):
 
 RATE_COLS = ['register_id', 'channel', 'room', 'nights', 'currency', 'nightly', 'total', 'tax_basis', 'refundable', 'package', 'checked_on', 'source']
 COMP_COLS = ['register_id', 'room', 'nights', 'our_total', 'platform', 'their_total', 'refundable', 'package', 'note', 'checked_on', 'source']
+ALIAS_COLS = ['register_id', 'alias', 'checked_on', 'source']
 # Words and patterns that must never reach a guest. The booking link is removed before the check.
 BLOCKED = re.compile(r"commission|pay-?out|\badvisor|\bfora\b|foratravel|\bIATA\b|net rate|\brebate|booking instructions|\d(?:\.\d+)?\s?[-–]\s?\d+(?:\.\d+)?\s?%", re.I)
 
@@ -129,6 +131,9 @@ def main():
         o, t = float(p['our_total']), float(p['their_total'])
         comps.setdefault(p['register_id'], []).append({'r': p['room'], 'n': int(p['nights']), 'o': o, 'h': p['platform'], 't': t, 's': saving(o, t),
             'f': p['refundable'], 'k': p['package'], 'z': p['note'], 'd': p['checked_on']})
+    aliases = {}
+    for p in private('aliases.csv', ALIAS_COLS, ids):
+        aliases.setdefault(p['register_id'], []).append(p['alias'])
     # Website overrides (data/public/link_overrides.csv): hide dead or hijacked sites, or replace a stale one.
     links = {o['register_id']: o for o in csv.DictReader(open(os.path.join(PUB, 'link_overrides.csv'), encoding='utf-8'))}
     rows, changed = [], []
@@ -148,7 +153,8 @@ def main():
                      'm': int(float(dm)) if dm else None, 'c': r['historic_centre'] == 'Y',
                      'pk': bool(key), 'y': MEGAN.get(key, ''), 'lat': r['lat'], 'lng': r['lng'],
                      'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], []),
-                     'r': rates.get(r['register_id'], []), 'q': comps.get(r['register_id'], [])})
+                     'r': rates.get(r['register_id'], []), 'q': comps.get(r['register_id'], []),
+                     'o': aliases.get(r['register_id'], [])})
     with open(NAME_MAP, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f); w.writerow(['register_id', 'type', 'register_name', 'display_name', 'rule']); w.writerows(changed)
     snap = max((r['register_snapshot'] for r in inv), default='')

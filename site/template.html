@@ -245,10 +245,10 @@ const ours=x=>x.r[0]?.h==='us',low=x=>ours(x)?x.r[0].n*1e6+x.r[0].t:x.r.length?1
 const versus=c=>c.s>=1?`${Math.round(c.s)}% less with us than on ${c.h}`:c.s<=-1?`${Math.round(-c.s)}% cheaper on ${c.h}`:`About the same as ${c.h}`;
 const st={q:'',p:'',g:'',d:0,f:'',sort:'best',shown:PAGE,sel:null};
 for(const x of D){
-  x.kn=norm(x.n);
+  x.kn=norm(x.n);x.ko=x.o.map(norm);
   x.kt=norm([x.t.replace('B&B','bnb'),x.g.replace('B&Bs','bnb'),ALSO[x.g],x.s.includes('★')?x.s.split('★').length-1+'star':x.s.replace(/ (?=sunfl)/,''),x.pk?'recommended megan christian':'',x.v?'wedding venue':''].join(' '));
   x.kf=norm(x.f);x.ka=norm(x.a.replace(/\b06081\b|\(PG\)|\bAssisi\b/g,''));
-  x.words=(x.kn+' '+x.kt+' '+x.kf+' '+x.ka).split(' ');
+  x.words=(x.kn+' '+x.ko.join(' ')+' '+x.kt+' '+x.kf+' '+x.ka).split(' ');
 }
 const VOCAB=[...new Set(D.flatMap(x=>(x.kn+' '+x.kf+' '+x.kt).split(' ')))].filter(w=>w.length>3);
 function dist(a,b,max){ // edit distance, stops early
@@ -263,7 +263,7 @@ function parse(q){
   const NUM={one:1,two:2,three:3,four:4,five:5};
   const n=norm(q).replace(/\bb and b\b|\bb b\b/g,'bnb').replace(/\b(one|two|three|four|five) (?=star|sunfl)/g,(m,w)=>NUM[w]+' ').replace(/\b([1-5]) ?(star|sunflower)s?\b/g,'$1$2').replace(/\b(?:under|within|up to|less than)?\s*(\d{1,2})\s*(?:min|mins|minute|minutes)\b(?: drive| away)?/,(m,v)=>{max=+v;return ' '});
   const all=n.split(' ').filter(Boolean), t=all.filter(w=>!STOP.has(w));
-  return {t:t.length||max?t:all,max,fix:[]};
+  return {n:norm(q),t:t.length||max?t:all,max,fix:[]};
 }
 const hit=(x,w)=>x.words.some(k=>k.startsWith(w));
 function query(){
@@ -277,7 +277,7 @@ function query(){
   return p;
 }
 function score(x,p){ // name matches beat area, type and street matches
-  const q=p.t.join(' ');let s=x.kn===q?100:x.kn.startsWith(q)?60:x.kn.includes(q)?40:0;
+  const q=p.t.join(' ');let s=x.kn===q||x.ko.includes(p.n)?100:x.kn.startsWith(q)?60:x.kn.includes(q)?40:0;
   for(const w of p.t)s+=x.kn.split(' ').some(k=>k.startsWith(w))?10:(' '+x.kf).includes(' '+w)?6:(' '+x.kt).includes(' '+w)?5:1;
   return s+(x.pk?3:0);
 }
@@ -288,6 +288,8 @@ function compute(){
   P=query();R=D.filter(x=>pass(x,P));
   R.sort(st.sort==='az'?az:st.sort==='low'?(a,b)=>low(a)-low(b)||near(a,b):st.sort==='near'?near:P.t.length?(a,b)=>score(b,P)-score(a,P)||near(a,b):(a,b)=>b.pk-a.pk||near(a,b));
 }
+// Shown on a row only when the guest searched for the other name.
+const also=x=>{const o=x.o.find((o,i)=>P.t.length&&P.t.every(w=>(' '+x.ko[i]).includes(' '+w))&&!P.t.every(w=>(' '+x.kn).includes(' '+w)));return o?`<span class="m">Also listed as ${esc(o)}</span>`:''};
 const rate=x=>x.s.includes('★')?`${x.s.split('★').length-1}-star`:x.s;
 const kind=x=>[rate(x)?x.t+', '+rate(x):x.t,x.f].map(esc).join(' · ');
 const time=x=>x.v?'<strong>Venue</strong>':x.m!=null?`<strong>${x.m} min</strong>drive`:'Drive time<br>not listed';
@@ -297,7 +299,7 @@ function price(x){
   return `<span class="pr">${x.r.length>1?'From ':''}<strong>${money(r.t,r.c)}</strong> total · ${money(r.p,r.c)} a night<br>${r.n} nights, ${esc(r.r)}${r.h==='us'?'':`. Price on ${esc(r.h)}`}</span>${c?`<span class="cmp${c.s>=1?' less':''}">${esc(versus(c))}</span>`:''}`;
 }
 function row(x,quote){
-  return `<li><button type="button" class="row${x.p[0]?' ph':''}${st.sel===x.id?' on':''}" data-id="${esc(x.id)}">${x.p[0]?`<img src="${esc(x.p[0])}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}${x.pk&&!quote?'<span class="badge">Recommended</span>':''}${x.b.length?'<span class="badge">Untitled Journeys perks</span>':''}</b><span class="m">${kind(x)}</span>${quote?`<span class="y">“${esc(x.y)}”</span>`:''}${price(x)}</span><span class="t">${time(x)}</span></button></li>`;
+  return `<li><button type="button" class="row${x.p[0]?' ph':''}${st.sel===x.id?' on':''}" data-id="${esc(x.id)}">${x.p[0]?`<img src="${esc(x.p[0])}" alt="" loading="lazy">`:''}<span><b>${esc(x.n)}${x.pk&&!quote?'<span class="badge">Recommended</span>':''}${x.b.length?'<span class="badge">Untitled Journeys perks</span>':''}</b><span class="m">${kind(x)}</span>${also(x)}${quote?`<span class="y">“${esc(x.y)}”</span>`:''}${price(x)}</span><span class="t">${time(x)}</span></button></li>`;
 }
 const BASIS='Prices are for one adult in one room, checked 26 and 27 November 2026. They can change until you book.';
 const active=()=>st.q.trim()||st.g||st.d||st.f||st.p;
@@ -342,7 +344,7 @@ function suggest(){
   else if(p.t.length){
     const m=k=>p.t.every(w=>norm(k).split(' ').some(z=>z.startsWith(w)));
     S=[...GROUPS.filter(g=>m(g+' '+ALSO[g])).slice(0,2).map(g=>({k:'g',v:g,t:g})),...AREAS.filter(m).slice(0,3).map(a=>({k:'f',v:a,t:a})),
-      ...D.filter(x=>p.t.every(w=>x.kn.split(' ').some(k=>k.startsWith(w)))).sort((a,b)=>score(b,p)-score(a,p)||near(a,b)).slice(0,6).map(x=>({k:'p',v:x.id,t:x.n,n:[x.t,x.m!=null&&!x.v?x.m+' min':''].filter(Boolean).join(', ')}))];
+      ...D.filter(x=>p.t.every(w=>(x.kn+' '+x.ko.join(' ')).split(' ').some(k=>k.startsWith(w)))).sort((a,b)=>score(b,p)-score(a,p)||near(a,b)).slice(0,6).map(x=>({k:'p',v:x.id,t:x.n,n:[x.t,x.m!=null&&!x.v?x.m+' min':''].filter(Boolean).join(', ')}))];
   }
   const n=o=>o.n??D.filter(x=>x[o.k]===o.v).length+' places';
   $('sug').innerHTML=S.map((o,i)=>`<li role="option" id="s${i}" data-i="${i}" aria-selected="false">${esc(o.t)}<span>${esc(n(o))}</span></li>`).join('');
@@ -469,7 +471,7 @@ function open(id,from){
   if(+x.u&&+x.k)f.push(['Size',`${x.u} ${+x.u===1?'room or unit':'rooms or units'}, ${x.k} beds, as registered`]);
   if(tel)f.push(['Phone',`<a href="tel:${esc(tel.replace(/[^+\d]/g,''))}">${esc(tel)}</a>`]);
   $('d-body').innerHTML=`<div class="dh"><button class="btn btn-ghost btn-sm" id="d-close" type="button">Close</button></div>${x.p.length?`<div class="gal" tabindex="0" aria-label="Photos">${x.p.map(s=>`<img src="${esc(s)}" alt="${esc(x.n)}" loading="lazy">`).join('')}</div>`:''}
-  <div class="dl"><h2 id="d-name">${esc(x.n)}</h2><p class="m">${esc(x.t)}</p>
+  <div class="dl"><h2 id="d-name">${esc(x.n)}</h2><p class="m">${esc(x.t)}</p>${x.o.length?`<p class="m">Also listed as ${esc(x.o.join(', '))}</p>`:''}
   ${x.y?`<p class="y">“${esc(x.y)}”<small>Megan and Christian</small></p>`:''}
   ${x.v?'<p class="note">This is where the wedding takes place. Check with Megan and Christian before you book a room here.</p>':''}
   <div class="acts">${x.v?'':`<a class="btn btn-primary" href="${esc(INTAKE)}" rel="noopener">Ask us to book this</a>`}${x.w?`<a class="btn btn-ghost" href="${esc(x.w)}" rel="noopener">Visit its website</a>`:''}<div class="two"><a class="btn btn-ghost" href="${maps}" rel="noopener">See on a map</a>${x.v?'':`<a class="btn btn-ghost" href="${dir}" rel="noopener">Route to venue</a>`}</div></div>
