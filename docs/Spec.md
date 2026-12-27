@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Couple | Megan & Christian |
-| Venue | Castello di Petrata, 43.1122273, 12.6193001 |
+| Venue | Castello di Petrata, 43.106638, 12.627128 (register; corrected 2026-12-27 from a point 0.9 km away) |
 | Dates | 28–30 May 2027 |
 
 ## Fixed decisions

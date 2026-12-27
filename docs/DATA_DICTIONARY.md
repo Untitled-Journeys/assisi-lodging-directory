@@ -23,7 +23,7 @@ Freshness:
 | geo_source | derived | `register COORDX/COORDY`, `nominatim`, or `none: …` |
 | km_to_venue_straight | computed | haversine km to the venue |
 | est_drive_min_straight | computed | km × 1.35 ÷ 45 km/h. Underestimates: median OSRM/estimate ratio is 1.9 |
-| osrm_drive_km, osrm_drive_min | `routes.csv` (OSRM demo server) | free-flow car route to the venue; no traffic or parking |
+| osrm_drive_km, osrm_drive_min | `routes.csv` (OSRM demo server) | free-flow car route to the venue; no traffic or parking. Rows routed before 2026-12-27 end 0.9 km from the venue and need `src/route_times.py` run again |
 | route_source | derived | `OSRM demo <date>` or `none: …` |
 | historic_centre | computed | Y if ≤ 0.85 km from 43.0715, 12.6125 and no frazione. A radius, not the walls; check edge cases |
 | priority_tier | computed | A = Albergo / Albergo diffuso / B&B / Agriturismo, with a website, routed (else estimated) drive ≤ 20 min; B = rest |
@@ -62,6 +62,8 @@ Only images at least 800 px wide are kept. The browser retry accepts 600 px or m
 | no_rates.csv | register_id, place (for reading only), nights, checked_on, source. A check that found no price. It takes older prices for the same stay off the page |
 | comparisons.csv | register_id, place (for reading only), room, nights, our_total, platform, their_total, refundable, package, note, checked_on, source. Same room, dates and cancellation terms only. The page works out the percentage |
 | bookable.csv | register_id, place (for reading only), checked_on, source. **The page lists only these places** (Mikkoh, 2026-12-27). Without the file the page lists nothing. `inventory.csv` keeps the full register for matching |
+| scoring.csv | key (fixed: drive, price, rating, centre, perks, breakfast, couple), label, points (whole numbers, add up to 100), how (what guests read). Source: Claude's proposal, 2026-12-27, for Mikkoh to adjust. Rank, score and points per measure are worked out in `src/build_site.py` from `m`, `rates.csv`, the register rating, the centre flag, `perks.csv` and the couple's picks; nothing is entered by hand |
+| google_map.txt | Optional ID of a shared Google My Maps map. Blank means the map shows the venue, then one place and its route |
 | aliases.csv | register_id, place (for reading only), alias, checked_on, source. Another name the same place is listed under, matched by address or website. Searchable, and shown as "Also listed as" |
 | stays.csv | register_id, place (for reading only), in_from, in_to (blank = no end time given), out_by, basis (`hotel` = the hotel's own website; `listed` = not on its website, but at least two booking sites agree, and the page says so), checked_on, source. Left out where sources disagree |
 | rooms.csv | register_id, place (for reading only), room, size_m2 (`15` or `20 to 40`; blank = the hotel does not say), beds, view, note, checked_on, source. The hotel's own website only. The build works out square feet |

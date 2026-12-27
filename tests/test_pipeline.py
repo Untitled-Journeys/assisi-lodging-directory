@@ -64,7 +64,7 @@ class GuestPage(unittest.TestCase):
         os.environ["UJ_PHOTO_BASE"] = "none"
         site.main()
         cls.html = open(site.OUT, encoding="utf-8").read()
-        cls.data = json.loads(re.search(r"const D=(\[.*?\]), INTAKE=", cls.html, re.S).group(1))
+        cls.data = json.loads(re.search(r"const D=(\[.*?\]), METHOD=", cls.html, re.S).group(1))
         cls.by_id = {x["id"]: x for x in cls.data}
 
     def test_no_supplier_words_outside_the_booking_link(self):
@@ -171,6 +171,37 @@ class GuestPage(unittest.TestCase):
         with open(ROOT / "content/stays.csv", encoding="utf-8") as f:
             for r in csv.DictReader(f):
                 self.assertEqual(r["source"].startswith("https://"), r["basis"] == "hotel", r)
+
+    def test_every_place_has_a_score_and_one_rank(self):
+        rules = site.scoring()
+        self.assertEqual(sum(int(r["points"]) for r in rules), 100)
+        places = [x for x in self.data if not x["v"]]
+        self.assertEqual(sorted(x["rk"] for x in places), list(range(1, len(places) + 1)))
+        for x in places:
+            self.assertEqual(sum(x["sp"]), x["sc"], x["n"])
+            self.assertTrue(all(0 <= p <= int(r["points"]) for p, r in zip(x["sp"], rules)), x["n"])
+        best = sorted(places, key=lambda x: x["rk"])
+        self.assertEqual([x["sc"] for x in best], sorted((x["sc"] for x in places), reverse=True))
+        venue = next(x for x in self.data if x["v"])
+        self.assertNotIn("rk", venue)
+
+    def test_wrong_points_stop_the_build(self):
+        good = (ROOT / "content/scoring.csv").read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "content").mkdir()
+            old, site.ROOT = site.ROOT, d
+            try:
+                (Path(d) / "content/scoring.csv").write_text(good.replace(",25,", ",26,"), encoding="utf-8")
+                with self.assertRaises(SystemExit):
+                    site.scoring()
+                for text, ok in (("# note\n", ""), ("1AbCdEfGhIjKlMn\n", "1AbCdEfGhIjKlMn")):
+                    (Path(d) / "content/google_map.txt").write_text(text, encoding="utf-8")
+                    self.assertEqual(site.google_map(), ok)
+                (Path(d) / "content/google_map.txt").write_text('x" onload="alert(1)\n', encoding="utf-8")
+                with self.assertRaises(SystemExit):
+                    site.google_map()
+            finally:
+                site.ROOT = old
 
     def test_wording_edits_reach_the_page_and_cannot_break_it(self):
         words = site.wording()

@@ -9,10 +9,14 @@ Change a file here, commit to `main`, and the page rebuilds. A commit that break
 | Which places are listed | `bookable.csv` |
 | Check-in and check-out times | `stays.csv` |
 | Room types, sizes, beds and views | `rooms.csv` |
+| How places are scored, and how many points each measure is worth | `scoring.csv` |
+| Every place as a pin on the map | `google_map.txt` |
 | Comparisons with other sites | `comparisons.csv` |
 | Other names a place is found by | `aliases.csv` |
 | "We found no price" dates | `no_rates.csv` |
 
+- Points in `scoring.csv` must add up to 100. Change a number and every score and rank updates. If you change what earns the points, the rule itself is in `shares()` in `src/build_site.py`.
+- The map is Google Maps and shows one place at a time with its route. To show every place as a pin: in Google My Maps, import `site/map_import.csv`, share the map with anyone who has the link, then paste its ID (the part after `mid=` in its link) into `google_map.txt`.
 - `place` is there to help you read the file. The page goes by `register_id`.
 - Leave `nightly` empty and the page works it out from `total` and `nights`.
 - Set `checked_on` to the day you checked, as `2026-12-27`. The page shows only a place's latest check.

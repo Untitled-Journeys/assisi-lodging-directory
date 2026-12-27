@@ -35,13 +35,37 @@ Ask us to book
 
 ## button_book_place
 > Inside a place
-Ask us to book this
+Ask us to book
 
 ## button_map
 See on a map
 
 ## button_route
 Route to venue
+
+## button_details
+See details
+
+## button_on_map
+Show on map
+
+## link_how
+How we rank
+
+# Map
+
+## map_open
+Open in Google Maps
+
+## map_venue
+The wedding venue
+
+## map_route
+Route to Castello di Petrata. Google's drive time can differ from ours.
+
+## map_blocked
+> Only shows where Google Maps is blocked, such as the private preview
+Google Maps can't load in this preview. It shows here on the live page. Use the button above to open the same map now.
 
 # Search and filters
 
@@ -75,14 +99,11 @@ No places match
 
 # The list
 
-## list_recommended
-Recommended by Megan and Christian
+## list_ranked
+Ranked for this wedding
 
-## list_priced
-More places with prices or perks
-
-## list_rest
-All other places, closest to the venue first
+## couple_badge
+Megan and Christian's pick
 
 ## price_basis
 > {date} is the latest price check
@@ -141,6 +162,35 @@ Rooms
 > {date} fills in by itself
 From the hotel's own website, checked {date}. We confirm which room a price is for before you book.
 
+## score_title
+Score
+
+# How we rank
+
+## how_title
+How we rank places to stay
+
+## how_intro
+Every place gets a score out of 100 for this wedding, worked out the same way from facts on this page. The highest score ranks first. If two places tie, the shorter drive to the venue goes first.
+
+## how_points_title
+What earns points
+
+## how_left_title
+What the score leaves out
+
+## how_left_text
+We do not score guest reviews, photos or room style, so a lower rank does not mean a bad hotel. A place can move up when we find a price for your dates. Hotels cannot pay for a higher score.
+
+## how_table_title
+Every place, scored
+
+## how_table_text
+Choose a place to see its details and ask us to book.
+
+## how_back
+See all places
+
 # VIP service
 
 ## vip_title
@@ -182,7 +232,7 @@ Untitled Journeys is a travel business run by Mikkoh, a fellow guest, and asking
 Your privacy
 
 ## privacy_text
-This page has no form and sets no cookies of its own. "Ask us to book" opens our booking partner's secure form on its own website, and its privacy terms apply there. Only send us what you want us to use to find you a room.
+This page has no form and sets no cookies of its own. "Ask us to book" opens our booking partner's secure form on its own website, and its privacy terms apply there. Only send us what you want us to use to find you a room. The map is Google Maps, so Google's privacy policy applies to it.
 
 ## groups_title
 More than eight of you?

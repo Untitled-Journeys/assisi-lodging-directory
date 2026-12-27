@@ -40,6 +40,7 @@ SHOW_DIRECT = False
 OPERATOR_SUFFIX = {'7220': ' DI ENZO BECCHETTI', '20284': ' DI ELISEI CLAUDIO',
                    '33957': ' DI CHIAVARINI FRANCA', '36534': ' DI DELLA BINA SOFIA'}
 NAME_MAP = os.path.join(ROOT, 'site', 'name_map.csv')
+MAP_CSV = os.path.join(ROOT, 'site', 'map_import.csv')  # for Google My Maps, see content/README.md
 SMALL = {'di', 'del', 'della', 'degli', 'e', 'la', 'il', 'le', 'lo', 'dei', 'delle', 'da', 'in', 'a', "d'"}
 
 def title(s):
@@ -84,6 +85,8 @@ ALIAS_COLS = ['register_id', 'place', 'alias', 'checked_on', 'source']
 PERK_COLS = ['register_id', 'place', 'perk', 'conditions', 'checked_on', 'source']
 STAY_COLS = ['register_id', 'place', 'in_from', 'in_to', 'out_by', 'basis', 'checked_on', 'source']
 ROOM_COLS = ['register_id', 'place', 'room', 'size_m2', 'beds', 'view', 'note', 'checked_on', 'source']
+SCORE_COLS = ['key', 'label', 'points', 'how']
+SCORE_KEYS = ['drive', 'price', 'rating', 'centre', 'perks', 'breakfast', 'couple']
 # Values the build works out, for the {placeholders} in content/wording.md.
 FILLS = {'intro': {'count': '__COUNT__'}, 'intro_priced': {'priced': '__PRICED__'}, 'price_basis': {'date': '${day(LAST)}'},
          'no_price': {'date': '${day(x.z)}'}, 'rooms_note': {'date': '${day(x.h[0][3])}'}, 'sources': {'date': '__UPDATED__'}}
@@ -113,7 +116,7 @@ def wording():
 def fill(tpl, words):
     """Put the wording into the template. Text is escaped, so no wording can break the page."""
     used = set(re.findall(r'\{\{(\w+)\}\}', tpl))
-    words = {k: v for k, v in words.items() if not k.startswith('couple_')}
+    words = {k: v for k, v in words.items() if k not in {'couple_' + p for p in PICK_NAME}}
     if used != set(words):
         raise SystemExit(f'wording.md: missing labels {sorted(used - set(words))}, unknown labels {sorted(set(words) - used)}')
     def text(m):
@@ -136,6 +139,45 @@ def content(name, cols, ids):
         if r['register_id'] not in ids or not r['source'].strip() or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', r['checked_on']):
             raise SystemExit(f'{name}: {r["register_id"]} needs a known property, a source and a date')
     return rows
+
+def scoring():
+    """content/scoring.csv: how many of the 100 points each measure is worth, and the text guests read about it."""
+    with open(os.path.join(ROOT, 'content', 'scoring.csv'), encoding='utf-8-sig') as f:
+        rd = csv.DictReader(f); rows = list(rd)
+    if rd.fieldnames != SCORE_COLS or sorted(r['key'] for r in rows) != sorted(SCORE_KEYS):
+        raise SystemExit(f'scoring.csv: columns must be {SCORE_COLS} and keys exactly {SCORE_KEYS}')
+    if not all(r['points'].isdigit() and r['how'].strip() for r in rows) or sum(int(r['points']) for r in rows) != 100:
+        raise SystemExit('scoring.csv: every row needs whole points and a text, and the points must add up to 100')
+    return rows
+
+def shares(x, lo, hi):
+    """Share (0 to 1) of each measure's points for one place, from facts already on the page. content/scoring.csv explains them."""
+    m, nightly = x['m'], min((r['p'] for r in x['r']), default=None)
+    n = re.match(r'\d', x['s'])
+    stars_ = x['s'].count('★') or (int(n.group(0)) if n and 'sunflower' in x['s'] else 0)
+    return {'drive': 0 if m is None else min(1, max(0, (27 - m) / 15)),
+            'price': 0 if nightly is None else .5 + .5 * ((hi - nightly) / (hi - lo) if hi > lo else 1),
+            'rating': stars_ / 5 if stars_ else .5, 'centre': int(x['c']), 'perks': int(bool(x['b'])),
+            'breakfast': int(any(r['i'].startswith('Breakfast') or 'with breakfast' in r['r'] for r in x['r'])), 'couple': int(x['pk'])}
+
+def rank(places, rules):
+    """Add 'sp' (points per measure, in the order of rules), 'sc' (total) and 'rk' (1 = best). Ties go to the shorter drive, then A to Z."""
+    prices = [r['p'] for x in places for r in x['r']]
+    lows = [min(r['p'] for r in x['r']) for x in places if x['r']] or prices or [0]
+    for x in places:
+        s = shares(x, min(lows), max(lows))
+        x['sp'] = [int(int(r['points']) * s[r['key']] + .5) for r in rules]
+        x['sc'] = sum(x['sp'])
+    for i, x in enumerate(sorted(places, key=lambda x: (-x['sc'], x['m'] if x['m'] is not None else 999, x['n'])), 1): x['rk'] = i
+
+def google_map():
+    """ID of the shared Google My Maps map in content/google_map.txt, or '' when none is set."""
+    p = os.path.join(ROOT, 'content', 'google_map.txt')
+    lines = [l.strip() for l in open(p, encoding='utf-8-sig')] if os.path.exists(p) else []
+    ids = [l for l in lines if l and not l.startswith('#')]
+    if len(ids) > 1 or (ids and not re.fullmatch(r'[\w-]{10,80}', ids[0])):
+        raise SystemExit('google_map.txt: paste only the map ID, on one line')
+    return ids[0] if ids else ''
 
 def room_size(m2):
     """Square metres as the hotel gives them ("15" or "20 to 40"), with square feet worked out."""
@@ -219,13 +261,19 @@ def main():
                      'e': stays.get(r['register_id'], []), 'h': rooms.get(r['register_id'], []),
                      'o': aliases.get(r['register_id'], []),
                      'z': gone.get((r['register_id'], 2), '')})
+    rules = scoring()
+    rank([x for x in rows if not x['v']], rules)
+    method = json.dumps([[r['label'], int(r['points']), r['how']] for r in rules], ensure_ascii=False).replace('</', '<\\/')
     with open(NAME_MAP, 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f); w.writerow(['register_id', 'type', 'register_name', 'display_name', 'rule']); w.writerows(changed)
+    with open(MAP_CSV, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f); w.writerow(['Name', 'Latitude', 'Longitude', 'Rank', 'Score', 'Address'])
+        w.writerows([x['n'], x['lat'], x['lng'], x.get('rk', 'Wedding venue'), x.get('sc', ''), x['a']] for x in sorted(rows, key=lambda x: x.get('rk', 0)))
     snap = max((r['register_snapshot'] for r in inv), default='')
     tpl = open(os.path.join(ROOT, 'site', 'template.html'), encoding='utf-8').read()
     tpl = fill(tpl, words)
     data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
-    page = (tpl.replace('__DATA__', data).replace('__INTAKE__', html.escape(INTAKE_URL, quote=True))
+    page = (tpl.replace('__DATA__', data).replace('__METHOD__', method).replace('__GMAP__', google_map()).replace('__INTAKE__', html.escape(INTAKE_URL, quote=True))
                .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(bookable))).replace('__PRICED__', str(len(bookable & rates.keys())))
                .replace('__PHOTO_NOTE__', " Photos come from each property's own website." if any(x['p'] for x in rows) else ''))
     guard(page)
