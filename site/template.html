@@ -67,7 +67,7 @@ body{overflow-x:clip}
 .row:hover{background:#f9fbfc}.row.on{background:#f3f7fa}
 .rk{text-align:center;font-size:.75rem;line-height:1.35;color:var(--color-text-muted);font-variant-numeric:tabular-nums}
 .rk b{display:grid!important;place-items:center;width:44px;height:44px;margin:0 auto var(--space-1);border-radius:50%;background:var(--uj-harbor);color:var(--uj-white)!important}
-.nm{display:block;width:100%;min-height:44px;margin:-11px 0;padding:0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.nm{display:block;width:100%;min-height:44px;margin:-11px 0;padding:11px 0;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
 .row .badge{display:table;margin:var(--space-1) 0}
 .nm:focus-visible{outline:2px solid var(--color-focus);outline-offset:4px;border-radius:4px}
 .do{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:var(--space-2)}
@@ -177,7 +177,7 @@ footer .wrap>p{max-width:90ch}
 .sel{max-width:none}
 .work{grid-template-columns:minmax(0,1fr)}
 .mapbox{display:none;position:relative;top:0;height:calc(100dvh - 190px);min-height:380px}
-.asmap .mapbox{display:block}.asmap>div{display:none}
+.asmap .mapbox{display:flex}.asmap>div{display:none}
 .notes{grid-template-columns:1fr;gap:var(--space-5)}
 .row,.gh{padding-inline:var(--space-4)}.row{column-gap:var(--space-3);grid-template-columns:44px minmax(0,1fr) auto}.do{grid-column:1/-1}.dh{padding-inline:var(--space-5)}.meth li{grid-template-columns:52px minmax(0,1fr);padding:var(--space-4)}.meth p{grid-column:2}
 .dl{padding-inline:var(--space-5)}
@@ -235,7 +235,7 @@ footer .wrap>p{max-width:90ch}
 </main>
 
 <main id="how" class="wrap how" hidden>
-  <p><a class="jump" href="#top">{{how_back}}</a></p>
+  <p style="margin-bottom:var(--space-4)"><a class="jump" href="#top">{{how_back}}</a></p>
   <h1 class="display" id="how-h" tabindex="-1">{{how_title}}<span class="dot-r">.</span></h1>
   <p class="lead">{{how_intro}}</p>
   <h2>{{how_points_title}}</h2>
@@ -427,7 +427,7 @@ document.addEventListener('securitypolicyviolation',e=>{if(/^(frame|child|defaul
 if(window.claude)noFrame(); // previews on claude.ai block other sites' frames
 function showMap(id,go){
   const x=D.find(y=>y.id===id);mark(x?id:null);
-  $('mt').textContent=x?x.n:VENUE.n;$('ms').textContent=x?'{{map_route}}':'{{map_venue}}';
+  $('mt').textContent=x?x.n:VENUE.n;$('ms').innerHTML=x?'{{map_route}}':'{{map_venue}}';
   $('mo').href=x?route(x):spot(VENUE);
   const src=x?`https://maps.google.com/maps?saddr=${g(at(x))}&daddr=${g(at(VENUE))}&output=embed`:GMAP?`https://www.google.com/maps/d/embed?mid=${GMAP}`:`https://maps.google.com/maps?q=${g(at(VENUE))}&z=13&output=embed`;
   if($('mf').hidden)$('map').src=src;
