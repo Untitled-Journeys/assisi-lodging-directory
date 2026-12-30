@@ -7,8 +7,8 @@ Change a file here, commit to `main`, and the page rebuilds. A commit that break
 | A price, or what it includes | `rates.csv` |
 | Perks | `perks.csv` |
 | Which places are listed | `bookable.csv` |
-| Check-in and check-out times | `stays.csv` |
-| Room types, sizes, beds and views | `rooms.csv` |
+| Photos, their order and their descriptions | `photos.csv` |
+| Places the couple recommend that we can't confirm booking for yet | `couple_only.csv` |
 | How places are scored, and how many points each measure is worth | `scoring.csv` |
 | Every place as a pin on the map | `google_map.txt` |
 | Comparisons with other sites | `comparisons.csv` |
@@ -21,3 +21,4 @@ Change a file here, commit to `main`, and the page rebuilds. A commit that break
 - Leave `nightly` empty and the page works it out from `total` and `nights`.
 - Set `checked_on` to the day you checked, as `2026-12-27`. The page shows only a place's latest check.
 - Everything here can appear on the page. Supplier links, supplier names and what we earn stay out; the check stops them.
+- The first photo listed for a place leads its card. Photo files sit in `site/photos/`, which stays out of git until we may show them to guests. Photos come only from our booking platform, saved by Mikkoh.

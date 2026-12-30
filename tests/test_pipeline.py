@@ -61,7 +61,6 @@ class PublicData(unittest.TestCase):
 class GuestPage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        os.environ["UJ_PHOTO_BASE"] = "none"
         site.main()
         cls.html = open(site.OUT, encoding="utf-8").read()
         cls.data = json.loads(re.search(r"const D=(\[.*?\]), METHOD=", cls.html, re.S).group(1))
@@ -110,7 +109,9 @@ class GuestPage(unittest.TestCase):
     def test_only_bookable_places_are_listed(self):
         ids = {r["register_id"] for r in csv.DictReader(open(ROOT / "data/public/inventory.csv", encoding="utf-8"))}
         allowed = {r["register_id"] for r in site.content("bookable.csv", site.BOOKABLE_COLS, ids)}
-        self.assertEqual({x["id"] for x in self.data if not x["v"]}, allowed - {site.VENUE_ID})
+        asked = {r["register_id"] for r in site.content("couple_only.csv", site.BOOKABLE_COLS, ids)}
+        self.assertEqual({x["id"] for x in self.data if not x["v"]}, (allowed | asked) - {site.VENUE_ID})
+        self.assertEqual({x["id"] for x in self.data if x["nb"]}, asked - allowed)
 
     def test_page_stays_out_of_search(self):
         self.assertIn('content="noindex, nofollow"', self.html)
@@ -158,19 +159,17 @@ class GuestPage(unittest.TestCase):
             finally:
                 site.ROOT = old
 
-    def test_room_sizes_and_times_have_a_source_and_reach_the_page(self):
-        self.assertEqual(site.room_size("15"), "15 m² (161 sq ft)")
-        self.assertEqual(site.room_size("20 to 40"), "20 to 40 m² (215 to 431 sq ft)")
-        self.assertEqual(site.room_size(""), "")
-        with self.assertRaises(SystemExit):
-            site.room_size("about 15")
-        with open(ROOT / "content/rooms.csv", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                self.assertTrue(r["source"].startswith("https://"), r)
-                self.assertIn(r["room"], self.html)
-        with open(ROOT / "content/stays.csv", encoding="utf-8") as f:
-            for r in csv.DictReader(f):
-                self.assertEqual(r["source"].startswith("https://"), r["basis"] == "hotel", r)
+    def test_photos_are_described_and_belong_to_a_listed_place(self):
+        with open(ROOT / "content/photos.csv", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), len({r["file"] for r in rows}))
+        for r in rows:
+            self.assertIn(r["register_id"], self.by_id)
+            self.assertTrue(r["file"].startswith(r["register_id"] + "-") and r["alt"], r)
+
+    def test_details_from_hotel_websites_are_not_used(self):
+        for name in ("rooms.csv", "stays.csv"):
+            self.assertFalse((ROOT / "content" / name).exists(), name)
 
     def test_every_place_has_a_score_and_one_rank(self):
         rules = site.scoring()

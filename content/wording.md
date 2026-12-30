@@ -18,7 +18,7 @@ Where to stay for the wedding
 
 ## intro
 > {count} fills in by itself
-Search {count} places you can book through us, and see how far each one is from Castello di Petrata, the wedding venue.
+See {count} places to stay, with photos, prices and the drive to Castello di Petrata, the wedding venue.
 
 ## intro_priced
 > {priced} fills in by itself
@@ -34,8 +34,12 @@ What you get when you book with us
 Ask us to book
 
 ## button_book_place
-> Inside a place
+> On each place
 Ask us to book
+
+## button_ask_place
+> On a place we may not be able to book
+Ask us about it
 
 ## button_map
 See on a map
@@ -114,6 +118,22 @@ Prices are for one adult in one room, checked {date} unless another date is show
 ## price_title
 Price with us
 
+## no_price_short
+> On a card with no price
+Ask us for a price
+
+## not_ours
+> Inside a place we may not be able to book
+Megan and Christian recommend this place. We can't confirm yet that we can book it. Ask us and we will tell you.
+
+## photos_coming
+> Shown where a place has no photos yet
+Photos to come
+
+## hero_credit
+> Small line on the top photo
+Evening view from Hotel Cenacolo
+
 ## no_price
 > {date} is the date of the check
 We found no price for 28 to 30 May when we checked on {date}. Ask us and we will check again, or try other dates.
@@ -151,17 +171,6 @@ We have not found extra perks for this place.
 ## about_title
 About this place
 
-## times_listed
-> Shown when the times are not on the hotel's own website
-These times are from booking sites, not the hotel. We confirm them before you book.
-
-## rooms_title
-Rooms
-
-## rooms_note
-> {date} fills in by itself
-From the hotel's own website, checked {date}. We confirm which room a price is for before you book.
-
 ## score_title
 Score
 
@@ -196,29 +205,58 @@ See all places
 ## vip_title
 VIP service when you book with us
 
+## vip_every
+> The first two services below are for every place
+Every place we book
+
+## vip_full
+> The other five are for 4-star and 5-star hotels, and places with perks
+Full VIP places
+
+## vip_note
+Full VIP covers 4-star and 5-star hotels, and any place where we have perks. Some prices only allow the first two services, and we tell you before you book. Special requests are never promised. The hotel decides.
+
 ## vip_1_title
-We find and book your room
+Confirm your booking
 
 ## vip_1_text
-Tell us your dates and who is coming. We check what is free, and book the room you choose.
+We check with the hotel that your room is booked as you asked.
 
 ## vip_2_title
-We compare prices first
+Share your needs
 
 ## vip_2_text
-We check our price against other booking sites, and tell you when another site is cheaper.
+We tell the hotel about any allergies, diet or accessibility needs you want us to pass on.
 
 ## vip_3_title
-We speak to the hotel for you
+Confirm your perks
 
 ## vip_3_text
-We pass on your arrival time and requests. The hotel decides what it can do.
+If your price comes with Untitled Journeys perks, we check that the hotel has them on your booking.
 
 ## vip_4_title
-One person to write to
+Share your occasion and interests
 
 ## vip_4_text
-Questions about your stay or airport transfers go to Mikkoh, not to Megan and Christian.
+We tell the hotel what you are celebrating and what you enjoy, so it can plan something that suits you.
+
+## vip_5_title
+Ask for a special touch
+
+## vip_5_text
+We can ask for a welcome treat or a personal note in your room. The hotel decides what it can do.
+
+## vip_6_title
+Ask about early or late times
+
+## vip_6_text
+We share your arrival time, and ask for early check-in or late checkout if you need it.
+
+## vip_7_title
+Follow up on missed perks
+
+## vip_7_text
+If a hotel credit you were due is missing from your bill, tell us and we take it up with the hotel.
 
 # Bottom of the page
 
@@ -242,7 +280,7 @@ For a group larger than eight, email untitledjourneys@gmail.com so we can check 
 
 ## sources
 > {date} is the date of the register
-This page lists the places in Assisi you can book through Untitled Journeys, not every place to stay in the area. Names, addresses and sizes come from the Umbria Region's register of licensed accommodation, checked {date}. Room details come from each hotel's own website. Drive times are estimates to Castello di Petrata.
+Names, addresses, sizes and official ratings come from the Umbria Region's register of licensed accommodation, checked {date}. This page does not list every place to stay in the area. Drive times are estimates to Castello di Petrata.
 
 ## sources_end
 Ask us to confirm a detail before you rely on it.

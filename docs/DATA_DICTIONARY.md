@@ -37,6 +37,8 @@ Freshness:
 `register_id, osrm_drive_km, osrm_drive_min, osrm_snap_m (metres from the point to the nearest road), route_note, routed_at`
 
 ## data/public/photos.csv
+**Not used by the guest page since 2026-12-30**, with `photo_cover.csv` and `photos_status.csv`: these are hotel-website photos. The page reads `content/photos.csv`.
+
 `register_id, file (assets/photos/…), page_url (official page it came from), image_url, width, height, sha256, fetched_at`
 
 Only images at least 800 px wide are kept. The browser retry accepts 600 px or more, for hotels and B&Bs only.
@@ -65,8 +67,8 @@ Only images at least 800 px wide are kept. The browser retry accepts 600 px or m
 | scoring.csv | key (fixed: drive, price, rating, centre, perks, breakfast, couple), label, points (whole numbers, add up to 100), how (what guests read). Source: Claude's proposal, 2026-12-27, for Mikkoh to adjust. Rank, score and points per measure are worked out in `src/build_site.py` from `m`, `rates.csv`, the register rating, the centre flag, `perks.csv` and the couple's picks; nothing is entered by hand |
 | google_map.txt | Optional ID of a shared Google My Maps map. Blank means the map shows the venue, then one place and its route |
 | aliases.csv | register_id, place (for reading only), alias, checked_on, source. Another name the same place is listed under, matched by address or website. Searchable, and shown as "Also listed as" |
-| stays.csv | register_id, place (for reading only), in_from, in_to (blank = no end time given), out_by, basis (`hotel` = the hotel's own website; `listed` = not on its website, but at least two booking sites agree, and the page says so), checked_on, source. Left out where sources disagree |
-| rooms.csv | register_id, place (for reading only), room, size_m2 (`15` or `20 to 40`; blank = the hotel does not say), beds, view, note, checked_on, source. The hotel's own website only. The build works out square feet |
+| couple_only.csv | register_id, place (for reading only), checked_on, source. Places on the couple's site that we can't confirm booking for. Listed with "Ask us about it" (Mikkoh, 2026-12-29: no lodging option is left out) |
+| photos.csv | register_id, place (for reading only), file (in `site/photos/`), alt, checked_on, source. Row order is gallery order; the first row leads the card. Booking platform photos only (Mikkoh, 2026-12-26). `<id>-cover.jpg` is a smaller copy of the first photo |
 | perks.csv | register_id, place (for reading only), perk, conditions, checked_on, source |
 
 ## data/private/ (git-ignored)

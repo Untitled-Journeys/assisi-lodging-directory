@@ -6,10 +6,11 @@ help:            ## list targets
 	@grep -E '^[a-z-]+:.*##' Makefile | sed 's/:.*##/ —/'
 
 site: validate   ## check content/ and build the guest page into site/index.html
-	UJ_PHOTO_BASE=none $(PY) src/build_site.py
+	$(PY) src/build_site.py
 
 dist: site       ## the files a host serves: page, stylesheet, noindex header
 	rm -rf dist && mkdir dist && cp site/index.html site/uj-design-system-v1_1_0.css site/_headers dist/
+	if [ -d site/photos ]; then cp -r site/photos dist/; fi
 
 fetch:           ## build inventory from raw/ (download the register first; see docs/RUNBOOK.md)
 	$(PY) src/build_inventory.py

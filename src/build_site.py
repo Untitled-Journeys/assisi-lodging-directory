@@ -1,12 +1,12 @@
 """Build site/index.html: the guest-facing Assisi lodging directory (preview).
 
-Only places in content/bookable.csv are listed: the ones guests can book through
-Untitled Journeys (Mikkoh, 2026-12-27). Without that file the page lists nothing.
+Listed: places in content/bookable.csv, which guests can book through Untitled Journeys (Mikkoh,
+2026-12-27), and the couple's own picks in content/couple_only.csv (Mikkoh, 2026-12-29).
 
 Everything Mikkoh edits is in content/: wording.md holds the text, the CSV files hold prices,
 perks and the list of places (columns in docs/DATA_DICTIONARY.md, how-to in content/README.md).
-Property facts come from data/public/. Photos are referenced by relative path and show only where
-the git-ignored photo folder exists. guard() stops the build if commission, payout or Fora
+Property facts come from data/public/. Photos are listed in content/photos.csv and show only where
+the git-ignored site/photos/ folder exists. guard() stops the build if commission, payout or Fora
 reach the page.
 """
 import csv, json, os, html, datetime, re
@@ -14,6 +14,8 @@ import csv, json, os, html, datetime, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, 'data', 'public')
 OUT = os.path.join(ROOT, 'site', 'index.html')
+PHOTO_DIR = os.path.join(ROOT, 'site', 'photos')  # git-ignored until the photos are cleared for guests
+PHOTOS = os.environ.get('UJ_PHOTOS', '')  # 'none' builds the page without photos
 INTAKE_URL = os.environ.get('UJ_INTAKE_URL', 'https://secure.foratravel.com/intake/untitled-journeys/6dkJXjZoEC?utm_campaign=assisi-wedding-2027')
 
 TYPE = {'Albergo': 'Hotel', 'Affittacamere': 'Guest rooms', 'Agriturismo': 'Farm stay',
@@ -83,13 +85,12 @@ BOOKABLE_COLS = ['register_id', 'place', 'checked_on', 'source']
 NO_RATE_COLS = ['register_id', 'place', 'nights', 'checked_on', 'source']
 ALIAS_COLS = ['register_id', 'place', 'alias', 'checked_on', 'source']
 PERK_COLS = ['register_id', 'place', 'perk', 'conditions', 'checked_on', 'source']
-STAY_COLS = ['register_id', 'place', 'in_from', 'in_to', 'out_by', 'basis', 'checked_on', 'source']
-ROOM_COLS = ['register_id', 'place', 'room', 'size_m2', 'beds', 'view', 'note', 'checked_on', 'source']
+PHOTO_COLS = ['register_id', 'place', 'file', 'alt', 'checked_on', 'source']
 SCORE_COLS = ['key', 'label', 'points', 'how']
 SCORE_KEYS = ['drive', 'price', 'rating', 'centre', 'perks', 'breakfast', 'couple']
 # Values the build works out, for the {placeholders} in content/wording.md.
 FILLS = {'intro': {'count': '__COUNT__'}, 'intro_priced': {'priced': '__PRICED__'}, 'price_basis': {'date': '${day(LAST)}'},
-         'no_price': {'date': '${day(x.z)}'}, 'rooms_note': {'date': '${day(x.h[0][3])}'}, 'sources': {'date': '__UPDATED__'}}
+         'no_price': {'date': '${day(x.z)}'}, 'sources': {'date': '__UPDATED__'}}
 # Words and patterns that must never reach a guest. The booking link is removed before the check.
 BLOCKED = re.compile(r"commission|pay-?out|\badvisor|\bfora\b|foratravel|\bIATA\b|net rate|\brebate|booking instructions|\d(?:\.\d+)?\s?[-–]\s?\d+(?:\.\d+)?\s?%", re.I)
 
@@ -179,35 +180,28 @@ def google_map():
         raise SystemExit('google_map.txt: paste only the map ID, on one line')
     return ids[0] if ids else ''
 
-def room_size(m2):
-    """Square metres as the hotel gives them ("15" or "20 to 40"), with square feet worked out."""
-    if not m2: return ''
-    if not re.fullmatch(r'\d+( to \d+)?', m2): raise SystemExit(f'rooms.csv: size_m2 "{m2}" must be like 15 or 20 to 40')
-    return f"{m2} m² ({re.sub(r'[0-9]+', lambda m: str(round(int(m.group(0)) * 10.7639)), m2)} sq ft)"
-
 def saving(ours, theirs):
     """Percent our total is below (+) or above (-) the other site's total."""
     return round((theirs - ours) / theirs * 100, 1)
 
 def main():
     inv = list(csv.DictReader(open(os.path.join(PUB, 'inventory.csv'), encoding='utf-8')))
-    photos = {}
-    for p in csv.DictReader(open(os.path.join(PUB, 'photos.csv'), encoding='utf-8')):
-        photos.setdefault(p['register_id'], []).append(os.environ.get('UJ_PHOTO_BASE', '../') + p['file'])
-    # Lead photo overrides (data/public/photo_cover.csv): that file is shown first.
-    cf = os.path.join(PUB, 'photo_cover.csv')
-    if os.path.exists(cf):
-        base = os.environ.get('UJ_PHOTO_BASE', '../')
-        for c in csv.DictReader(open(cf, encoding='utf-8')):
-            lst = photos.get(c['register_id'], [])
-            if base + c['file'] in lst:
-                lst.remove(base + c['file']); lst.insert(0, base + c['file'])
     perks = {}
     ids = {r['register_id'] for r in inv}
     for p in content('perks.csv', PERK_COLS, ids):
         perks.setdefault(p['register_id'], []).append([p['perk'], p['conditions'], p['checked_on']])
+    # content/photos.csv in order, first is the cover. Only files that exist in site/photos/ are shown.
+    photos = {}
+    if PHOTOS != 'none':
+        for p in content('photos.csv', PHOTO_COLS, ids):
+            if not re.fullmatch(r'[\w-]+\.jpg', p['file']) or not p['alt'].strip():
+                raise SystemExit(f'photos.csv: {p["file"]} needs a plain .jpg name and a description')
+            if os.path.exists(os.path.join(PHOTO_DIR, p['file'])): photos.setdefault(p['register_id'], []).append(['photos/' + p['file'], p['alt']])
     words = wording()
     bookable = {p['register_id'] for p in content('bookable.csv', BOOKABLE_COLS, ids)} - {VENUE_ID}
+    # Couple's picks we may not be able to book: listed, with an "ask us" button and a note.
+    asked = {p['register_id'] for p in content('couple_only.csv', BOOKABLE_COLS, ids)} - bookable
+    listed = bookable | asked
     rates, comps = {}, {}
     for p in content('rates.csv', RATE_COLS, ids):
         if p['channel'] != 'us' and not SHOW_DIRECT: continue
@@ -229,19 +223,12 @@ def main():
     aliases = {}
     for p in content('aliases.csv', ALIAS_COLS, ids):
         aliases.setdefault(p['register_id'], []).append(p['alias'])
-    stays, rooms = {}, {}
-    for p in content('stays.csv', STAY_COLS, ids):
-        if p['basis'] not in ('hotel', 'listed') or not p['in_from'] or not p['out_by'] or p['register_id'] in stays:
-            raise SystemExit(f'stays.csv: {p["register_id"]} needs one row, both times, and a basis of hotel or listed')
-        stays[p['register_id']] = [p['in_from'], p['in_to'], p['out_by'], p['basis']]
-    for p in content('rooms.csv', ROOM_COLS, ids):
-        rooms.setdefault(p['register_id'], []).append([p['room'], room_size(p['size_m2']), '. '.join(v for v in (p['beds'], p['view'], p['note']) if v), p['checked_on']])
     comps = {i: c for i, c in comps.items() if i in rates}
     # Website overrides (data/public/link_overrides.csv): hide dead or hijacked sites, or replace a stale one.
     links = {o['register_id']: o for o in csv.DictReader(open(os.path.join(PUB, 'link_overrides.csv'), encoding='utf-8'))}
     rows, changed = [], []
     for r in inv:
-        if r['register_id'] not in bookable | {VENUE_ID}: continue
+        if r['register_id'] not in listed | {VENUE_ID}: continue
         n = r['name'].lower()
         key = None
         if (r.get('couple_pick') or '').strip():
@@ -256,9 +243,8 @@ def main():
                      's': stars(r['stars']), 'a': re.sub(r'\s*,\s*', ', ', ' '.join(r['address'].split())), 'w': site if SHOW_DIRECT else '', 'tel': r['phone'] if SHOW_DIRECT and not site else '', 'v': r['register_id'] == VENUE_ID,
                      'm': int(float(dm)) if dm else None, 'c': r['historic_centre'] == 'Y',
                      'pk': bool(key), 'y': words['couple_' + key] if key else '', 'lat': r['lat'], 'lng': r['lng'],
-                     'p': ([] if os.environ.get('UJ_PHOTO_BASE') == 'none' else photos.get(r['register_id'], [])[:6]), 'b': perks.get(r['register_id'], []),
+                     'p': photos.get(r['register_id'], []), 'nb': r['register_id'] in asked, 'b': perks.get(r['register_id'], []),
                      'r': rates.get(r['register_id'], []), 'q': comps.get(r['register_id'], []),
-                     'e': stays.get(r['register_id'], []), 'h': rooms.get(r['register_id'], []),
                      'o': aliases.get(r['register_id'], []),
                      'z': gone.get((r['register_id'], 2), '')})
     rules = scoring()
@@ -274,11 +260,11 @@ def main():
     tpl = fill(tpl, words)
     data = json.dumps(rows, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     page = (tpl.replace('__DATA__', data).replace('__METHOD__', method).replace('__GMAP__', google_map()).replace('__INTAKE__', html.escape(INTAKE_URL, quote=True))
-               .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(bookable))).replace('__PRICED__', str(len(bookable & rates.keys())))
-               .replace('__PHOTO_NOTE__', " Photos come from each property's own website." if any(x['p'] for x in rows) else ''))
+               .replace('__UPDATED__', html.escape(datetime.date.fromisoformat(snap).strftime('%-d %b %Y'))).replace('__COUNT__', str(len(listed))).replace('__PRICED__', str(len(bookable & rates.keys())))
+               .replace('__PHOTO_NOTE__', ' Photos show each place as our booking platform lists it.' if any(x['p'] for x in rows) else ''))
     guard(page)
     open(OUT, 'w', encoding='utf-8').write(page)
-    print(f'site/index.html: {len(bookable)} bookable places plus the venue marker, {sum(1 for x in rows if x["p"])} with photos, '
+    print(f'site/index.html: {len(bookable)} bookable places, {len(asked)} to ask about, plus the venue marker, {sum(1 for x in rows if x["p"])} with photos, '
           f'{sum(1 for x in rows if x["b"])} with perks, {len(bookable & rates.keys())} with prices, {len(bookable & comps.keys())} compared; {len(changed)} display names changed (site/name_map.csv)')
 
 if __name__ == '__main__':
