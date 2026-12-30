@@ -21,4 +21,4 @@ Change a file here, commit to `main`, and the page rebuilds. A commit that break
 - Leave `nightly` empty and the page works it out from `total` and `nights`.
 - Set `checked_on` to the day you checked, as `2026-12-27`. The page shows only a place's latest check.
 - Everything here can appear on the page. Supplier links, supplier names and what we earn stay out; the check stops them.
-- The first photo listed for a place leads its card. Photo files sit in `site/photos/`, which stays out of git until we may show them to guests. Photos come only from our booking platform, saved by Mikkoh.
+- The first photo listed for a place leads its card. Photo files sit in `site/photos/`. They are in git because Mikkoh chose to put the page online with photos (2026-12-30). Photos come only from our booking platform, saved by Mikkoh.

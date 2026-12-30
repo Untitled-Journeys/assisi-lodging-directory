@@ -6,7 +6,7 @@ Listed: places in content/bookable.csv, which guests can book through Untitled J
 Everything Mikkoh edits is in content/: wording.md holds the text, the CSV files hold prices,
 perks and the list of places (columns in docs/DATA_DICTIONARY.md, how-to in content/README.md).
 Property facts come from data/public/. Photos are listed in content/photos.csv and show only where
-the git-ignored site/photos/ folder exists. guard() stops the build if commission, payout or Fora
+the site/photos/ folder exists. guard() stops the build if commission, payout or Fora
 reach the page.
 """
 import csv, json, os, html, datetime, re
@@ -14,7 +14,7 @@ import csv, json, os, html, datetime, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUB = os.path.join(ROOT, 'data', 'public')
 OUT = os.path.join(ROOT, 'site', 'index.html')
-PHOTO_DIR = os.path.join(ROOT, 'site', 'photos')  # git-ignored until the photos are cleared for guests
+PHOTO_DIR = os.path.join(ROOT, 'site', 'photos')
 PHOTOS = os.environ.get('UJ_PHOTOS', '')  # 'none' builds the page without photos
 INTAKE_URL = os.environ.get('UJ_INTAKE_URL', 'https://secure.foratravel.com/intake/untitled-journeys/6dkJXjZoEC?utm_campaign=assisi-wedding-2027')
 

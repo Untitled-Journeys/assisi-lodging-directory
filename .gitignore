@@ -15,4 +15,3 @@ site/name_map.csv
 site/map_import.csv
 dist/
 .wrangler/
-site/photos/
