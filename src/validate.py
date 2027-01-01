@@ -16,6 +16,7 @@ PUBLIC_COLS = ["register_id", "cir", "name", "type", "stars", "address", "frazio
                "beds", "units", "register_snapshot"]
 PHOTO_COLS = ["register_id", "file", "page_url", "image_url", "width", "height", "sha256", "fetched_at"]
 FORBIDDEN = re.compile(r"\bfora\b|fora\.travel|commission|advisor portal|\bperks?\b", re.I)
+PRIVATE = re.compile(r"\bfora\b|fora\.travel|commission|pay-?out|\badvisor|\bvia portal|net rate", re.I)
 BBOX = (42.95, 43.25, 12.45, 12.80)  # generous box around Comune di Assisi
 
 
@@ -87,6 +88,28 @@ def validate(root):
             if int(r.get("photo_count") or 0) != counts.get(r["register_id"], 0):
                 e(f"{r['register_id']}: photo_count {r.get('photo_count')} != manifest {counts.get(r['register_id'], 0)}")
 
+    cover_p = pub / "photo_cover.csv"
+    if cover_p.exists() and photos_p.exists():
+        files = {(p["register_id"], p["file"]) for p in csv.DictReader(open(photos_p, encoding="utf-8"))}
+        for c in csv.DictReader(open(cover_p, encoding="utf-8")):
+            if (c["register_id"], c["file"]) not in files:
+                e(f"photo_cover: {c['register_id']} {c['file']} not in photos.csv")
+            if not (c.get("reason") or "").strip():
+                e(f"photo_cover: {c['register_id']} has no reason")
+
+    links_p = pub / "link_overrides.csv"
+    if links_p.exists():
+        seen = set()
+        for o in csv.DictReader(open(links_p, encoding="utf-8")):
+            rid = o["register_id"]
+            if rid not in ids or rid in seen:
+                e(f"link_overrides: {rid} unknown or repeated")
+            seen.add(rid)
+            if o["action"] not in ("hide", "replace") or (o["action"] == "replace") != o["url"].startswith("https://"):
+                e(f"link_overrides: {rid} needs action hide (no url) or replace (https url)")
+            if not o["reason"].strip() or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", o["checked_on"]):
+                e(f"link_overrides: {rid} needs a reason and a date")
+
     for f in sorted(pub.rglob("*")):
         if f.is_file() and f.suffix in (".csv", ".json", ".md", ".txt"):
             for n, line in enumerate(open(f, encoding="utf-8", errors="ignore"), 1):
@@ -94,6 +117,12 @@ def validate(root):
                 if m:
                     e(f"privacy: '{m.group(0)}' in {f.relative_to(root)}:{n}")
                     break
+    # content/ is on a page guests open. It may say "perks", never the supplier network, its links or our pay.
+    for f in sorted((root / "content").glob("*")):
+        for n, line in enumerate(open(f, encoding="utf-8", errors="ignore"), 1):
+            m = PRIVATE.search(line)
+            if m:
+                e(f"privacy: '{m.group(0)}' in {f.relative_to(root)}:{n}")
     return errs
 
 
@@ -102,5 +131,5 @@ if __name__ == "__main__":
     errs = validate(root)
     for x in errs[:50]:
         print("ERROR", x)
-    print(f"{len(errs)} error(s)" if errs else "OK: data/public valid")
+    print(f"{len(errs)} error(s)" if errs else "OK: data/public and content valid")
     sys.exit(1 if errs else 0)

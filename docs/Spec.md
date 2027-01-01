@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Couple | Megan & Christian |
-| Venue | Castello di Petrata, 43.1122273, 12.6193001 |
+| Venue | Castello di Petrata, 43.106638, 12.627128 (register; corrected 2026-12-27 from a point 0.9 km away) |
 | Dates | 28–30 May 2027 |
 
 ## Fixed decisions
@@ -32,12 +32,14 @@
 | AC6 | Megan's 3 picks pinned and matching her wording (see below) | ✅ pinned (`couple_pick` on 4808, 4807, 15718); the wording is for the page layer |
 | AC7 | Rendered desktop and mobile preview approved by MIKKOH before any URL is shared | ⏸ page layer, not built here |
 
-### AC6 wording (quoted as relayed)
-| Pick | Register | Wording |
+### AC6 wording (verbatim)
+Source: Megan's guest site (christian-and-megan.replit.app/guest), as copied into Asana task 1220321463049355. The page uses these strings exactly; `src/build_site.py` `MEGAN` holds them.
+
+| Pick (guest name) | Register | Wording |
 |---|---|---|
-| Giotto Hotel & Spa | 4808 | "600 feet from the Basilica of St. Francis, pool, spa and wellness center, rooftop-view restaurant" |
-| Hotel Fontebella | 4807 | "centuries-old palace with a rose garden, rooftop restaurant, Umbrian Valley views" |
-| Case Brizi B&B | 15718 | "charming B&B with self-catering apartments in the medieval heart, just off the main square" |
+| Giotto Hotel & Spa | 4808 | "Giotto is located 600 feet from the Basilica of St. Francis of Assisi, with a pool, spa, and wellness center plus a restaurant on site with views of Assisi's rooftops." |
+| Hotel Fontebella | 4807 | "Hotel Fontebella is an iconic structure built into Assisi's hills inside a centuries-old palace with a rose garden, rooftop restaurant, and views over the Umbrian Valley." |
+| Case Brizi B&B | 15718 | "Case Brizi is a charming B&B with self-catering apartments in the medieval heart of Assisi, just off the main square, a short walk up the road from Giotto and Fontebella." |
 
 ## Notes
 1. **AC3 vs the CTA.** The intake URL's domain contains "foratravel". A literal grep of the rendered page will flag it. MIKKOH should choose one of:

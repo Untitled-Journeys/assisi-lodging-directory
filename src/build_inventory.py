@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW, PUB, PRIV = ROOT / "raw", ROOT / "data/public", ROOT / "data/private"
-VENUE = (43.1122273, 12.6193001)          # Castello di Petrata
+VENUE = (43.106638, 12.627128)  # Castello di Petrata: register COORDX/COORDY, same spot Google Maps shows (checked 2026-12-27)
 CENTRE = (43.0715, 12.6125)               # approx. middle of the walled town
 CENTRE_RADIUS_KM = 0.85                   # approximation, see docs/DATA_DICTIONARY.md
 ROAD_FACTOR, AVG_KMH = 1.35, 45.0         # straight-line drive estimate

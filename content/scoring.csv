@@ -1,0 +1,8 @@
+key,label,points,how
+drive,Drive to the venue,25,"Full points for 12 minutes or less to Castello di Petrata, falling evenly to zero at 27 minutes."
+price,Price for the wedding dates,20,"Half the points when we found a price with us. The other half goes by cost: all of it for the lowest price per night on this page, none for the highest. No price found yet scores zero. A few prices are from November checks for four nights."
+rating,Official rating,20,"A fifth of the points for each official star, or sunflower for a farm stay. Types that Italy does not rate this way, such as B&Bs and guest rooms, get half."
+centre,Historic centre,15,"Full points within 850 metres of the middle of Assisi's historic centre. None elsewhere."
+perks,Untitled Journeys perks,10,Full points where we found extra perks when you book with us.
+breakfast,Breakfast,5,Full points where a price we show includes breakfast.
+couple,Megan and Christian's pick,5,Full points for places the couple recommend on their guest site.

@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VENUE = (43.1122273, 12.6193001)
+VENUE = (43.106638, 12.627128)  # Castello di Petrata: register COORDX/COORDY, same spot Google Maps shows (checked 2026-12-27)
 OSRM = "https://router.project-osrm.org/table/v1/driving/"
 BATCH = 80
 UA = "assisi-lodging-directory/1.0 (internal research script)"

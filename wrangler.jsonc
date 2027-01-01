@@ -1,0 +1,9 @@
+{
+  // Cloudflare free plan. Build command: make dist. Deploy command: npx wrangler deploy
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "assisi-wedding-stays",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./dist" }
+}

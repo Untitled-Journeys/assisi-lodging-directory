@@ -12,5 +12,7 @@ jobs:
           python-version: "3.12"
       - name: Validate public data
         run: python3 -I src/validate.py
+      - name: Build the guest page
+        run: make site
       - name: Unit tests
         run: python3 -I -m unittest discover -s tests -v

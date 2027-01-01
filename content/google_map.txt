@@ -1,0 +1,1 @@
+# To show every place as a pin, paste the ID of a shared Google My Maps map on the line below. See README.md.
